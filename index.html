@@ -220,6 +220,23 @@ select option{background:#22123a;color:var(--ink)}
 .hol-spot{display:none}
 html.holiday.hol-full .hol-spot{display:grid;gap:10px;margin-top:10px;padding:16px 18px;border-radius:16px;border:1px solid rgba(232,196,106,.5);background:linear-gradient(135deg,rgba(255,77,94,.16),rgba(61,220,132,.12)),#1a0f26;max-width:none}
 html.holiday main{margin-top:26px}
+.hs-scene{width:100%;height:auto;max-height:150px;display:block}
+.hs-star{transform-box:fill-box;transform-origin:center;animation:hsStar 2.4s ease-in-out infinite}
+@keyframes hsStar{0%,100%{transform:scale(1);filter:drop-shadow(0 0 3px #ffe27a)}50%{transform:scale(1.15);filter:drop-shadow(0 0 10px #ffe27a)}}
+.hs-orn circle{animation:twinkle 2.2s ease-in-out infinite}.hs-orn circle:nth-child(2n){animation-delay:.7s}.hs-orn circle:nth-child(3n){animation-delay:1.3s}
+.hs-b1,.hs-b2,.hs-b3{transform-box:fill-box;transform-origin:50% 100%;animation:hsHop 3.2s ease-in-out infinite}.hs-b2{animation-delay:.5s}.hs-b3{animation-delay:1s}
+@keyframes hsHop{0%,70%,100%{transform:none}78%{transform:translateY(-8px) scaleY(1.04)}86%{transform:translateY(0) scaleY(.94)}}
+.hs-c1,.hs-c2{transform-box:fill-box;transform-origin:50% 100%;animation:hsSway 3s ease-in-out infinite alternate}.hs-c2{animation-delay:-1.5s}
+@keyframes hsSway{from{transform:rotate(-5deg)}to{transform:rotate(5deg)}}
+.hs-candy{animation:hsSpin 6s linear infinite;transform-box:fill-box;transform-origin:center}.hs-cd2{animation-direction:reverse}
+@keyframes hsSpin{to{rotate:360deg}}
+#xmasSleigh{display:none}
+html.holiday.hol-full #xmasSleigh{display:block;position:fixed;top:90px;left:0;width:min(300px,62vw);height:auto;z-index:18;pointer-events:none;transform:translateX(-110%);opacity:0}
+#xmasSleigh.fly{animation:hsFly 11s linear forwards}
+#xmasSleigh .rd{animation:hsBob .5s ease-in-out infinite alternate}
+@keyframes hsBob{to{transform:translateY(-3px)}}
+@keyframes hsFly{0%{transform:translate(-110%,40px);opacity:1}50%{transform:translate(50vw,0)}100%{transform:translate(110vw,-30px);opacity:1}}
+@media (prefers-reduced-motion:reduce){.hs-scene *,#xmasSleigh .rd{animation:none!important}html.holiday.hol-full #xmasSleigh{display:none}}
 .hol-spot h3{margin:0;font-family:var(--f-display);font-size:24px;line-height:1.15}
 .hol-spot p{margin:0;font-size:17px;color:var(--ink)}
 .hol-spot .hs-songs{display:grid;gap:12px}
@@ -1341,7 +1358,14 @@ html[data-bday] .v2xf{background:linear-gradient(90deg,#ff2a4b,var(--bd) 50%,#a8
   <canvas id="ambient"></canvas>
 </div>
 
-<canvas id="xmasSnow" aria-hidden="true"></canvas><svg id="xmasLights" aria-hidden="true" preserveAspectRatio="none"></svg>
+<canvas id="xmasSnow" aria-hidden="true"></canvas><svg id="xmasSleigh" viewBox="0 0 300 90" aria-hidden="true">
+<g fill="none" stroke="#e8c46a" stroke-width="1.6"><path d="M132 52 96 40M132 58 50 44"/></g>
+<g class="rd" fill="#a8703f"><g transform="translate(78 40)"><ellipse rx="16" ry="7"/><path d="M12-4l8-10 6 2-6 10z"/><circle cx="23" cy="-12" r="2.4" fill="#ff4d5e"/><path d="M-10 4l-4 12M8 4l3 12M20-14l2-9 4 3M20-14l-5-7" stroke="#a8703f" stroke-width="2.4"/></g>
+<g transform="translate(30 46)"><ellipse rx="16" ry="7"/><path d="M12-4l8-10 6 2-6 10z"/><path d="M-10 4l-4 12M8 4l3 12M20-14l2-9 4 3M20-14l-5-7" stroke="#a8703f" stroke-width="2.4"/></g></g>
+<path d="M132 48h70q14 0 14-14v-6h16v22q0 20-22 20h-76z" fill="#d6283e"/><path d="M126 74h102q12 0 14-10" fill="none" stroke="#e8c46a" stroke-width="3" stroke-linecap="round"/>
+<rect x="200" y="22" width="30" height="20" rx="4" fill="#3ddc84"/><rect x="212" y="22" width="5" height="20" fill="#e8c46a"/>
+<g transform="translate(172 40)"><circle cy="-18" r="9" fill="#f2c7a5"/><path d="M-9-22q9-16 22-4l-4 2q-8-6-18 2z" fill="#d6283e"/><circle cx="15" cy="-24" r="3.5" fill="#fff"/><path d="M-8-15q8 14 16 0" fill="#fff"/><rect x="-12" y="-8" width="24" height="18" rx="6" fill="#d6283e"/></g>
+</svg><svg id="xmasLights" aria-hidden="true" preserveAspectRatio="none"></svg>
 <div class="v2head" id="v2head">
   <a class="v2logo" href="#spin" aria-label="DJ Spin That home"><span class="v2w"><b class="c">DJ</b> <b>SPIN</b> <b class="v">THAT</b></span><span class="v2xf" aria-hidden="true"><i></i></span></a>
   <div class="v2acts">
@@ -1402,7 +1426,22 @@ html[data-bday] .v2xf{background:linear-gradient(90deg,#ff2a4b,var(--bd) 50%,#a8
         </div>
       </div>
 
-      <aside class="hol-spot" id="holSpot" aria-label="BTS holiday songs"><h3>🎄 BTS holiday songs</h3><p>Merry Christmas, ARMY! Play the holiday versions and see if the DJ spins one on the tour.</p><div class="hs-songs" id="holSongs"></div></aside>
+      <aside class="hol-spot" id="holSpot" aria-label="BTS holiday songs"><svg class="hs-scene" viewBox="0 0 640 150" aria-hidden="true" preserveAspectRatio="xMidYMax meet">
+<defs><g id="hsCane"><path d="M0 0v-62a14 14 0 0 1 28 0v6" fill="none" stroke="#fff" stroke-width="9" stroke-linecap="round"/><path d="M0 0v-62a14 14 0 0 1 28 0v6" fill="none" stroke="#ff4d5e" stroke-width="9" stroke-linecap="round" stroke-dasharray="7 9"/></g>
+<g id="hsBox"><rect x="-26" y="-44" width="52" height="44" rx="4"/><rect x="-26" y="-52" width="52" height="12" rx="3" fill="rgba(255,255,255,.18)"/><rect x="-4" y="-52" width="8" height="52" fill="#e8c46a"/><path d="M0-52c-10-14-24-8-14 0zM0-52c10-14 24-8 14 0z" fill="#e8c46a"/></g></defs>
+<rect x="0" y="138" width="640" height="12" rx="6" fill="rgba(255,255,255,.14)"/>
+<g class="hs-tree" transform="translate(110 140)"><rect x="-9" y="-16" width="18" height="16" fill="#7a4a2a"/>
+<path d="M0-128 46-64H-46z M0-104 56-34H-56z M0-78 66-14H-66z" fill="#2f9e5e"/>
+<g class="hs-orn"><circle cx="-24" cy="-40" r="5" fill="#ff4d5e"/><circle cx="20" cy="-58" r="5" fill="#e8c46a"/><circle cx="30" cy="-24" r="5" fill="#b48cff"/><circle cx="-10" cy="-82" r="4.5" fill="#ff8fc8"/><circle cx="12" cy="-96" r="4" fill="#3ddc84"/><circle cx="-36" cy="-20" r="5" fill="#e8c46a"/></g>
+<path class="hs-star" d="M0-148l5 11 12 1-9 8 3 12-11-6-11 6 3-12-9-8 12-1z" fill="#ffe27a"/></g>
+<g transform="translate(220 140)"><use href="#hsBox" class="hs-b1" fill="#ff4d5e"/></g>
+<g transform="translate(280 140) scale(.8)"><use href="#hsBox" class="hs-b2" fill="#b48cff"/></g>
+<g transform="translate(330 140) scale(.62)"><use href="#hsBox" class="hs-b3" fill="#3ddc84"/></g>
+<g transform="translate(560 140)"><use href="#hsCane" class="hs-c1"/></g>
+<g transform="translate(600 140) scale(-.85 .85)"><use href="#hsCane" class="hs-c2"/></g>
+<g class="hs-candy" transform="translate(470 126)"><circle r="11" fill="#fff"/><path d="M0-11A11 11 0 0 1 11 0H0zM0 11A11 11 0 0 1-11 0H0z" fill="#ff4d5e"/><path d="M-11 0l-9-7v14zM11 0l9-7v14z" fill="#ff8fc8"/></g>
+<g class="hs-candy hs-cd2" transform="translate(505 130) scale(.8)"><circle r="11" fill="#fff"/><path d="M0-11A11 11 0 0 1 11 0H0zM0 11A11 11 0 0 1-11 0H0z" fill="#3ddc84"/><path d="M-11 0l-9-7v14zM11 0l9-7v14z" fill="#e8c46a"/></g>
+</svg><h3>🎄 BTS holiday songs</h3><p>Merry Christmas, ARMY! Play the holiday versions and see if the DJ spins one on the tour.</p><div class="hs-songs" id="holSongs"></div></aside>
       <button type="button" class="h2-next" id="h2Next" hidden></button>
 
       <div class="h2-duo">
@@ -2939,6 +2978,9 @@ document.querySelectorAll(".pc-side button").forEach(b=>b.addEventListener("clic
 (function(){const st=HOLIDAY_STAGE;if(!st)return;
   const R=document.documentElement;R.classList.add("holiday");if(st>=2)R.classList.add("hol-snow");if(st>=3)R.classList.add("hol-full");
   const hb=document.getElementById("discoHolTab");if(hb)hb.hidden=false;
+  if(st>=3&&!matchMedia("(prefers-reduced-motion: reduce)").matches){const sl=document.getElementById("xmasSleigh");
+    const fly=()=>{if(document.hidden||!sl)return;sl.classList.remove("fly");void sl.getBoundingClientRect();sl.classList.add("fly")};
+    setTimeout(fly,4000);setInterval(fly,45000)}
   const hs=document.getElementById("holSongs");if(hs)hs.innerHTML=HOLIDAY_SONGS.map(([t,u,d])=>`<div class="hs-song"><b>${esc(t)}</b><span class="svc-note">${esc(u?u+" · ":"")}${esc(d)}</span>${svcButtons(t)}</div>`).join("");
   const L=document.getElementById("xmasLights"),cols=["#ff4d5e","#3ddc84","#e8c46a","#b48cff","#ff8fc8"];
   function lights(){const hd=document.getElementById("v2head");L.style.top=(hd?Math.max(0,hd.getBoundingClientRect().bottom-10):0)+"px";const w=innerWidth,n=Math.max(8,Math.round(w/44));L.setAttribute("viewBox",`0 0 ${w} 46`);
