@@ -484,12 +484,11 @@ header.hero{position:relative}
   .toast{bottom:calc(96px + env(safe-area-inset-bottom,0px))}
 }
 @media (max-width:389px){.tabbar button span{font-size:11.5px}.tabbar svg{width:24px;height:24px}}
-/* holiday theme (draft): open the site with ?holiday=1 to preview. Snow + fairy lights from the holiday TikToks. */
+/* holiday theme: on automatically Nov 30 – Dec 31 (preview any time with ?holiday=1, turn off with ?holiday=0). Snow + fairy lights hung just under the header. */
 #xmasSnow,#xmasLights{display:none}
 html.holiday #xmasSnow{display:block;position:fixed;inset:0;width:100%;height:100%;z-index:1;pointer-events:none}
-html.holiday #xmasLights{display:block;position:fixed;left:0;right:0;top:0;height:46px;z-index:19;pointer-events:none}
-@media (min-width:761px){html.holiday .tabbar{top:34px}}
-@media (max-width:760px){html.holiday #xmasLights{top:env(safe-area-inset-top,0px)}html.holiday header.hero{padding-top:30px}}
+html.holiday #xmasLights{display:block;position:fixed;left:0;right:0;width:100%;top:var(--lightsTop,0px);height:40px;z-index:19;pointer-events:none;background:linear-gradient(180deg,rgba(17,10,29,.92) 0%,rgba(17,10,29,.6) 55%,rgba(17,10,29,0) 100%)}
+html.holiday main{margin-top:26px}
 #xmasLights .bulb{animation:twinkle 1.8s ease-in-out infinite}
 @keyframes twinkle{0%,100%{opacity:1;filter:drop-shadow(0 0 6px currentColor)}50%{opacity:.4;filter:none}}
 @media (prefers-reduced-motion:reduce){#xmasLights .bulb{animation:none}}
@@ -2892,17 +2891,20 @@ document.querySelectorAll(".pc-side button").forEach(b=>b.addEventListener("clic
   document.querySelector(".pc-preview").classList.toggle("show-back",back);document.querySelectorAll(".pc-side button").forEach(x=>x.setAttribute("aria-pressed",x===b))}));
 
 /* ---------- Holiday theme (draft): ?holiday=1 turns it on; set HOLIDAY_AUTO to switch it on automatically in December ---------- */
-(function(){const HOLIDAY_AUTO=false;const q=new URLSearchParams(location.search).get("holiday");
-  const now=new Date();const inSeason=HOLIDAY_AUTO&&now.getMonth()===11;
+(function(){const HOLIDAY_AUTO=true;const q=new URLSearchParams(location.search).get("holiday");
+  const now=new Date(),m=now.getMonth(),dd=now.getDate();const inSeason=HOLIDAY_AUTO&&(m===11||(m===10&&dd>=30));
   if(!(q==="1"||inSeason)||q==="0")return;
   document.documentElement.classList.add("holiday");
   const L=document.getElementById("xmasLights"),cols=["#ff4d5e","#3ddc84","#e8c46a","#b48cff","#ff8fc8"];
-  function lights(){const w=innerWidth,n=Math.max(8,Math.round(w/44));L.setAttribute("viewBox",`0 0 ${w} 46`);
+  /* hang the garland from the bottom edge of whichever header is showing (phone top bar or the tab bar) */
+  function hang(){const hs=[document.getElementById("v2head"),document.getElementById("tabbar")].filter(e=>e&&e.offsetHeight&&getComputedStyle(e).position!=="static"&&e.getBoundingClientRect().top<40);
+    const bottom=hs.length?Math.max(...hs.map(e=>e.getBoundingClientRect().bottom)):0;document.documentElement.style.setProperty("--lightsTop",Math.max(0,Math.round(bottom)-2)+"px")}
+  function lights(){hang();const w=innerWidth,n=Math.max(8,Math.round(w/44));L.setAttribute("viewBox",`0 0 ${w} 46`);
     let d=`M0 8`;for(let i=0;i<n;i++){const x0=i*w/n,x1=(i+1)*w/n;d+=` Q ${(x0+x1)/2} 30 ${x1} 8`}
     let h=`<path d="${d}" stroke="#2c5d3c" stroke-width="2.5" fill="none"/>`;
     for(let i=0;i<n;i++){const x=(i+.5)*w/n,y=20,c=cols[i%5];h+=`<g class="bulb" style="color:${c};animation-delay:${(i%7)*.26}s"><rect x="${x-3}" y="${y-5}" width="6" height="5" rx="1" fill="#3b3b44"/><ellipse cx="${x}" cy="${y+6}" rx="5.5" ry="7.5" fill="${c}"/></g>`}
     L.innerHTML=h}
-  lights();addEventListener("resize",lights);
+  lights();addEventListener("resize",lights);addEventListener("scroll",hang,{passive:true});setTimeout(hang,600);
   const cv=document.getElementById("xmasSnow"),ctx=cv.getContext("2d");const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
   let W,H,flakes=[];function size(){const r=Math.min(devicePixelRatio||1,2);W=innerWidth;H=innerHeight;cv.width=W*r;cv.height=H*r;ctx.setTransform(r,0,0,r,0,0);
     const n=Math.round(Math.min(110,W*H/9000));flakes=Array.from({length:n},()=>({x:Math.random()*W,y:Math.random()*H,r:.8+Math.random()*2.6,s:18+Math.random()*48,w:Math.random()*6.28,a:.25+Math.random()*.55}))}
