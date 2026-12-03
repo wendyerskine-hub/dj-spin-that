@@ -1,5 +1,5 @@
 {
- "updated": "2026-11-28",
+ "updated": "2026-12-03",
  "shows": [
   {
    "city": "Goyang",
@@ -1769,11 +1769,30 @@
    "city": "Bangkok",
    "country": "Thailand",
    "date": "2026-12-03",
-   "disputed": false,
+   "disputed": true,
    "night": "Night 1",
+   "notes": {
+    "Outro: Love Is Not Over": "Its first appearance as a surprise song on the ARIRANG tour, on the opening night in Bangkok."
+   },
    "order": 560,
-   "songs": [],
-   "status": "upcoming",
+   "songs": [
+    {
+     "album": "The Most Beautiful Moment in Life Pt.1",
+     "title": "Outro: Love Is Not Over",
+     "unit": "OT7",
+     "year": 2015
+    },
+    {
+     "album": "The Most Beautiful Moment in Life Pt.1",
+     "title": "Boyz With Fun",
+     "unit": "OT7",
+     "year": 2015
+    }
+   ],
+   "sources": [
+    "Fan report on Threads, shared by the site owner (Dec 3, 2026)"
+   ],
+   "status": "played",
    "tentative": false,
    "venue": "Rajamangala National Stadium",
    "id": "2026-0560-bangkok-n1"
@@ -1915,6 +1934,7 @@
    "disputed": false,
    "night": "Night 3",
    "order": 665,
+   "songs": [],
    "status": "upcoming",
    "tentative": false,
    "venue": "Gelora Bung Karno Main Stadium",
@@ -1927,6 +1947,7 @@
    "disputed": false,
    "night": "Night 1",
    "order": 668,
+   "songs": [],
    "status": "upcoming",
    "tentative": false,
    "venue": "",
@@ -2056,6 +2077,7 @@
    "disputed": false,
    "night": "Night 3",
    "order": 755,
+   "songs": [],
    "status": "upcoming",
    "tentative": false,
    "venue": "",
