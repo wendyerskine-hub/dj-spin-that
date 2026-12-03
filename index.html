@@ -3417,6 +3417,7 @@ function render(){
     return `<article class="bd-card" style="--mc:${m.c}" aria-label="${nm}">${ph}<div class="bd-bd">${body}</div></article>`}).join("");
   if(!ready){ready=true;
     const t=today().slice(5);let st=BD.findIndex(x=>x.md===t);
+    if(st<0){const sp=spotlight();if(sp)st=BD.indexOf(sp)}
     if(st<0){const recent=BD.filter(x=>x.img&&diff(x.date)<=0&&diff(x.date)>=-14).pop();st=recent?BD.indexOf(recent):(nextUp?BD.indexOf(nextUp.x):0)}
     cur=st;requestAnimationFrame(()=>go(cur,false))}else go(cur,false);
 }
@@ -3430,6 +3431,8 @@ $("#bdCandles")&&$("#bdCandles").addEventListener("click",e=>{const b=e.target.c
 let tm;$("#bdDeck")&&$("#bdDeck").addEventListener("scroll",e=>{clearTimeout(tm);tm=setTimeout(()=>{const dk=e.target,i=Math.round(dk.scrollLeft/dk.clientWidth);if(i!==cur&&i>=0&&i<BD.length)mark(i)},90)});
 document.addEventListener("click",e=>{const b=e.target.closest("[data-bdgo]");if(b){if(b.tagName==="A")e.preventDefault();open(b.dataset.bdgo);try{track("sched/bday/"+b.dataset.bdgo)}catch(_){}}});
 addEventListener("resize",()=>{if(ready)go(cur,false)});
+/* the deck can't scroll while its tab is hidden, so line up the chosen card each time it comes into view */
+if("IntersectionObserver" in window&&$("#bdDeck")){const bdIO=new IntersectionObserver(es=>{if(ready&&es.some(e=>e.isIntersecting))go(cur,false)});bdIO.observe($("#bdDeck"))}
 /* Spotlight: during a birthday week (6 days before through the day after the birthday, or the day after the lined-up tour night if later)
    the section moves to the top of the Tour tab; the rest of the time it sits at the bottom. Test with ?schedDate=2026-12-24 */
 function showNear(iso){return (typeof ALL!=="undefined"?ALL:[]).filter(s=>s.date&&s.status!=="cancelled"&&Math.abs((D(s.date)-D(iso))/864e5)<=10)
