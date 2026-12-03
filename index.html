@@ -3262,7 +3262,7 @@ const nightLabel=s=>String(s.night||"").replace(" (FESTA)","");
 /* the one list */
 function build(){
   const t=todayISO();
-  const shows=(typeof ALL!=="undefined"?ALL:[]).filter(s=>s.date&&s.date>=t&&s.status!=="cancelled").sort((a,b)=>a.date.localeCompare(b.date)||(a.order||0)-(b.order||0));
+  const shows=(typeof ALL!=="undefined"?ALL:[]).filter(s=>s.date&&s.date>=t&&s.status!=="cancelled"&&s.status!=="played").sort((a,b)=>a.date.localeCompare(b.date)||(a.order||0)-(b.order||0));
   const runs=[];
   shows.forEach(s=>{const r=runs[runs.length-1];if(r&&r.city===s.city)r.nights.push(s);else runs.push({type:"show",city:s.city,country:s.country||"",venue:s.venue||"",nights:[s]})});
   runs.forEach(r=>{r.start=r.nights[0].date;r.end=r.nights[r.nights.length-1].date;r.tentative=r.nights.some(n=>n.tentative)});
@@ -3272,7 +3272,7 @@ function build(){
   const bdays=BDAYS.map(([id,md,emo])=>{let iso=ty+"-"+md;if(iso<t)iso=(ty+1)+"-"+md;return{type:"bday",id,emo,start:iso,end:iso,m:member(id)}}).filter(b=>b.start<=horizon);
   return runs.concat(bdays).sort((a,b)=>a.start.localeCompare(b.start)||(a.type==="bday"?-1:1));
 }
-function nextShow(){const t=todayISO();return (typeof ALL!=="undefined"?ALL:[]).filter(s=>s.date&&s.date>=t&&s.status!=="cancelled").sort((a,b)=>a.date.localeCompare(b.date)||(a.order||0)-(b.order||0))[0]||null}
+function nextShow(){const t=todayISO();return (typeof ALL!=="undefined"?ALL:[]).filter(s=>s.date&&s.date>=t&&s.status!=="cancelled"&&s.status!=="played").sort((a,b)=>a.date.localeCompare(b.date)||(a.order||0)-(b.order||0))[0]||null}
 function bdayToday(){const o=qs.get("bday");if(o){const b=BDAYS.find(x=>x[0]===o);if(b)return{id:b[0],emo:b[2],m:member(b[0])}}
   const md=todayISO().slice(5);const b=BDAYS.find(x=>x[1]===md);return b?{id:b[0],emo:b[2],m:member(b[0])}:null}
 
