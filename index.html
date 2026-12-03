@@ -3370,7 +3370,7 @@ setInterval(()=>{if(typeof ALL!=="undefined"&&ALL.length)render()},30*60*1000);
 /* ======================= Bangtan birthdays (Tour tab, under the schedule) =======================
    Birthday moments on the ARIRANG tour: the backstage "carry" photo + the show it was celebrated at.
    Add a celebrated birthday: give the member img/show/date/venue/note. Paste exact links in yt/tt/ig when Wendy sends them
-   (until then YouTube + TikTok open a search; IG Reels shows "soon"). Upcoming members find their closest show from shows.json. */
+   (until then YouTube, TikTok and IG Reels open a search, e.g. IG keyword search "jin birthday"). Upcoming members find their closest show from shows.json. */
 (()=>{
 const BD=[
  {id:"jk",e:"🐰",md:"09-01",img:"media/birthdays/jungkook.jpg",show:"Los Angeles Night 1",date:"2026-09-01",venue:"SoFi Stadium",note:"Birthday and show on the same day, in LA.",q:"BTS Jung Kook birthday Los Angeles ARIRANG",ytyt:"https://www.youtube.com/watch?v=_-ezOAQghvw",tt:"",ig:""},
@@ -3393,6 +3393,7 @@ const LONGD=iso=>D(iso).toLocaleDateString("en-US",{month:"short",day:"numeric",
 const nextISO=md=>{const t=today(),y=+t.slice(0,4);let iso=y+"-"+md;if(iso<t)iso=(y+1)+"-"+md;return iso};
 const yt=q=>"https://www.youtube.com/results?search_query="+encodeURIComponent(q);
 const tt=q=>"https://www.tiktok.com/search?q="+encodeURIComponent(q);
+const ig=x=>"https://www.instagram.com/explore/search/keyword/?q="+encodeURIComponent(({jk:"jungkook",jhope:"jhope"}[x.id]||name(x.id).toLowerCase())+" birthday");
 function nearShows(iso){const sh=(typeof ALL!=="undefined"?ALL:[]).filter(s=>s.date&&s.status!=="cancelled"&&Math.abs((D(s.date)-D(iso))/864e5)<=7).sort((a,b)=>Math.abs(D(a.date)-D(iso))-Math.abs(D(b.date)-D(iso)));
   return sh.slice(0,2).sort((a,b)=>a.date.localeCompare(b.date)).map(s=>s.city+" "+String(s.night||"").replace(" (FESTA)","")+" · "+D(s.date).toLocaleDateString("en-US",{month:"short",day:"numeric"})).join(" or ")}
 /* the tour date that best lines up with a birthday: the night it was celebrated, or the closest upcoming show (a tie goes to the night before) */
@@ -3403,7 +3404,7 @@ function best(x){if(x.img)return{date:x.date,city:x.show.replace(/ Night \d+$/,"
 const SD=iso=>D(iso).toLocaleDateString("en-US",{month:"short",day:"numeric"});
 let cur=0,nextUp=null,ready=false;
 function links(x,main){return `<a class="sc-btn${main?" pri":""}" href="${E(x.yt||yt(x.q))}" target="_blank" rel="noopener" data-track="bdays/yt/${x.id}">▶ Watch on YouTube</a>
-<div class="bd-two"><a class="sc-btn" href="${E(x.tt||tt(x.q))}" target="_blank" rel="noopener" data-track="bdays/tt/${x.id}">TikTok</a>${x.ig?`<a class="sc-btn" href="${E(x.ig)}" target="_blank" rel="noopener" data-track="bdays/ig/${x.id}">IG Reels</a>`:`<span class="sc-btn soon" aria-disabled="true">IG Reels · soon</span>`}</div>`}
+<div class="bd-two"><a class="sc-btn" href="${E(x.tt||tt(x.q))}" target="_blank" rel="noopener" data-track="bdays/tt/${x.id}">TikTok</a><a class="sc-btn" href="${E(x.ig||ig(x))}" target="_blank" rel="noopener" data-track="bdays/ig/${x.id}">IG Reels</a></div>`}
 function render(){
   const cw=$("#bdCandles"),dk=$("#bdDeck");if(!cw||!dk)return;
   nextUp=BD.filter(x=>!x.img).map(x=>({x,iso:nextISO(x.md)})).sort((a,b)=>a.iso.localeCompare(b.iso))[0];
