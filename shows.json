@@ -1769,7 +1769,7 @@
    "city": "Bangkok",
    "country": "Thailand",
    "date": "2026-12-03",
-   "disputed": true,
+   "disputed": false,
    "night": "Night 1",
    "notes": {
     "Outro: Love Is Not Over": "Its first appearance as a surprise song on the ARIRANG tour, on the opening night in Bangkok."
@@ -1790,7 +1790,8 @@
     }
    ],
    "sources": [
-    "Fan report on Threads, shared by the site owner (Dec 3, 2026)"
+    "Fan report on Threads, shared by the site owner (Dec 3, 2026)",
+    "https://www.threads.com/@nadustd/post/DgfTxfkCOHU"
    ],
    "status": "played",
    "tentative": false,
