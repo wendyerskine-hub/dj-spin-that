@@ -695,7 +695,7 @@ section.golinks{grid-column:1/-1}
 .cscreen ul{list-style:none;margin:4px 0 0;padding:0}.cscreen li{padding:6px 0;border-top:1px solid rgba(255,255,255,.08)}.cscreen li small{display:block;color:var(--v2muted);font-size:13px}
 .cscreen .np{font:600 11px var(--v2mono);letter-spacing:.1em;color:#c77dff;text-transform:uppercase;margin:0 0 4px}
 @media (max-width:700px){.dj2.solo .chn{display:flex;align-items:stretch}.chn .dj2v{height:84px!important}.chn .ls-glow{left:2px}.chn .lstick{left:36px;top:6px}.chn .ticker{left:110px}.chn .cscreen{margin:10px 20px 0!important}.cpads button{font-size:0}.cpads button b{font-size:16px}}
-.chant-nudge{margin:14px 0 0}.chant-nudge a{display:inline-flex;align-items:center;min-height:44px;font-weight:600;color:#ff92aa;text-decoration:none}.chant-nudge a:hover{text-decoration:underline}
+.chant-nudge{margin:14px 0 0}.chant-nudge.bd-nudge{margin-top:0}.chant-nudge a{display:inline-flex;align-items:center;min-height:44px;font-weight:600;color:#ff92aa;text-decoration:none}.chant-nudge a:hover{text-decoration:underline}
 @media (prefers-reduced-motion:reduce){.lstick,.ls-glow,.ticker span{animation:none}}
 /* first station on each tab fits the screen; its content scrolls inside */
 .station.fit{max-height:var(--fitH,calc(100svh - 160px));overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:rgba(199,125,255,.45) transparent}
@@ -1643,6 +1643,7 @@ html[data-bday] .v2xf{background:linear-gradient(90deg,#ff2a4b,var(--bd) 50%,#a8
       </div>
       <div class="night-songs" id="cityResult" aria-live="polite"></div>
       <p class="chant-nudge"><a href="#chantsSt">📣 Going to a show? Learn the fan chants →</a></p>
+      <p class="chant-nudge bd-nudge"><a href="#birthdays" data-bdgo="">🎂 See Bangtan birthdays on tour →</a></p>
     </section>
 
     <section class="station sched" id="sched" aria-labelledby="schedH">
@@ -3223,7 +3224,7 @@ let tries=0;(function ready(){if(typeof playedTitles!=="undefined"&&playedTitles
  const pads=[...document.querySelectorAll("#chantsSt .cpads button")];
  const show=i=>{pads.forEach((p,j)=>p.setAttribute("aria-selected",i===j));const c=C[i];box.innerHTML=`<p class="np">▶ Pad ${i+1} · ${c[0]}</p><h4>${c[1]}</h4>${c[2]}`};
  pads.forEach((p,i)=>p.addEventListener("click",()=>show(i)));show(0);
- document.addEventListener("click",e=>{const a=e.target.closest(".chant-nudge a");if(!a)return;e.preventDefault();if(typeof setTab==="function")setTab("army");setTimeout(()=>{const x=document.getElementById("chantsSt");if(x)x.scrollIntoView({behavior:"smooth"})},60)});
+ document.addEventListener("click",e=>{const a=e.target.closest(".chant-nudge a");if(!a||a.hasAttribute("data-bdgo"))return;e.preventDefault();if(typeof setTab==="function")setTab("army");setTimeout(()=>{const x=document.getElementById("chantsSt");if(x)x.scrollIntoView({behavior:"smooth"})},60)});
 })();
 
 /* ---------- Fit the first station of each tab to the screen ---------- */
@@ -3427,7 +3428,7 @@ $("#bdNext")&&$("#bdNext").addEventListener("click",()=>go(cur+1));
 $("#bdDeck")&&$("#bdDeck").addEventListener("keydown",e=>{if(e.key==="ArrowRight")go(cur+1);if(e.key==="ArrowLeft")go(cur-1)});
 $("#bdCandles")&&$("#bdCandles").addEventListener("click",e=>{const b=e.target.closest(".bd-cd");if(b){go(+b.dataset.i);try{track("bdays/candle/"+BD[+b.dataset.i].id)}catch(_){}}});
 let tm;$("#bdDeck")&&$("#bdDeck").addEventListener("scroll",e=>{clearTimeout(tm);tm=setTimeout(()=>{const dk=e.target,i=Math.round(dk.scrollLeft/dk.clientWidth);if(i!==cur&&i>=0&&i<BD.length)mark(i)},90)});
-document.addEventListener("click",e=>{const b=e.target.closest("[data-bdgo]");if(b){open(b.dataset.bdgo);try{track("sched/bday/"+b.dataset.bdgo)}catch(_){}}});
+document.addEventListener("click",e=>{const b=e.target.closest("[data-bdgo]");if(b){if(b.tagName==="A")e.preventDefault();open(b.dataset.bdgo);try{track("sched/bday/"+b.dataset.bdgo)}catch(_){}}});
 addEventListener("resize",()=>{if(ready)go(cur,false)});
 window.djBdays={render,open};
 render();
