@@ -3430,6 +3430,21 @@ $("#bdCandles")&&$("#bdCandles").addEventListener("click",e=>{const b=e.target.c
 let tm;$("#bdDeck")&&$("#bdDeck").addEventListener("scroll",e=>{clearTimeout(tm);tm=setTimeout(()=>{const dk=e.target,i=Math.round(dk.scrollLeft/dk.clientWidth);if(i!==cur&&i>=0&&i<BD.length)mark(i)},90)});
 document.addEventListener("click",e=>{const b=e.target.closest("[data-bdgo]");if(b){if(b.tagName==="A")e.preventDefault();open(b.dataset.bdgo);try{track("sched/bday/"+b.dataset.bdgo)}catch(_){}}});
 addEventListener("resize",()=>{if(ready)go(cur,false)});
+/* Spotlight: during a birthday week (6 days before through the day after the birthday, or the day after the lined-up tour night if later)
+   the section moves to the top of the Tour tab; the rest of the time it sits at the bottom. Test with ?schedDate=2026-12-24 */
+function showNear(iso){return (typeof ALL!=="undefined"?ALL:[]).filter(s=>s.date&&s.status!=="cancelled"&&Math.abs((D(s.date)-D(iso))/864e5)<=10)
+   .sort((a,b)=>Math.abs(D(a.date)-D(iso))-Math.abs(D(b.date)-D(iso))||a.date.localeCompare(b.date))[0]}
+function spotlight(){const t=today(),y=+t.slice(0,4),now=D(t);
+  return BD.find(x=>[y-1,y,y+1].some(yy=>{const iso=yy+"-"+x.md,bd0=D(iso);let end=new Date(bd0.getTime()+864e5);
+    const sh=showNear(iso);if(sh){const s1=new Date(D(sh.date).getTime()+864e5);if(s1>end)end=s1}
+    return now>=new Date(bd0.getTime()-6*864e5)&&now<=end}))}
+function place(){const sec=$("#bdays"),city=$("#city"),watch=$("#watch");if(!sec||!city)return;
+  const sp=spotlight();sec.classList.toggle("bd-top",!!sp);
+  if(sp){if(sec.nextElementSibling!==city)city.parentNode.insertBefore(sec,city)}
+  else if(watch&&watch.nextElementSibling!==sec)watch.parentNode.insertBefore(sec,watch.nextSibling);
+  document.querySelectorAll(".bd-nudge").forEach(n=>n.hidden=!!sp);
+  const k=$("#bdaysH small");if(k)k.textContent=sp?"Birthday week · "+name(sp.id)+" "+sp.e:"On tour · Birthday moments"}
+const _render=render;render=function(){_render();try{place()}catch(_){}};
 window.djBdays={render,open};
 render();
 })();
