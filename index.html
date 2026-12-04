@@ -218,6 +218,24 @@ select option{background:#22123a;color:var(--ink)}
 .ucard .where{font-size:13px;color:var(--muted)}
 .ucard .where b{color:var(--gold);font-weight:600}
 .unit-left{display:grid;gap:8px}
+.unit-tabs{display:flex;flex-wrap:wrap;gap:8px}
+.unit-tabs button{min-height:44px;border:1px solid var(--line);background:rgba(255,255,255,.04);color:var(--ink);border-radius:999px;padding:8px 16px;font:inherit;font-size:16px;font-weight:600;cursor:pointer}
+.unit-tabs button[aria-pressed="true"]{background:var(--ink);color:var(--night);border-color:var(--ink)}
+.unit-tabs button:focus-visible{outline:2px solid var(--jade);outline-offset:2px}
+#units .unit-chips span{font-size:16px;padding:8px 14px;color:var(--ink)}
+#units .unit-chips span i{font-size:13px}
+#units .unit-chips span.none{border-style:solid;color:var(--gold)}
+html:not(.holiday) .hol-only{display:none}
+.disco-list.f-holiday details.alb:not(.hol){display:none}
+details.alb.hol{grid-column:1/-1;border-color:color-mix(in srgb,#ff4d5e 55%,var(--line));background:linear-gradient(135deg,rgba(255,77,94,.10),rgba(61,220,132,.08))}
+details.alb.hol>summary{font-size:19px;padding:14px 16px}
+details.alb.hol>summary .ay,details.alb.hol>summary .ac{font-size:15px}
+details.alb.hol ul{gap:10px;padding:0 14px 16px}
+details.alb.hol .dsong{font-size:17px;padding:9px 14px 9px 10px;min-height:44px;color:var(--ink)}
+details.alb.hol .dsong .box{width:18px;height:18px}
+details.alb.hol .dsong .tag{font-size:13px;color:#3ddc84}
+details.alb.hol .dsong .tip{font-size:15px}
+details.alb.hol .dsong .tip b{font-size:13px}
 .unit-chips{display:flex;flex-wrap:wrap;gap:8px}
 .unit-chips span{border:1px dashed var(--line);border-radius:999px;padding:6px 12px;font-size:13px;color:var(--muted)}
 .unit-chips span i{font-style:normal;font-family:var(--f-mono);font-size:10px;color:var(--jade);margin-left:6px}
@@ -1257,43 +1275,96 @@ details.v2filt:not([open])>:not(summary),details.v2fold:not([open])>:not(summary
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700;800;900&family=Geist+Mono:wght@400;500;600&family=Black+Han+Sans&display=swap">
 <style>
 /* ======================= Upcoming schedule (Tour tab) + next-show bar ======================= */
+.vh{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+#disco .disco-tools{display:flex;flex-wrap:wrap;gap:8px}
+#disco .disco-tools button{min-height:44px;padding:8px 16px;border-radius:12px;border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.04);color:#fff;text-decoration:none;font:600 16px var(--v2sans);cursor:pointer}
+#disco .disco-tools button:focus-visible{outline:3px solid #fff;outline-offset:2px}
+#disco .disco-search input{font-size:17px;min-height:50px}
+#disco .v-note{font-size:14px}
+@media (max-width:600px){#disco .seg{display:grid;grid-template-columns:1fr 1fr;border-radius:16px;gap:4px;padding:4px;width:100%}#disco .seg button{border-radius:12px;white-space:nowrap}#disco .disco-tools button{flex:1}}
+/* Station 7 · Liner notes, record-sleeve version */
+#credits .fix-sum{display:flex;justify-content:space-between;align-items:center;gap:12px;cursor:pointer;list-style:none}
+#credits .fix-sum::-webkit-details-marker{display:none}
+#credits .fix-sum>span{display:grid;font-family:var(--hfont);font-size:clamp(22px,4vw,28px);line-height:1.1;color:#fff}
+#credits .fix-sum>span small{font:500 13px var(--v2mono);letter-spacing:.1em;text-transform:uppercase;color:color-mix(in srgb,var(--gold) 70%,#b3a6cc);margin-bottom:6px}
+#credits .fix-sum>b{font:500 14px var(--v2mono);color:var(--v2muted);white-space:nowrap}
+#credits details[open]>.fix-sum>b{visibility:hidden}
+.ln-in{display:grid;gap:14px;margin-top:14px}
+.ln-pick{display:flex;flex-wrap:wrap;gap:8px}
+.ln-pick button{--mic:#b48cff;appearance:none;font:600 16px var(--v2sans);color:#fff;cursor:pointer;min-height:48px;padding:8px 14px;border-radius:12px;display:inline-flex;align-items:center;gap:8px;
+ background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.18);border-bottom:4px solid var(--mic)}
+.ln-pick button[aria-pressed="true"]{background:color-mix(in srgb,var(--mic) 22%,#1a1129);border-color:var(--mic);box-shadow:0 0 0 2px var(--mic)}
+.ln-pick button:focus-visible,.ln-more:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.ln-sleeve{--mic:#b48cff;display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 16px;align-items:center;padding:16px;border-radius:16px;background:linear-gradient(135deg,color-mix(in srgb,var(--mic) 20%,#1a1129),#140c22);border:1px solid color-mix(in srgb,var(--mic) 50%,transparent)}
+.ln-disc{grid-row:1/span 2;width:72px;height:72px;border-radius:50%;display:grid;place-items:center;font-size:28px;background:radial-gradient(circle,var(--mic) 0 25%,#0b0714 26% 30%,#1d1430 31% 100%);box-shadow:0 0 0 3px color-mix(in srgb,var(--mic) 40%,transparent)}
+.ln-sleeve h3{margin:0;font:400 clamp(22px,4vw,28px)/1.1 var(--hfont)!important;color:#fff}
+.ln-nums{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:17px;color:#e9e1f7}.ln-nums b{font:700 22px var(--v2mono);color:#fff}
+.ln-sleeve p{grid-column:1/-1;margin:6px 0 0;font-size:15px;color:var(--v2muted)}
+.ln-list{display:grid;gap:10px}
+.ln-row{border:1px solid rgba(255,255,255,.12);border-radius:14px;background:rgba(0,0,0,.22)}
+#credits .ln-row>summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:minmax(0,1fr);justify-content:stretch;gap:6px;padding:14px 16px;min-height:44px}
+.ln-row>summary::-webkit-details-marker{display:none}
+.ln-row>summary:focus-visible{outline:3px solid #fff;outline-offset:2px;border-radius:14px}
+.ln-t{display:flex;justify-content:space-between;gap:10px;font:700 19px/1.25 var(--v2sans);color:#fff}
+.ln-t i{font-style:normal;font:500 14px var(--v2mono);color:var(--v2muted);white-space:nowrap;padding-top:3px}
+.ln-row[open] .ln-t i{visibility:hidden}
+#credits .ln-t{width:100%;display:flex;justify-content:space-between}#credits .ln-t>span{flex:1 1 auto}#credits .ln-row>summary>*{min-width:0}
+.ln-m{font-size:15px;color:var(--v2muted)}
+.ln-b{display:flex;flex-wrap:wrap;gap:6px}
+.ln-b span{font:600 15px var(--v2sans);padding:4px 10px;border-radius:99px;background:color-mix(in srgb,var(--mic,#b48cff) 20%,transparent);color:#fff}
+.ln-b span.alt{background:rgba(255,255,255,.08);color:#e9e1f7}
+.ln-body{padding:0 16px 16px;display:grid;gap:10px;font-size:16px;line-height:1.45}
+.ln-body p{margin:0;color:var(--v2muted)}.ln-body p b{color:#fff}.ln-body p em{font-style:normal;font-weight:700;color:#ffc6d2}
+.ln-links{display:flex;flex-wrap:wrap;gap:8px}
+.ln-links a{display:inline-flex;align-items:center;min-height:44px;padding:8px 14px;border-radius:12px;border:1px solid rgba(255,255,255,.2);color:#fff;text-decoration:none;font:600 15px var(--v2sans);background:rgba(255,255,255,.04)}
+.ln-links a.film{border-color:var(--gold);background:color-mix(in srgb,var(--gold) 16%,transparent)}
+.ln-more{appearance:none;font:700 17px var(--v2sans);color:#fff;min-height:52px;border-radius:12px;border:1px dashed rgba(255,255,255,.3);background:transparent;cursor:pointer}
+.ln-note{font-size:14px;color:var(--v2muted);margin:0}
+@media (max-width:600px){.ln-pick{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}.ln-pick button{justify-content:center;padding:8px 6px;font-size:15px;text-align:center;line-height:1.15}.ln-disc{width:56px;height:56px;font-size:22px}}
 section#stream{grid-column:1/-1;scroll-margin-top:110px}
 @media (max-width:760px){section#stream{scroll-margin-top:96px}}
-.st-today{font-size:17px;color:var(--v2muted);margin:0}.st-today b{color:#fff}
-.st-crate{display:grid;gap:10px}
-.st-sub{margin:6px 0 0;font:700 17px var(--v2sans)!important;color:#fff;letter-spacing:0}
-.st-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-.st-focus .st-card{border:2px solid color-mix(in srgb,var(--mc) 70%,transparent);background:color-mix(in srgb,var(--mc) 9%,rgba(0,0,0,.25))}
-.st-focus .st-n{font-size:clamp(30px,5.2vw,40px)}
-.st-also .st-n{font-size:clamp(22px,3.6vw,26px)}
-.st-also .st-rec{width:52px;height:52px;font-size:20px}.st-also .st-card{grid-template-columns:52px minmax(0,1fr)}
-.st-card{--mc:#b48cff;position:relative;display:grid;grid-template-columns:64px minmax(0,1fr);gap:4px 14px;align-content:start;padding:16px;border-radius:16px;border:1px solid rgba(255,255,255,.12);background:rgba(0,0,0,.25);min-width:0}
-.st-card.alb{grid-column:1/-1}
-.st-rec{grid-row:1/span 2;width:64px;height:64px;border-radius:50%;display:grid;place-items:center;font-size:24px;background:radial-gradient(circle,var(--mc) 0 26%,#120b1d 27% 31%,#1d1430 32% 100%);box-shadow:inset 0 0 0 2px rgba(255,255,255,.08),0 0 0 3px color-mix(in srgb,var(--mc) 35%,transparent)}
-.st-rec span{filter:drop-shadow(0 1px 1px rgba(0,0,0,.6))}
-.st-card.spin .st-rec{animation:strot 3.2s linear infinite}@keyframes strot{to{transform:rotate(360deg)}}
-.st-t{margin:0;font:400 22px/1.1 var(--hfont,inherit)!important;font-family:var(--hfont)!important;color:#fff;overflow-wrap:anywhere}
-.st-a{margin:0;color:var(--v2muted);font-size:15px}
-.st-new{display:inline-block;vertical-align:middle;margin-left:6px;background:var(--gold);color:#1a0b14;font:700 12px var(--v2mono);letter-spacing:.08em;border-radius:99px;padding:3px 9px}
-.st-body{grid-column:1/-1;display:grid;gap:8px;margin-top:8px}
-.st-n{font:700 clamp(26px,4.6vw,34px)/1 var(--v2mono);color:#fff;font-variant-numeric:tabular-nums;letter-spacing:-.02em;overflow-wrap:anywhere}
-.st-n small{display:block;font:500 14px var(--v2sans);color:var(--v2muted);letter-spacing:0;margin-top:4px}
+.tp-deck{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;max-width:760px}
+.tp{--mc:#b48cff;appearance:none;font:inherit;color:#fff;text-align:left;cursor:pointer;display:grid;gap:8px;padding:10px 10px 12px;border-radius:14px;min-width:0;
+ background:linear-gradient(180deg,#2b1f40,#1a1129);border:2px solid rgba(255,255,255,.16);box-shadow:inset 0 -6px 0 rgba(0,0,0,.25)}
+.tp:hover{border-color:rgba(255,255,255,.4)}
+.tp{position:relative;overflow:visible}.tp-mic{position:absolute;bottom:6px;right:8px;width:clamp(28px,6vw,36px);height:auto;transform:rotate(-24deg);filter:drop-shadow(0 3px 4px rgba(0,0,0,.6));pointer-events:none}.tp:has(.tp-mic) .tp-n{padding-right:40px}
+.tp:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.tp[aria-pressed="true"]{border-color:var(--mc);box-shadow:0 0 0 3px color-mix(in srgb,var(--mc) 40%,transparent),inset 0 -6px 0 rgba(0,0,0,.25)}
+.tp-lab{background:var(--lab,var(--mc));color:#1a0b14;border-radius:8px;padding:6px 10px;display:grid;gap:1px;min-width:0}
+.tp-lab b{font-family:var(--hfont);font-weight:400;font-size:clamp(17px,3.2vw,22px);line-height:1.1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tp-lab span{font:600 13px var(--v2sans);opacity:.85;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tp-side{font:700 13px var(--v2mono);letter-spacing:.06em}
+.tp-win{height:58px;margin:0 6%;border-radius:99px;background:#0b0714;border:2px solid rgba(255,255,255,.12);display:flex;justify-content:space-between;align-items:center;padding:0 7%}
+.tp-reel{height:calc(var(--s)*1%);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,#fff 0 14%,#2a1d3f 15% 30%,#6b4a33 31% 100%);box-shadow:0 0 0 1px rgba(0,0,0,.6)}
+.tp-reel::after{content:"";display:block;width:100%;height:100%;border-radius:50%;background:repeating-conic-gradient(rgba(255,255,255,.55) 0 8deg,transparent 8deg 60deg);mask:radial-gradient(circle,transparent 0 13%,#000 14% 28%,transparent 29%);-webkit-mask:radial-gradient(circle,transparent 0 13%,#000 14% 28%,transparent 29%)}
+.tp[aria-pressed="true"] .tp-reel{animation:strot 2.6s linear infinite}@keyframes strot{to{transform:rotate(360deg)}}
+.tp-n{display:flex;justify-content:space-between;align-items:baseline;gap:6px;flex-wrap:wrap;font:700 18px var(--v2mono);padding:0 2px}
+.tp-n small{font:500 14px var(--v2sans);color:var(--v2muted)}
+.tp-now{display:grid;gap:8px;padding:14px 16px;border-radius:14px;border:1px solid color-mix(in srgb,var(--mc,#b48cff) 45%,transparent);background:color-mix(in srgb,var(--mc,#b48cff) 8%,rgba(0,0,0,.25))}
+.tp-now:empty{display:none}
+.tp-k{margin:0;font:600 14px var(--v2mono);letter-spacing:.06em;color:var(--mc)}
+.tp-big{font:700 clamp(28px,5vw,38px)/1 var(--v2mono);font-variant-numeric:tabular-nums;letter-spacing:-.02em;overflow-wrap:anywhere}
+.tp-big small{display:block;font:500 15px var(--v2sans);color:var(--v2muted);letter-spacing:0;margin-top:6px;line-height:1.35}
 .st-bar{height:14px;border-radius:99px;background:rgba(255,255,255,.1);overflow:hidden}
 .st-bar i{display:block;height:100%;width:0;border-radius:inherit;background:linear-gradient(90deg,#ff2a4b,#ff63a9,#a855f7);transition:width .6s ease}
-.st-goal{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;font-size:15px;color:var(--v2muted)}.st-goal b{color:#ffc6d2}
-.st-card .svc-btns{margin-top:4px}
-.st-src{font-size:13px;color:var(--v2muted);margin:0}.st-src a{color:inherit}
-.st-how{border:1px solid rgba(255,255,255,.12);border-radius:14px;padding:0 16px}
-.st-how>summary{display:flex;justify-content:space-between;align-items:center;gap:10px;min-height:52px;cursor:pointer;font-weight:700;font-size:17px;list-style:none}
-.st-how>summary::-webkit-details-marker{display:none}.st-how>summary b{font:500 14px var(--v2mono);color:var(--v2muted)}
-.st-how[open]>summary b{visibility:hidden}
+.st-goal{display:flex;justify-content:space-between;gap:4px 12px;flex-wrap:wrap;font-size:16px;color:var(--v2muted)}.st-goal b{color:#ffc6d2}
+.tp-now .svc-btns{margin-top:2px}
+#stream .svc-btns a.svc{font-size:16px!important;min-height:44px!important;padding:10px 14px!important}
+.st-new{display:inline-block;margin-left:6px;background:#fff;color:#1a0b14;font:700 12px var(--v2mono);border-radius:99px;padding:1px 7px;vertical-align:middle}
+.st-fold{border:1px solid rgba(255,255,255,.12);border-radius:14px;padding:0 16px}
+.st-fold>summary{display:flex;justify-content:space-between;align-items:center;gap:10px;min-height:52px;cursor:pointer;font-weight:700;font-size:17px;list-style:none}
+.st-fold>summary::-webkit-details-marker{display:none}.st-fold>summary b{font:500 14px var(--v2mono);color:var(--v2muted)}
+.st-fold[open]>summary b{visibility:hidden}
 .st-tips{margin:0 0 14px;padding-left:22px;display:grid;gap:8px;font-size:17px;line-height:1.4}
-.st-bcd{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:14px;align-items:center;padding:16px;border-radius:16px;background:color-mix(in srgb,var(--gold) 12%,transparent);border:1px solid color-mix(in srgb,var(--gold) 35%,transparent)}
-.st-bcd p{margin:0;font-size:17px;line-height:1.4}.st-bcd .st-bcd-k{font-weight:700;color:#fff;margin-bottom:4px}
-.st-bcd-btns{display:grid;gap:8px}.st-bcd .st-sh{font-size:15px;line-height:1.35;color:#fff}.st-bcd-btns .sc-btn{white-space:normal;text-align:center}
-@media (max-width:760px){.st-focus{grid-template-columns:minmax(0,1fr)}.st-also{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:10px;scrollbar-width:none;margin-inline:-4px;padding:0 4px 4px}
- .st-also::-webkit-scrollbar{display:none}.st-also .st-card{flex:0 0 88%;scroll-snap-align:start}.st-bcd{grid-template-columns:minmax(0,1fr)}}
-@media (prefers-reduced-motion:reduce){.st-card.spin .st-rec{animation:none}.st-bar i{transition:none}}
+.mg-list{display:grid;gap:10px;padding-bottom:14px}
+.mg{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 12px;align-items:center;padding:12px;border-radius:12px;background:rgba(0,0,0,.25)}
+.mg h3{margin:0;font:700 17px var(--v2sans)!important;color:#fff}.mg h3 span{font-weight:500;color:var(--v2muted);font-size:15px}
+.mg .st-bar{grid-column:1/-1;height:10px}.mg .st-goal{grid-column:1/-1;font-size:15px}
+.mg-n{font:700 17px var(--v2mono);text-align:right}
+.mg .svc-btns{grid-column:1/-1;margin-top:0}
+.st-go{display:grid;grid-template-columns:1fr 1fr;gap:10px}.st-go .sc-btn{white-space:normal;text-align:center}
+@media (max-width:520px){.tp-win{height:48px}.tp-n{font-size:16px}.tp{padding:8px 8px 10px}}
+@media (prefers-reduced-motion:reduce){.tp[aria-pressed="true"] .tp-reel{animation:none}.st-bar i{transition:none}}
 section#bdays{grid-column:1/-1;scroll-margin-top:110px}
 @media (max-width:760px){section#bdays{scroll-margin-top:96px}}
 .bd-cake{border-radius:16px;padding:16px 10px 0;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.1);overflow:hidden}
@@ -1651,48 +1722,44 @@ html[data-bday] .v2xf{background:linear-gradient(90deg,#ff2a4b,var(--bd) 50%,#a8
       </div>
     </section>
 
-    <section class="station stream" id="stream" aria-labelledby="streamH">
-      <h2 id="streamH"><small>On rotation · ARMY stream goals</small>Keep it spinning</h2>
-      <p class="help">Where ARMY's streaming goals stand right now. Tap play on a song, then keep it in your rotation 💜</p>
-      <div class="st-today" id="stToday" aria-live="polite"></div>
-      <div class="st-crate" id="stCrate"><p class="sc-wait">Loading the stream counts…</p></div>
-      <details class="st-how">
-        <summary><span>🎧 Stream like a DJ: 4 quick tips</span><b>Open ▾</b></summary>
-        <ol class="st-tips">
-          <li><b>Mix your set.</b> Put the goal songs in a playlist with other songs between them. Looping one song over and over may not count.</li>
-          <li><b>Let it play.</b> Play each song all the way through, with the volume up, not muted.</li>
-          <li><b>Every account helps.</b> In the Spotify app, Free and Premium both count. Stay logged in.</li>
-          <li><b>Stream together.</b> Join @minabtshyung's streaming party on Stationhead, or a challenge on BCD. On Stationhead, your listens only count if you connect <b>Spotify Premium</b> first.</li>
-        </ol>
-      </details>
-      <div class="st-bcd">
-        <div>
-          <p class="st-bcd-k">Want challenges and leaderboards?</p>
-          <p>BCD (b-cd.app) is an ARMY-made app with streaming challenges, charts and games. Head there to compete, then come back here for the quick count.</p>
-        </div>
-        <div class="st-bcd-btns">
-          <a class="sc-btn pri" href="https://b-cd.app" target="_blank" rel="noopener" data-track="stream/bcd">Go to BCD challenges →</a>
-          <a class="sc-btn" href="https://www.stationhead.com/minabtshyung" target="_blank" rel="noopener" data-track="stream/stationhead">Stream with @minabtshyung on Stationhead</a>
-          <p class="st-sh">⚠️ Stationhead only counts your streams if you connect <b>Spotify Premium</b>.</p>
-        </div>
-      </div>
-      <p class="v-note" id="stNote">Counts are Spotify streams from kworb.net and BIGHIT MUSIC. Between updates, the "about now" number is an estimate from each song's daily streams. DJ Spin That isn't connected to BCD.</p>
-    </section>
-
     <section class="station disco" id="disco">
       <h2><small>Station 6 · The checklist</small>BTS discography: played and still in the vault</h2>
-      <p class="help">Every BTS song from 2013 to now, including Japanese originals, solo tracks on group albums, the ARIRANG album and the SWIM member remixes, checked against the BTS Wiki. Hover over a song, or tap it on a phone, to see where it was played.</p>
+      <p class="help">Every BTS song since 2013. Tap a song to see where it was played.</p>
       <div class="disco-top">
         <div class="disco-count"><b id="discoPlayed">0</b> of <span id="discoTotal">0</span> played <span class="bar" aria-hidden="true"><i id="discoBar"></i></span></div>
         <div class="seg" role="group" aria-label="Show songs">
           <button type="button" data-f="all" aria-pressed="true">All</button>
           <button type="button" data-f="played" aria-pressed="false">Played</button>
           <button type="button" data-f="left" aria-pressed="false">Still in the vault</button>
+          <button type="button" data-f="holiday" aria-pressed="false" class="hol-only">🎄 Holiday</button>
         </div>
       </div>
-      <div class="disco-search"><label for="discoQ">Has it been played? Search a song</label><input id="discoQ" type="search" autocomplete="off" spellcheck="false" placeholder="e.g. Sea, Spring Day, Butterfly"><div id="discoHits" aria-live="polite"></div></div>
-      <div class="disco-tools"><button type="button" id="discoOpen">Open all albums</button><button type="button" id="discoClose">Close all</button></div>
+      <div class="disco-search"><label for="discoQ" class="vh">Has it been played? Search a song</label><input id="discoQ" type="search" autocomplete="off" spellcheck="false" placeholder="🔍 Search a song"><div id="discoHits" aria-live="polite"></div></div>
+      <div class="disco-tools"><button type="button" id="discoOpen">Open all</button><button type="button" id="discoClose">Close all</button></div>
       <div class="disco-list" id="discoList"></div>
+      <p class="v-note">Includes Japanese originals, solo tracks on group albums, the ARIRANG album and the SWIM member remixes, checked against the BTS Wiki.</p>
+    </section>
+
+    <section class="station stream" id="stream" aria-labelledby="streamH">
+      <h2 id="streamH"><small>On rotation · ARMY stream goals</small>Keep it spinning</h2>
+      <p class="help">Pick a tape to load it into the deck, then hit play 💜 The reels fill up as ARMY gets closer to the goal.</p>
+      <div class="tp-deck" id="tpDeck" role="group" aria-label="Stream goal tapes"><p class="sc-wait">Loading the tapes…</p></div>
+      <div class="tp-now" id="tpNow" aria-live="polite"></div>
+      <details class="st-fold" id="stMore"><summary><span>📼 More goals on rotation</span><b>Open ▾</b></summary><div class="mg-list" id="mgList"></div></details>
+      <div class="st-go">
+        <a class="sc-btn pri" href="https://b-cd.app" target="_blank" rel="noopener" data-track="stream/bcd">BCD challenges →</a>
+        <a class="sc-btn" href="https://www.stationhead.com/minabtshyung" target="_blank" rel="noopener" data-track="stream/stationhead">Stationhead party</a>
+      </div>
+      <details class="st-fold"><summary><span>🎧 Stream like a DJ: tips</span><b>Open ▾</b></summary>
+        <ol class="st-tips">
+          <li><b>Mix your set.</b> Put the goal songs in a playlist with other songs between them. Looping one song over and over may not count.</li>
+          <li><b>Let it play.</b> Play each song all the way through, with the volume up, not muted.</li>
+          <li><b>Every account helps.</b> In the Spotify app, Free and Premium both count. Stay logged in.</li>
+          <li><b>Stream together.</b> Join @minabtshyung's party on Stationhead (connect <b>Spotify Premium</b> first, or your listens won't count), or a challenge on BCD, the ARMY-made app at b-cd.app.</li>
+          <li><b>Spotify goals need Spotify plays.</b> Haegeum's road to 1 billion counts Spotify plays only.</li>
+        </ol>
+      </details>
+      <p class="v-note" id="stNote">Spotify counts from kworb.net and BIGHIT MUSIC, updated daily. Between updates, the count is an estimate from each song's daily streams. DJ Spin That isn't connected to BCD.</p>
     </section>
 
     <section class="station" id="city">
@@ -1744,16 +1811,20 @@ html[data-bday] .v2xf{background:linear-gradient(90deg,#ff2a4b,var(--bd) 50%,#a8
 
     <section class="station credits" id="credits">
       <details id="crDetails"><summary class="fix-sum"><span><small>Station 7 · Liner notes</small>Who wrote and produced it</span><b>Open ▾</b></summary>
-      <p class="help">The songwriters and producers behind every solo and subunit song on BTS albums. Member names are highlighted, so you can see who wrote their own song. Solo songs also link to their official short film or comeback trailer and to behind-the-scenes videos.</p>
-      <div class="cr-filter" id="crFilter" role="group" aria-label="Show credits for"></div>
-      <p class="cr-stat" id="crStat"></p>
-      <div class="unit-grid" id="crList"></div>
-      <p class="v-note">Main credits come from album liner notes as listed by Tidal, Deezer and fan wikis. Some songs have more writers than shown here, so tap Full credits to see every name.</p>
+      <div class="ln-in">
+        <p class="help">Pick a member to read their liner notes: who wrote and produced each solo and subunit song. Tap a song for the full list and its film.</p>
+        <div class="ln-pick" id="lnPick" role="group" aria-label="Pick a member"></div>
+        <div class="ln-sleeve" id="lnSleeve" aria-live="polite"></div>
+        <div class="ln-list" id="lnList"></div>
+        <button type="button" class="ln-more" id="lnMore" hidden></button>
+        <p class="ln-note">Main credits come from album liner notes as listed by Tidal, Deezer and fan wikis. Some songs have more writers than shown, so tap Full credits to see every name.</p>
+      </div>
       </details>
     </section>
     <section class="station units" id="units">
       <h2><small>Station 8 · Subunits</small>Subunit songs played on the tour</h2>
-      <p class="help">Rap line is RM, SUGA and j-hope. Vocal line is Jin, Jimin, V and Jung Kook. Here's every subunit song BTS has pulled out so far, and the ones still waiting.</p>
+      <p class="help">Rap line is RM, SUGA and j-hope. Vocal line is Jin, Jimin, V and Jung Kook. Duos & trios are the smaller pairings, like Jimin &amp; V on Friends. Here's every subunit song BTS has pulled out so far, and the ones still waiting.</p>
+      <div class="unit-tabs" id="unitTabs" role="group" aria-label="Show subunit"></div>
       <div class="unit-grid" id="unitPlayed"></div>
       <div class="unit-left"><div class="eyebrow" style="color:var(--muted)">Not played yet</div><div class="unit-chips" id="unitLeft"></div></div>
     </section>
@@ -2441,6 +2512,11 @@ nightSel.addEventListener("change",()=>track("city/"+citySel.value+"/"+(nightSel
 
 /* ---------- Discography checklist ---------- */
 const SOLO=m=>"Solo · "+m;
+const HOLIDAY_ALB="🎄 Christmas & holiday songs";
+const HOL_YEAR={"Christmas Day":2013,"Dynamite (Holiday Remix)":2020,"Butter (Holiday Remix)":2021,"Christmas Love":2020,"Snow Flower":2020,"Christmas Tree":2021,"It's Beginning to Look a Lot Like Christmas":2022,"White Christmas":2024,"The Christmas Song":2025};
+const HOL_NOTE={"Christmas Day":"Jimin & Jung Kook's Korean take on “Mistletoe”","Snow Flower":"feat. Peakboy","Christmas Tree":"Our Beloved Summer OST","It's Beginning to Look a Lot Like Christmas":"cover","White Christmas":"duet with Bing Crosby","The Christmas Song":"cover"};
+const holOn=()=>document.documentElement.classList.contains("holiday");
+const discoNow=()=>holOn()?[...DISCO.filter(a=>a[0]===HOLIDAY_ALB),...DISCO.filter(a=>a[0]!==HOLIDAY_ALB)]:DISCO.filter(a=>a[0]!==HOLIDAY_ALB);
 const DISCO=[
  ["2 Cool 4 Skool",2013,[["Intro: 2 Cool 4 Skool",SOLO("RM")],["We Are Bulletproof Pt.2"],["No More Dream"],["I Like It"],["Outro: Circle Room Cypher"],["Path"]]],
  ["O!RUL8,2?",2013,[["Intro: O!RUL8,2?",SOLO("RM")],["N.O"],["We On"],["If I Ruled the World"],["Coffee"],["Cypher Pt.1","Rap line"],["Attack on Bangtan"],["Paldogangsan"],["Outro: Luv in Skool"]]],
@@ -2460,10 +2536,12 @@ const DISCO=[
  ["Singles & soundtracks","2018–2023",[["DDAENG","Rap line"],["Heartbeat"],["Dynamite"],["Butter"],["Permission to Dance"],["Take Two"],["The Planet"]]],
  ["Japanese originals","2015–2021",[["Wake Up"],["The Stars"],["For You"],["Good Day"],["Wishing on a Star"],["Crystal Snow"],["Don't Leave Me"],["Let Go"],["Lights"],["Your Eyes Tell"],["Stay Gold"],["Film out"]]],
  ["ARIRANG",2026,[["Body to Body"],["Hooligan"],["Aliens"],["FYA"],["2.0"],["No. 29 (Interlude)"],["SWIM"],["Merry Go Round"],["NORMAL"],["NORMAL (Korean Ver.)"],["Like Animals"],["they don't know 'bout us"],["One More Night"],["Please"],["Into the Sun"],["Come Over"]]],
+ /* Christmas & holiday songs: only shown while the holiday look is on (Nov 30 – Dec 31). Checked against Rolling Stone, Soompi, Billboard, Korea Herald. Not counted in the "x of y played" total. */
+ [HOLIDAY_ALB,"2013–2025",[["Christmas Day","Jimin & Jung Kook"],["Dynamite (Holiday Remix)","OT7"],["Butter (Holiday Remix)","OT7"],["Christmas Love",SOLO("Jimin")],["Snow Flower",SOLO("V")],["Christmas Tree",SOLO("V")],["It's Beginning to Look a Lot Like Christmas",SOLO("V")],["White Christmas",SOLO("V")],["The Christmas Song",SOLO("Jung Kook")]]],
  ["ARIRANG · SWIM member remixes",2026,[["SWIM with RM (Chill Hip Hop Remix)"],["SWIM with Jin (Alternative Rock Remix)"],["SWIM with SUGA (Melodic Techno Remix)"],["SWIM with j-hope (Afrobeat Remix)"],["SWIM with Jimin (Slow Jam R&B Remix)"],["SWIM with V (Electronic Remix)"],["SWIM with Jung Kook (Acoustic Lofi Remix)"]]]
 ];
 const MAIN_SET=new Set(["dynamite","butter","runbts","fire","nottoday","micdrop","fakelove","idol","bodytobody","hooligan","aliens","fya","20","swim","merrygoround","normal","likeanimals","theydontknowboutus","please","intothesun","comeover"]);
-const SUBUNITS=new Set(["Rap line","Vocal line","Jin, j-hope & Jung Kook","Jimin & V","RM & SUGA"]);
+const SUBUNITS=new Set(["Rap line","Vocal line","Jin, j-hope & Jung Kook","Jimin & V","RM & SUGA","Jimin & Jung Kook"]);
 const UNIT_WHO={"Rap line":"Rap line · RM, SUGA, j-hope","Vocal line":"Vocal line · Jin, Jimin, V, Jung Kook"};
 const nk=t=>String(t).toLowerCase().replace(/[^a-z0-9]/g,"");
 let discoFilter="all";
@@ -2476,17 +2554,18 @@ function playsByKey(){const m={};SHOWS.forEach(s=>s.songTitles.forEach(t=>{(m[nk
 function placesText(pl){return pl.map(s=>`${s.city} N${(s.night.match(/\d+/)||[""])[0]}${s.date?" ("+fmtDate(s.date)+")":""}`).join(", ")}
 function renderDisco(){
   const P=playsByKey();const known=new Set();let played=0,total=0;
-  const groups=DISCO.map(([alb,yr,tracks])=>{
-    const items=tracks.map(([t,unit])=>{const k=nk(t);known.add(k);const pl=P[k]||[];const main=MAIN_SET.has(k);if(!main){total++;if(pl.length)played++}
-      const tip=main?`<b>Main set</b>Part of the regular setlist, played every night.`:pl.length?`<b>Played ${pl.length}×</b>${esc(placesText(pl))}`:`<b>Still in the vault</b>Not played yet on the ARIRANG tour.`;
+  const groups=discoNow().map(([alb,yr,tracks])=>{const hol=alb===HOLIDAY_ALB;
+    const items=tracks.map(([t,unit])=>{const k=nk(t);known.add(k);const pl=P[k]||[];const main=MAIN_SET.has(k);if(!main&&!hol){total++;if(pl.length)played++}
+      const tip=hol?(pl.length?`<b>🎄 Spun on tour ${pl.length}×</b>First at ${esc(placesText(pl.slice(0,1)))}${pl.length>1?". Also "+esc(placesText(pl.slice(1))):""}`:`<b>🎄 ${HOL_YEAR[t]||""}${HOL_NOTE[t]?" · "+esc(HOL_NOTE[t]):""}</b>Not spun on the ARIRANG tour yet. If the DJ plays it, it lights up here with the tour stop.`):main?`<b>Main set</b>Part of the regular setlist, played every night.`:pl.length?`<b>Played ${pl.length}×</b>${esc(placesText(pl))}`:`<b>Still in the vault</b>Not played yet on the ARIRANG tour.`;
       return `<li><button type="button" class="dsong${pl.length&&!main?" on":""}${main?" main":""}" aria-label="${esc(t)}: ${pl.length?"played "+pl.length+(pl.length===1?" time":" times"):"not played yet"}"><span class="box" aria-hidden="true"></span><span>${esc(t)}${pl.length>1?`<span class="n">${pl.length}×</span>`:""}</span>${unit?`<span class="tag">${esc(unit.replace("Solo · ",""))}</span>`:""}<span class="tip" role="tooltip">${tip}</span></button></li>`}).join("");
     const pc=tracks.filter(([t])=>!MAIN_SET.has(nk(t))&&(P[nk(t)]||[]).length).length,tc=tracks.filter(([t])=>!MAIN_SET.has(nk(t))).length;
-    return `<details class="alb" data-alb="${esc(alb)}"><summary><span class="an">${esc(alb)}</span><span class="ay">${yr}</span><span class="ac">${pc}/${tc}</span></summary><ul>${items}</ul></details>`});
+    return `<details class="alb${hol?" hol":""}" data-alb="${esc(alb)}"><summary><span class="an">${esc(alb)}</span><span class="ay">${yr}</span><span class="ac">${pc}/${tc}</span></summary><ul>${items}</ul></details>`});
   const extra=Object.keys(P).filter(k=>!known.has(k));
   if(extra.length){const items=extra.map(k=>{const pl=P[k];const t=pl[0].songTitles.find(x=>nk(x)===k);played++;total++;return `<li><button type="button" class="dsong on"><span class="box" aria-hidden="true"></span><span>${esc(t)}</span><span class="tip" role="tooltip"><b>Played ${pl.length}×</b>${esc(placesText(pl))}</span></button></li>`}).join("");groups.push(`<details class="alb" data-alb="Other"><summary><span class="an">Other songs played</span><span class="ac">${extra.length}</span></summary><ul>${items}</ul></details>`)}
   const list=$("#discoList");const openNow=new Set([...list.querySelectorAll("details.alb[open]")].map(d=>d.dataset.alb));
+  const first=!list.children.length;
   list.innerHTML=groups.join("");list.className="disco-list f-"+discoFilter;
-  list.querySelectorAll("details.alb").forEach(d=>{if(discoFilter!=="all"||openNow.has(d.dataset.alb))d.open=true});
+  list.querySelectorAll("details.alb").forEach(d=>{if(discoFilter!=="all"||openNow.has(d.dataset.alb)||(first&&d.classList.contains("hol")))d.open=true});
   $("#discoPlayed").textContent=played;$("#discoTotal").textContent=total;$("#discoBar").style.width=(total?played/total*100:0)+"%";
   list.querySelectorAll(".alb").forEach(a=>a.classList.toggle("empty",discoFilter!=="all"&&![...a.querySelectorAll(".dsong")].some(b=>getComputedStyle(b).display!=="none")));
   renderUnits(P);
@@ -2516,14 +2595,20 @@ $("#discoList").addEventListener("click",e=>{const b=e.target.closest(".dsong");
 document.addEventListener("click",e=>{if(!e.target.closest(".dsong"))document.querySelectorAll(".dsong.show").forEach(x=>x.classList.remove("show"))});
 
 /* ---------- Station 5: subunits ---------- */
+let unitTab="all";
+const UNIT_TABS=[["all","All"],["Rap line","Rap line"],["Vocal line","Vocal line"],["duos","Duos & trios"],["holiday","🎄 Holiday"]];
 function renderUnits(P){
-  const all=[];DISCO.forEach(([alb,yr,tr])=>tr.forEach(([t,u])=>{if(u&&SUBUNITS.has(u))all.push({t,u,alb,yr})}));
+  const every=[];discoNow().forEach(([alb,yr,tr])=>tr.forEach(([t,u])=>{if(u&&SUBUNITS.has(u))every.push({t,u,alb,yr,hol:alb===HOLIDAY_ALB})}));
+  const tabs=UNIT_TABS.filter(([k])=>k!=="holiday"||every.some(x=>x.hol));if(!tabs.some(([k])=>k===unitTab))unitTab="all";
+  $("#unitTabs").innerHTML=tabs.map(([k,l])=>`<button type="button" data-u="${esc(k)}" aria-pressed="${unitTab===k}">${esc(l)}</button>`).join("");
+  const all=every.filter(x=>unitTab==="all"||(unitTab==="holiday"?x.hol:unitTab==="duos"?x.u!=="Rap line"&&x.u!=="Vocal line":x.u===unitTab));
   const played=all.filter(x=>P[nk(x.t)]),left=all.filter(x=>!P[nk(x.t)]);
   const rows=played.map(x=>{const pl=P[nk(x.t)];const title=pl[0].songTitles.find(y=>nk(y)===nk(x.t))||x.t;
     return `<details class="urow"><summary><span class="ut">${esc(title)}</span><span class="uu">${esc(x.u)}</span><span class="uw">${pl.map(s=>`<b>${esc(s.city)}</b> ${esc(s.night.replace(" (FESTA)",""))}`).join(", ")} · ${esc(x.alb)} ${x.yr}</span></summary><div class="uplay">${svcButtons(title)}</div></details>`});
-  $("#unitPlayed").innerHTML=rows.length?rows.join(""):`<p class="help">No subunit songs yet.</p>`;
-  $("#unitLeft").innerHTML=left.map(x=>`<span>${esc(x.t)}<i>${esc(x.u==="Rap line"||x.u==="Vocal line"?x.u:x.u)}</i></span>`).join("");
+  $("#unitPlayed").innerHTML=rows.length?rows.join(""):`<p class="help">${unitTab==="all"?"No subunit songs yet.":"None of these have been played on the tour yet."}</p>`;
+  $("#unitLeft").innerHTML=left.length?left.map(x=>`<span>${x.hol?"🎄 ":""}${esc(x.t)}<i>${esc(x.u)}${x.hol&&HOL_YEAR[x.t]?" · "+HOL_YEAR[x.t]:""}</i></span>`).join(""):`<span class="none">All of them have been played 🎉</span>`;
 }
+$("#unitTabs").addEventListener("click",e=>{const b=e.target.closest("button[data-u]");if(!b)return;unitTab=b.dataset.u;renderUnits(playsByKey());track("units-tab/"+unitTab)});
 
 
 /* ---------- Station 4: liner notes (credits + behind the scenes) ---------- */
@@ -2592,13 +2677,13 @@ const ytS=q=>"https://www.youtube.com/results?search_query="+encodeURIComponent(
 function behindQuery(title,artist){return `${artist} ${title.replace(/\s*\((feat|with|Prologue|Zero)[^)]*\)\s*/gi," ").replace(/^(Intro|Outro|Interlude|Trivia [^:]+):\s*/,"")} behind the scenes`.replace(/\s+/g," ").trim()}
 let crFilter="all";
 function creditSongs(){
-  const out=[];DISCO.forEach(([alb,yr,tr])=>tr.forEach(([t,u])=>{if(!u)return;
+  const out=[];DISCO.forEach(([alb,yr,tr])=>tr.forEach(([t,u])=>{if(!u||alb===HOLIDAY_ALB)return;
     const solo=u.startsWith("Solo · ");const who=solo?[u.slice(7)]:(UNIT_MEMBERS[u]||[]);
     out.push({t,u:solo?u.slice(7):u,solo,who,alb,yr,c:CREDITS[t]||{w:null,p:null}})}));
   return out;
 }
 function nameList(arr,who){return arr.map(n=>MEMBER_NAMES.includes(n)?`<b>${esc(n)}</b>`:esc(n)).join(", ")}
-function renderCredits(){
+function renderCredits(){if(window.lnDraw)window.lnDraw();if(!$("#crFilter"))return;
   const all=creditSongs();const P=playsByKey();
   const opts=[["all","All"],...MEMBER_NAMES.map(m=>[m,m]),["units","Subunits"]];
   $("#crFilter").innerHTML=opts.map(([k,l])=>`<button type="button" data-f="${esc(k)}" aria-pressed="${crFilter===k}">${esc(l)}</button>`).join("");
@@ -2628,9 +2713,9 @@ function renderCredits(){
 const FILM_ALIAS={"Singularity":"Intro: Singularity","Serendipity":"Intro: Serendipity","Persona":"Intro: Persona","Seesaw":"Trivia 轉: Seesaw","Trivia 承: Love":"Trivia 承: Love"};
 function biasBehind(m,t){const a=m.id==="suga"&&/Haegeum|Daechwita|People|Amygdala/.test(t)?"Agust D":m.en;const ft=FILM_ALIAS[t]||t;const film=SOLO_FILMS[ft];
   return `<div class="bts-link cr-links">${film?`<a class="film" data-cr="film" href="${ytS("BTS "+film)}" target="_blank" rel="noopener">▶ ${FILM_KIND(ft)} ↗</a>`:""}<a data-cr="behind" href="${ytS(behindQuery(t,a))}" target="_blank" rel="noopener">Behind the scenes ↗</a></div>`}
-$("#crFilter").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;crFilter=b.dataset.f;renderCredits();track("credits-filter/"+crFilter)});
-$("#crList").addEventListener("click",e=>{const a=e.target.closest("a[data-cr]");if(a)track("credits-"+a.dataset.cr+"/"+a.closest("details").dataset.t)});
-$("#crList").addEventListener("toggle",e=>{if(e.target.open&&e.target.dataset.t)track("credits-open/"+e.target.dataset.t)},true);
+$("#crFilter")&&$("#crFilter").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;crFilter=b.dataset.f;renderCredits();track("credits-filter/"+crFilter)});
+$("#crList")&&$("#crList").addEventListener("click",e=>{const a=e.target.closest("a[data-cr]");if(a)track("credits-"+a.dataset.cr+"/"+a.closest("details").dataset.t)});
+$("#crList")&&$("#crList").addEventListener("toggle",e=>{if(e.target.open&&e.target.dataset.t)track("credits-open/"+e.target.dataset.t)},true);
 
 /* ---------- Freebies: photocard maker ---------- */
 const PC_W=650,PC_H=1004;
@@ -3182,7 +3267,7 @@ function renderInfo(){
   if(last&&lb){lb.hidden=false;lb.setAttribute("role","button");lb.tabIndex=0;
     lb.innerHTML=`<span class="k">LAST NIGHT</span><span><b>${esc(last.city)} ${esc(last.night)}</b> · ${esc(last.songTitles.join(" × "))}</span><span class="r">Every surprise song, city by city →</span>`;
     lb.onclick=()=>{openShow(last);track("v2/last")};lb.onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();lb.click()}}}
-  try{const total=DISCO.reduce((n,a)=>n+(a[2]||[]).length,0),played=Object.keys(SONGS).length;const c=q("#h2Check");if(c&&total)c.textContent=`${played} / ${total}`;const ss=q("#h2Shows");if(ss)ss.textContent=`${SHOWS.filter(s=>s.status==="played").length} shows`}catch(e){}
+  try{const total=DISCO.reduce((n,a)=>n+(a[0]===HOLIDAY_ALB?0:(a[2]||[]).length),0),played=Object.keys(SONGS).length;const c=q("#h2Check");if(c&&total)c.textContent=`${played} / ${total}`;const ss=q("#h2Shows");if(ss)ss.textContent=`${SHOWS.filter(s=>s.status==="played").length} shows`}catch(e){}
 }
 
 /* ---- two-deck spin ---- */
@@ -3519,60 +3604,112 @@ render();
 })();
 </script>
 <script>
-/* ---------- Music: Keep it spinning (ARMY stream goals). Counts live in streams.json, never in this file ---------- */
+function LN_SONGS(){let P={};try{P=playsByKey()}catch(_){}return creditSongs().filter(x=>typeof HOLIDAY_ALB==="undefined"||x.alb!==HOLIDAY_ALB).map(x=>({...x,played:!!P[nk(x.t)],film:SOLO_FILMS[x.t]||null}))}
+/* ---------- Station 7: Liner notes (record-sleeve version). Uses LN_SONGS() → [{t,u,solo,who,alb,yr,c:{w,p,note,komca},played,film}] ---------- */
 (function(){
-const crate=document.getElementById("stCrate");if(!crate)return;
+const pick=document.getElementById("lnPick");if(!pick)return;
+const E=s=>String(s==null?"":s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const M=[["RM","🐨","#c9ced8"],["Jin","🐹","#ff8fc8"],["SUGA","🐱","#c9ced8"],["j-hope","🐿️","#f4f4f8"],["Jimin","🐥","#8a8f9c"],["V","🐯","#ff4d5e"],["Jung Kook","🐰","#e8c46a"],["units","💜","#b48cff","Subunits"],["all","🎶","#f26ad0","All songs"]];
+const NAMES=M.slice(0,7).map(m=>m[0]);
+const yt=q=>"https://www.youtube.com/results?search_query="+encodeURIComponent(q);
+const kind=f=>/Short Film/.test(f)?"WINGS short film":/Wonder/.test(f)?"Official film":"Comeback trailer";
+const SHOW=6;let who="RM",showAll=false;
+const names=a=>a.map(n=>NAMES.includes(n)?`<em>${E(n)}</em>`:E(n)).join(", ");
+const tr=p=>{try{track(p)}catch(_){}};
+function songs(){const all=LN_SONGS();return all.filter(x=>who==="all"||(who==="units"?!x.solo:x.who.includes(who)))}
+function draw(){
+  const m=M.find(x=>x[0]===who);
+  pick.innerHTML=M.map(([k,e,c,l])=>`<button type="button" data-k="${E(k)}" style="--mic:${c}" aria-pressed="${k===who}"><span aria-hidden="true">${e}</span>${E(l||k)}</button>`).join("");
+  const list=songs(),known=list.filter(x=>x.c.w);
+  const wrote=known.filter(x=>x.who.some(n=>x.c.w.includes(n))).length;
+  const prod=list.filter(x=>x.c.p&&x.who.some(n=>x.c.p.includes(n))).length;
+  const played=list.filter(x=>x.played).length;
+  const title=who==="all"?"All solo & subunit songs":who==="units"?"Subunit songs":`${who}'s solo & subunit songs`;
+  const by=who==="all"||who==="units"?"a member":who;
+  const sl=document.getElementById("lnSleeve");sl.style.setProperty("--mic",m[2]);
+  sl.innerHTML=`<div class="ln-disc" aria-hidden="true">${m[1]}</div><h3>${E(title)}</h3>
+<div class="ln-nums"><span>✍️ Wrote <b>${wrote}</b> of ${known.length}</span><span>🎛️ Produced <b>${prod}</b></span><span>🎤 On tour <b>${played}</b></span></div>
+<p>${known.length?`${by==="a member"?"A member":E(by)} is a songwriter on ${wrote} of the ${known.length} songs with confirmed credits${list.length>known.length?` (${list.length-known.length} not confirmed yet)`:""}.`:"No confirmed credits yet."}</p>`;
+  const L=document.getElementById("lnList");L.style.setProperty("--mic",m[2]);
+  const vis=showAll?list:list.slice(0,SHOW);
+  L.innerHTML=vis.map(x=>{const w=x.c.w,p=x.c.p;
+    const wr=w?x.who.filter(n=>w.includes(n)):[],pr=p?x.who.filter(n=>p.includes(n)):[];
+    const b=[...(wr.length?[`<span>✍️ ${x.solo?"Wrote it":"Written by "+E(wr.join(", "))}</span>`]:[]),...(pr.length?[`<span>🎛️ ${x.solo?"Produced it":"Produced by "+E(pr.join(" & "))}</span>`]:[]),...(x.played?['<span class="alt">🎤 Played on tour</span>']:[])].join("");
+    const art=x.solo?x.u:"BTS";const links=[];
+    if(x.film)links.push(`<a class="film" href="${yt("BTS "+x.film)}" target="_blank" rel="noopener" data-ln="film">▶ ${kind(x.film)} ↗</a>`);
+    if(x.solo)links.push(`<a href="${yt(("BTS "+x.u+" "+x.t.replace(/\s*\((feat|with|Prologue|Zero)[^)]*\)\s*/gi," ").replace(/^(Intro|Outro|Interlude|Trivia [^:]+):\s*/,"")+" behind the scenes").replace(/\s+/g," "))}" target="_blank" rel="noopener" data-ln="behind">Behind the scenes ↗</a>`);
+    links.push(`<a href="https://genius.com/search?q=${encodeURIComponent("BTS "+x.t)}" target="_blank" rel="noopener" data-ln="full">Full credits ↗</a>`);
+    return `<details class="ln-row" data-t="${E(x.t)}"><summary><span class="ln-t"><span>${E(x.t)}</span><i>More ▾</i></span>
+<span class="ln-m">${E(x.alb)} · ${x.yr} · ${E(x.solo?"Solo":x.u)}${x.c.note?" · "+E(x.c.note):""}</span>${b?`<span class="ln-b">${b}</span>`:""}</summary>
+<div class="ln-body"><p><b>Written by:</b> ${w?names(w):"Not confirmed yet. Tap Full credits."}</p><p><b>Produced by:</b> ${p?names(p):"Not confirmed yet. Tap Full credits."}</p><div class="ln-links">${links.join("")}</div></div></details>`}).join("");
+  const more=document.getElementById("lnMore");more.hidden=list.length<=SHOW;
+  more.textContent=showAll?"Show fewer":`Show all ${list.length} songs`;
+}
+pick.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;who=b.dataset.k;showAll=false;draw();tr("credits-filter/"+who)});
+document.getElementById("lnMore").addEventListener("click",()=>{showAll=!showAll;draw();if(!showAll)pick.scrollIntoView({block:"nearest"})});
+document.getElementById("lnList").addEventListener("click",e=>{const a=e.target.closest("a[data-ln]");if(a)tr("credits-"+a.dataset.ln+"/"+a.closest("details").dataset.t)});
+window.lnDraw=draw;draw();
+})();
+
+</script>
+<script>
+/* ---------- Music: Keep it spinning (two stream-goal tapes). Counts live in streams.json, never in this file ---------- */
+(function(){
+const deck=document.getElementById("tpDeck");if(!deck)return;
+const now$=document.getElementById("tpNow"),more=document.getElementById("mgList");
 const E=s=>String(s==null?"":s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const fmt=n=>Math.round(n).toLocaleString("en-US");
-const big=n=>n>=1e9?(+(n/1e9).toFixed(2))+"B":Math.round(n/1e6)+"M";
+const big=n=>n>=1e9?(+(n/1e9).toFixed(2))+"B":n>=1e6?(+(n/1e6).toFixed(n<1e7?1:0))+"M":Math.round(n/1e3)+"K";
 const MON=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
-const day=iso=>{const [y,m,d]=String(iso).split("-").map(Number);return MON[m-1]+" "+d};
+const day=iso=>{const [y,m,d]=String(iso).slice(0,10).split("-").map(Number);return MON[m-1]+" "+d};
 const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
-let songs=[];
+let songs=[],focus=[],sel=0;
 function est(x){if(!x.streams)return null;if(!x.daily||!x.asOf)return x.streams;
   const days=Math.min(10,Math.max(0,(Date.now()-Date.parse(x.asOf+"T00:00:00Z"))/864e5));return x.streams+x.daily*days}
-function eta(x,now){if(x.deadline){const ms=Date.parse(x.deadline)-Date.now();if(ms>0){const d=Math.ceil(ms/864e5);
+const pct=(x,n)=>n?Math.min(100,n/x.goal*100):0;
+function eta(x,n){if(x.deadline){const ms=Date.parse(x.deadline)-Date.now();if(ms>0){const d=Math.ceil(ms/864e5);
     return `${d} day${d===1?"":"s"} left in week 1 · about ${(x.goal/7/1e6).toFixed(2)}M streams a day`}}
-  if(!x.daily||now==null)return "";const left=x.goal-now;if(left<=0)return "Goal reached 🎉";
-  const d=Math.ceil(left/x.daily);const t=new Date(Date.now()+d*864e5);return `≈ ${d} day${d===1?"":"s"} at today's pace (around ${MON[t.getMonth()]} ${t.getDate()})`}
+  if(!x.daily||n==null)return "";const left=x.goal-n;if(left<=0)return "Goal reached 🎉";
+  const d=Math.ceil(left/x.daily);const t=new Date(Date.now()+d*864e5);return `≈ ${d} days at today's pace (around ${MON[t.getMonth()]} ${t.getDate()})`}
 function svc(x){const b=svcButtons(x.title,x.artist);if(!x.spotify)return b;
-  /* exact track link: drop data-t so the phone "spotify:search" handler leaves it alone (open.spotify.com/track opens the app) */
   return b.replace(/<a class="svc sp" data-t="[^"]*" data-a="[^"]*" href="[^"]*"/,`<a class="svc sp" href="${E(x.spotify)}"`)}
-function card(x){const now=est(x);const pct=now?Math.min(100,now/x.goal*100):0;
-  const n=now==null?`<div class="st-n">Just dropped<small>Out ${day(x.released)} · the first count shows up after Spotify's next daily update</small></div>`
-   :`<div class="st-n"><span data-live="${E(x.id)}">${fmt(now)}</span><small>Spotify streams, about now${x.daily?` · counted ${fmt(x.streams)} on ${day(x.asOf)}`:""}</small></div>`;
-  return `<article class="st-card" style="--mc:${E(x.color)}" data-id="${E(x.id)}">
-<div class="st-rec" aria-hidden="true"><span>${x.emoji}</span></div>
-<h3 class="st-t">${E(x.short||x.title)}${x.isNew?'<span class="st-new">NEW</span>':""}</h3>
-<p class="st-a">${E(x.artist)}${x.who&&x.who!==x.artist?` · ${E(x.who)}`:""}</p>
-<div class="st-body">${n}
-<div class="st-bar" role="progressbar" aria-label="${E(x.short||x.title)}: progress to ${big(x.goal)}" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${Math.round(pct)}"><i data-bar="${E(x.id)}" style="width:${pct.toFixed(2)}%"></i></div>
-<div class="st-goal"><span><b>${E(x.push)}</b>${now?` · ${Math.floor(pct)}% there`:""}</span><span data-eta="${E(x.id)}">${E(eta(x,now))}</span></div>
-${svc(x)}</div></article>`}
-function album(a){const pct=Math.min(100,a.streams/a.goal*100);const q=encodeURIComponent("BTS ARIRANG");
-  return `<article class="st-card alb" style="--mc:#a855f7" data-id="${E(a.id)}">
-<div class="st-rec" aria-hidden="true"><span>${a.emoji}</span></div>
-<h3 class="st-t">${E(a.title)}</h3>
-<p class="st-a">The album · ${E(a.artist)} · OT7</p>
-<div class="st-body"><div class="st-n">${big(a.streams)}${a.plus?"+":""}<small>Spotify streams as of ${day(a.asOf)} (BIGHIT MUSIC). ${E(a.fact||"")}</small></div>
-<div class="st-bar" role="progressbar" aria-label="ARIRANG: progress to ${big(a.goal)}" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${Math.round(pct)}"><i style="width:${pct.toFixed(2)}%"></i></div>
-<div class="st-goal"><span><b>${E(a.push)}</b></span></div>
-<div class="svc-btns"><a class="svc sp" href="https://open.spotify.com/search/${q}/albums" target="_blank" rel="noopener"><span class="dot" aria-hidden="true"></span>Play the album on Spotify</a><a class="svc am" href="https://music.apple.com/us/search?term=${q}" target="_blank" rel="noopener"><span class="dot" aria-hidden="true"></span>Apple Music</a><a class="svc yt" href="https://www.youtube.com/results?search_query=${q}" target="_blank" rel="noopener"><span class="dot" aria-hidden="true"></span>YouTube</a></div>
-</div></article>`}
-function today(){const live=songs.filter(x=>x.daily);if(!live.length)return;const sum=live.reduce((t,x)=>t+x.daily,0);
-  document.getElementById("stToday").innerHTML=`Right now ARMY is spinning these ${live.length} songs about <b>${(sum/1e6).toFixed(1)} million times a day</b> on Spotify.`}
-function tick(){songs.forEach(x=>{const now=est(x);if(now==null)return;const el=crate.querySelector(`[data-live="${x.id}"]`);if(el)el.textContent=fmt(now);
-  const bar=crate.querySelector(`[data-bar="${x.id}"]`);if(bar)bar.style.width=Math.min(100,now/x.goal*100).toFixed(2)+"%"})}
+function mic(k){const g=k==="gold"?["#fff1b8","#f2c14e","#a8791f"]:["#ffffff","#cfd5de","#7f8896"];const id="mg"+k;
+  return `<svg class="tp-mic" viewBox="0 0 40 64" aria-hidden="true"><defs><linearGradient id="${id}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${g[0]}"/><stop offset=".5" stop-color="${g[1]}"/><stop offset="1" stop-color="${g[2]}"/></linearGradient></defs>
+<rect x="14" y="26" width="12" height="34" rx="5" fill="url(#${id})" stroke="#1a0b14" stroke-width="1.5"/><rect x="12" y="24" width="16" height="5" rx="2" fill="#1a0b14"/>
+<circle cx="20" cy="14" r="12" fill="url(#${id})" stroke="#1a0b14" stroke-width="1.5"/><path d="M10 10h20M8.5 15h23M10 20h20M15 3v22M20 2v24M25 3v22" stroke="#1a0b14" stroke-opacity=".35" stroke-width="1"/></svg>`}
+function reels(p){const l=34+62*(1-p/100),r=34+62*(p/100);return `<i class="tp-reel" style="--s:${l.toFixed(0)}"></i><i class="tp-reel" style="--s:${r.toFixed(0)}"></i>`}
+function tape(x,i){const n=est(x),p=pct(x,n);
+  return `<button type="button" class="tp" style="--mc:${E(x.color)};${x.label?"--lab:"+E(x.label):""}" data-i="${i}" aria-pressed="${i===sel}" aria-label="${E(x.short||x.title)} by ${E(x.who||x.artist)}: ${n?big(n)+" of "+big(x.goal):"just dropped, goal "+big(x.goal)}">
+<span class="tp-lab"><span class="tp-side">SIDE ${"AB"[i]||"A"} · ${x.emoji||""}</span><b>${E(x.short||x.title)}</b><span>${E(x.who||x.artist)}</span></span>
+<span class="tp-win" aria-hidden="true">${reels(p)}</span>${x.mic?mic(x.mic):""}
+<span class="tp-n"><span data-tn="${E(x.id)}">${n?big(n):"NEW"}</span><small>of ${big(x.goal)}</small></span></button>`}
+function panel(){const x=focus[sel];if(!x){now$.innerHTML="";return}const n=est(x),p=pct(x,n);now$.style.setProperty("--mc",x.color);
+  now$.innerHTML=`<p class="tp-k">▶ NOW LOADED · ${E(x.short||x.title)}${x.isNew?'<span class="st-new">NEW</span>':""}</p>
+<div class="tp-big">${n==null?"Just dropped":`<span data-live="${E(x.id)}">${fmt(n)}</span>`}<small>${n==null?`Out ${day(x.released)}. The first count shows up after Spotify's next daily update.`:`Spotify streams, about now · counted ${fmt(x.streams)} on ${day(x.asOf)}`} · ${E(x.artist)}${x.who&&x.who!==x.artist?" · "+E(x.who):""}</small></div>
+<div class="st-bar" role="progressbar" aria-label="Progress to ${big(x.goal)}" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${Math.round(p)}"><i data-bar="${E(x.id)}" style="width:${p.toFixed(2)}%"></i></div>
+<div class="st-goal"><span><b>${E(x.push)}</b>${n?` · ${Math.floor(p)}% there`:""}</span><span>${E(eta(x,n))}</span></div>${svc(x)}`}
+function moreRow(x){const n=est(x),p=pct(x,n);
+  return `<div class="mg" data-id="${E(x.id)}"><h3>${x.emoji||""} ${E(x.short||x.title)} <span>· ${E(x.who||x.artist)}</span></h3><div class="mg-n" data-live="${E(x.id)}">${n?big(n):"—"}</div>
+<div class="st-bar" aria-hidden="true"><i data-bar="${E(x.id)}" style="width:${p.toFixed(2)}%"></i></div><div class="st-goal"><span><b>${E(x.push)}</b>${n?` · ${Math.floor(p)}% there`:""}</span><span>${E(eta(x,n))}</span></div>${svc(x)}</div>`}
+function albumRow(a){const p=Math.min(100,a.streams/a.goal*100),q=encodeURIComponent("BTS ARIRANG");
+  return `<div class="mg"><h3>💜 ARIRANG <span>· the album · OT7</span></h3><div class="mg-n">${big(a.streams)}${a.plus?"+":""}</div>
+<div class="st-bar" aria-hidden="true"><i style="width:${p.toFixed(2)}%"></i></div><div class="st-goal"><span><b>${E(a.push)}</b></span><span>as of ${day(a.asOf)} (BIGHIT MUSIC)</span></div>
+<div class="svc-btns"><a class="svc sp" href="https://open.spotify.com/search/${q}/albums" target="_blank" rel="noopener"><span class="dot" aria-hidden="true"></span>Play the album on Spotify</a><a class="svc am" href="https://music.apple.com/us/search?term=${q}" target="_blank" rel="noopener"><span class="dot" aria-hidden="true"></span>Apple Music</a></div></div>`}
+function drawDeck(){deck.innerHTML=focus.map(tape).join("")}
+function tick(){songs.forEach(x=>{const n=est(x);if(n==null)return;const p=pct(x,n);
+  deck.querySelectorAll(`[data-tn="${x.id}"]`).forEach(e=>e.textContent=big(n));
+  document.querySelectorAll(`#stream [data-live="${x.id}"]`).forEach(e=>e.textContent=e.classList.contains("mg-n")?big(n):fmt(n));
+  document.querySelectorAll(`#stream [data-bar="${x.id}"]`).forEach(e=>e.style.width=p.toFixed(2)+"%")})}
+deck.addEventListener("click",e=>{const b=e.target.closest(".tp");if(!b)return;sel=+b.dataset.i;
+  deck.querySelectorAll(".tp").forEach(t=>t.setAttribute("aria-pressed",String(+t.dataset.i===sel)));panel();try{track("stream/tape/"+focus[sel].id)}catch(_){}});
+document.getElementById("stream").addEventListener("click",e=>{const a=e.target.closest("a.svc");if(!a)return;
+  const id=(a.closest(".mg")||{}).dataset?.id||(focus[sel]||{}).id||"album";const k=a.classList.contains("sp")?"spotify":a.classList.contains("am")?"apple":"youtube";try{track("stream/play/"+id+"/"+k)}catch(_){}});
 fetch("streams.json?v="+Date.now().toString(36).slice(0,-4),{cache:"no-cache"}).then(r=>r.json()).then(d=>{
-  songs=d.songs||[];const F=songs.filter(x=>x.focus),R=songs.filter(x=>!x.focus);
-  crate.innerHTML=(F.length?`<h3 class="st-sub">🔥 Main focus right now</h3><div class="st-grid st-focus">${F.map(card).join("")}</div>`:"")+
-   `<h3 class="st-sub">Also on rotation</h3><div class="st-grid st-also">${R.map(card).join("")}${d.album?album(d.album):""}</div>`;today();
+  songs=d.songs||[];focus=songs.filter(x=>x.focus).slice(0,2);if(!focus.length)focus=songs.slice(0,2);
+  drawDeck();panel();more.innerHTML=songs.filter(x=>!focus.includes(x)).map(moreRow).join("")+(d.album?albumRow(d.album):"");
   if(d.updated)document.getElementById("stNote").insertAdjacentText("afterbegin",`Updated ${day(d.updated)}. `);
   setInterval(()=>{if(!document.hidden)tick()},reduce?60000:1000);
-}).catch(()=>{crate.innerHTML='<p class="sc-wait">The stream counts didn\'t load. Pull down to refresh, or check BCD below.</p>'});
-crate.addEventListener("click",e=>{const a=e.target.closest("a.svc");if(!a)return;const c=a.closest(".st-card");if(!c)return;
-  crate.querySelectorAll(".st-card.spin").forEach(x=>x.classList.remove("spin"));c.classList.add("spin");
-  const kind=a.classList.contains("sp")?"spotify":a.classList.contains("am")?"apple":"youtube";try{track("stream/play/"+c.dataset.id+"/"+kind)}catch(_){}});
+}).catch(()=>{deck.innerHTML='<p class="sc-wait">The stream counts didn\'t load. Pull down to refresh.</p>'});
 })();
 </script>
 </body>
