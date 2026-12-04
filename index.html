@@ -1321,6 +1321,8 @@ details.v2filt:not([open])>:not(summary),details.v2fold:not([open])>:not(summary
 .ln-more{appearance:none;font:700 17px var(--v2sans);color:#fff;min-height:52px;border-radius:12px;border:1px dashed rgba(255,255,255,.3);background:transparent;cursor:pointer}
 .ln-note{font-size:14px;color:var(--v2muted);margin:0}
 @media (max-width:600px){.ln-pick{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}.ln-pick button{justify-content:center;padding:8px 6px;font-size:15px;text-align:center;line-height:1.15}.ln-disc{width:56px;height:56px;font-size:22px}}
+@media (max-width:760px){#disco.station.fit{max-height:none;overflow:visible;overscroll-behavior:auto}}
+#disco .dc-jump{justify-self:start;width:auto!important;padding:10px 18px;min-height:48px;font-size:16px;text-decoration:none}
 section#stream{grid-column:1/-1;scroll-margin-top:110px}
 @media (max-width:760px){section#stream{scroll-margin-top:96px}}
 .tp-deck{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;max-width:760px}
@@ -1362,7 +1364,7 @@ section#stream{grid-column:1/-1;scroll-margin-top:110px}
 .mg .st-bar{grid-column:1/-1;height:10px}.mg .st-goal{grid-column:1/-1;font-size:15px}
 .mg-n{font:700 17px var(--v2mono);text-align:right}
 .mg .svc-btns{grid-column:1/-1;margin-top:0}
-.st-go{display:grid;grid-template-columns:1fr 1fr;gap:10px}.st-go .sc-btn{white-space:normal;text-align:center}
+.st-go{display:grid;grid-template-columns:1fr 1fr;gap:10px}.st-go .st-share{grid-column:1/-1;cursor:pointer;font:inherit;font-weight:700}.st-go .sc-btn{white-space:normal;text-align:center}
 @media (max-width:520px){.tp-win{height:48px}.tp-n{font-size:16px}.tp{padding:8px 8px 10px}}
 @media (prefers-reduced-motion:reduce){.tp[aria-pressed="true"] .tp-reel{animation:none}.st-bar i{transition:none}}
 section#bdays{grid-column:1/-1;scroll-margin-top:110px}
@@ -1725,6 +1727,7 @@ html[data-bday] .v2xf{background:linear-gradient(90deg,#ff2a4b,var(--bd) 50%,#a8
     <section class="station disco" id="disco">
       <h2><small>Station 6 · The checklist</small>BTS discography: played and still in the vault</h2>
       <p class="help">Every BTS song since 2013. Tap a song to see where it was played.</p>
+      <a class="sc-btn dc-jump" href="#stream" data-track="disco/jump-stream">📼 Stream goals ↓</a>
       <div class="disco-top">
         <div class="disco-count"><b id="discoPlayed">0</b> of <span id="discoTotal">0</span> played <span class="bar" aria-hidden="true"><i id="discoBar"></i></span></div>
         <div class="seg" role="group" aria-label="Show songs">
@@ -1749,6 +1752,7 @@ html[data-bday] .v2xf{background:linear-gradient(90deg,#ff2a4b,var(--bd) 50%,#a8
       <div class="st-go">
         <a class="sc-btn pri" href="https://b-cd.app" target="_blank" rel="noopener" data-track="stream/bcd">BCD challenges →</a>
         <a class="sc-btn" href="https://www.stationhead.com/minabtshyung" target="_blank" rel="noopener" data-track="stream/stationhead">Stationhead party</a>
+        <button type="button" class="sc-btn st-share" id="stShare">📤 Share the stream goals</button>
       </div>
       <details class="st-fold"><summary><span>🎧 Stream like a DJ: tips</span><b>Open ▾</b></summary>
         <ol class="st-tips">
@@ -2565,7 +2569,7 @@ function renderDisco(){
   const list=$("#discoList");const openNow=new Set([...list.querySelectorAll("details.alb[open]")].map(d=>d.dataset.alb));
   const first=!list.children.length;
   list.innerHTML=groups.join("");list.className="disco-list f-"+discoFilter;
-  list.querySelectorAll("details.alb").forEach(d=>{if(discoFilter!=="all"||openNow.has(d.dataset.alb)||(first&&d.classList.contains("hol")))d.open=true});
+  list.querySelectorAll("details.alb").forEach(d=>{if(discoFilter!=="all"||openNow.has(d.dataset.alb))d.open=true});
   $("#discoPlayed").textContent=played;$("#discoTotal").textContent=total;$("#discoBar").style.width=(total?played/total*100:0)+"%";
   list.querySelectorAll(".alb").forEach(a=>a.classList.toggle("empty",discoFilter!=="all"&&![...a.querySelectorAll(".dsong")].some(b=>getComputedStyle(b).display!=="none")));
   renderUnits(P);
@@ -3704,6 +3708,10 @@ deck.addEventListener("click",e=>{const b=e.target.closest(".tp");if(!b)return;s
   deck.querySelectorAll(".tp").forEach(t=>t.setAttribute("aria-pressed",String(+t.dataset.i===sel)));panel();try{track("stream/tape/"+focus[sel].id)}catch(_){}});
 document.getElementById("stream").addEventListener("click",e=>{const a=e.target.closest("a.svc");if(!a)return;
   const id=(a.closest(".mg")||{}).dataset?.id||(focus[sel]||{}).id||"album";const k=a.classList.contains("sp")?"spotify":a.classList.contains("am")?"apple":"youtube";try{track("stream/play/"+id+"/"+k)}catch(_){}});
+document.getElementById("stShare").addEventListener("click",()=>{
+  const bits=focus.map(x=>{const n=est(x);const wk=x.deadline?" in week 1":"";return n?`${x.short||x.title}: ${big(n)} of ${big(x.goal)}${wk}`:`${x.short||x.title}: just dropped, goal ${big(x.goal)}${wk}`});
+  try{track("share-page/stream")}catch(_){}
+  doShare("Keep it spinning · DJ Spin That",`Help ARMY hit the stream goals! ${bits.join(" · ")} 🎧💜`,"https://djspinthat.net/#stream")});
 fetch("streams.json?v="+Date.now().toString(36).slice(0,-4),{cache:"no-cache"}).then(r=>r.json()).then(d=>{
   songs=d.songs||[];focus=songs.filter(x=>x.focus).slice(0,2);if(!focus.length)focus=songs.slice(0,2);
   drawDeck();panel();more.innerHTML=songs.filter(x=>!focus.includes(x)).map(moreRow).join("")+(d.album?albumRow(d.album):"");
