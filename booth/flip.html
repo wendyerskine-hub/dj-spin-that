@@ -116,7 +116,7 @@ textarea.msg { resize: vertical; min-height: 64px; font-size: 16px; }
 @media (max-width: 420px) { .slider.wide { grid-template-columns: 1fr 56px; } .slider.wide > span { grid-column: 1 / -1; } }
 .slideAdd { flex: none; width: 64px; aspect-ratio: 4 / 7; display: grid; place-items: center; font-size: 22px; color: var(--muted); border-style: dashed; }
 /* new parts: big text and big tap targets */
-#seriesPick .chip, #seenPick .chip { font-size: 16px; padding: 10px 16px; min-height: 44px; }
+#seriesPick .chip, #seenPick .chip, #logoPick .chip { font-size: 16px; padding: 10px 16px; min-height: 44px; }
 .say { font-size: 16px; line-height: 1.45; color: var(--text); margin: 4px 0 10px; }
 .subpanel { border: 1px solid var(--line); border-radius: 12px; padding: 12px; margin-top: 12px; background: var(--panel2); }
 .subpanel .field, #seriesBox .field { font-size: 16px; color: var(--text); }
@@ -208,7 +208,13 @@ kbd { font-family: var(--mono); background: var(--panel2); border: 1px solid var
       <div class="slider wide"><span>Left ↔ Right</span><input id="posX" type="range" min="-100" max="100" value="0" aria-label="Move the photo or video left or right"><output id="posXV">center</output></div>
       <div class="slider wide"><span>Up ↕ Down</span><input id="posY" type="range" min="-100" max="100" value="0" aria-label="Move the photo or video up or down"><output id="posYV">center</output></div>
       <div class="row"><button id="recenter" type="button">Center it</button><span class="hint" style="margin:0">Moving needs some extra picture to move: zoom in, or use "Fill the card". "Show whole photo" keeps everyone in frame and fills the edges with a soft blur.</span></div>
-      <label class="check"><input id="frameOn" type="checkbox" checked> DJ Spin That logo on the front (logo, DJSPINTHAT.NET and a slow-spinning record). Off = plain full photo.</label>
+      <label class="check"><input id="frameOn" type="checkbox" checked> DJ Spin That logo on the front. Off = plain full photo.</label>
+      <div class="label" style="margin-top:10px">Logo size on the front</div>
+      <div class="chips row" id="logoPick">
+        <button class="chip" type="button" data-v="tiny" aria-pressed="true">Tiny "made by" (photo fills the card)</button>
+        <button class="chip" type="button" data-v="small" aria-pressed="false">Small bar</button>
+        <button class="chip" type="button" data-v="big" aria-pressed="false">Big logo</button>
+      </div>
       <label class="check"><input id="creditOn" type="checkbox"> Photo credit line <input id="creditText" type="text" maxlength="60" style="width:auto;flex:1;min-width:0"></label>
       <div class="hint">Keep any fan photographer's watermark visible in the photo. The credit line adds a small note in the corner.</div>
     </div>
@@ -329,7 +335,7 @@ const st = { orient: "portrait", fit: "fill", zoom: 1, px: 0, py: 0, back: "stan
   frame: true, credit: false, creditText: "Photos: fan photographers · fan-made", endCard: true, endQR: true, per: 2.5,
   layout: "slideshow", holdF: 3, holdB: 4, flip: "1.3", gifSize: "large",
   // card series (classic / holiday / serious front + funny GIF back) and where people see the card (phone link vs printed QR)
-  series: "classic", seenOn: "auto", seriesNo: "",
+  series: "classic", seenOn: "auto", seriesNo: "", logo: "tiny",
   hSongs: "Crystal Snow\nWinter Bear\nChristmas Tree\nSnow Flower\nChristmas Love",
   serTitle: "", serSub: "", serBW: true, backCap: "" };
 // true only while the print PNGs are drawn: "Both" then uses the QR; GIFs, MP4s and the preview use the tap-the-link arrow
@@ -396,6 +402,7 @@ try {
     if (s.gifSize === "large" || s.gifSize === "small") st.gifSize = s.gifSize;
     if (["classic", "holiday", "serious"].includes(s.series)) st.series = s.series;
     if (["auto", "phone", "qr"].includes(s.seenOn)) st.seenOn = s.seenOn;
+    if (["tiny", "small", "big"].includes(s.logo)) st.logo = s.logo;
     for (const k of ["seriesNo", "hSongs", "serTitle", "serSub", "backCap"]) if (typeof s[k] === "string") st[k] = s[k];
     if (typeof s.serBW === "boolean") st.serBW = s.serBW;
   }
@@ -403,7 +410,7 @@ try {
 const remember = () => { try { localStorage.setItem("flipstudio", JSON.stringify({ back: st.back, bg: st.bg, wm: st.wm, wmText: st.wmText, forWho: st.forWho, forName: st.forName, lk,
   frame: st.frame, credit: st.credit, creditText: st.creditText, endCard: st.endCard, endQR: st.endQR, per: st.per,
   layout: st.layout, holdF: st.holdF, holdB: st.holdB, flip: st.flip, gifSize: st.gifSize,
-  series: st.series, seenOn: st.seenOn, seriesNo: st.seriesNo, hSongs: st.hSongs, serTitle: st.serTitle, serSub: st.serSub, serBW: st.serBW, backCap: st.backCap })); } catch (e) {} };
+  series: st.series, seenOn: st.seenOn, logo: st.logo, seriesNo: st.seriesNo, hSongs: st.hSongs, serTitle: st.serTitle, serSub: st.serSub, serBW: st.serBW, backCap: st.backCap })); } catch (e) {} };
 
 // ---------- geometry ----------
 // small = preview; big = MP4
@@ -432,10 +439,12 @@ function placementFor(src, W, H) {
 function placement(W, H) { const s = srcOf(); return s ? placementFor(s, W, H) : { x: 0, y: 0, dw: W, dh: H }; }
 function roundRect(c, x, y, w, h, r) { c.beginPath(); c.moveTo(x + r, y); c.arcTo(x + w, y, x + w, y + h, r); c.arcTo(x + w, y + h, x, y + h, r); c.arcTo(x, y + h, x, y, r); c.arcTo(x, y, x + w, y, r); c.closePath(); }
 // the photo window on the front (smaller when the DJ Spin That frame is on)
-function footH(W, H) { return st.orient === "portrait" ? H * 0.165 : H * 0.2; }
+// the logo bar under the photo: big, small, or none at all ("tiny" is just a little "made by" tag on the photo)
+const hasBar = () => st.frame && st.logo !== "tiny";
+function footH(W, H) { const k = st.logo === "small" ? 0.55 : 1; return (st.orient === "portrait" ? H * 0.165 : H * 0.2) * k; }
 function photoRect(W, H) {
   if (st.series === "serious") { const m = Math.round(Math.min(W, H) * 0.07); return { x: m, y: m, w: W - 2 * m, h: Math.round(H * (W > H ? 0.66 : 0.72)) - m, r: 3 }; }
-  if (!st.frame) return { x: 0, y: 0, w: W, h: H, r: 0 };
+  if (!hasBar()) return { x: 0, y: 0, w: W, h: H, r: 0 };
   const m = Math.round(Math.min(W, H) * 0.035), fh = footH(W, H);
   return { x: m, y: m, w: W - 2 * m, h: H - fh - m, r: Math.round(Math.min(W, H) * 0.04) };
 }
@@ -508,7 +517,7 @@ function drawPhoto(c, R, ft) {
   }
   c.restore();
   if (st.series === "serious") { c.save(); c.strokeStyle = "#c9a85a"; c.lineWidth = Math.max(1.5, R.w * 0.005); c.strokeRect(R.x, R.y, R.w, R.h); c.restore(); return; }
-  if (st.frame) { c.save(); c.strokeStyle = "rgba(168,85,247,.75)"; c.lineWidth = Math.max(1.5, R.w * 0.004); roundRect(c, R.x, R.y, R.w, R.h, R.r); c.stroke(); c.restore(); }
+  if (hasBar()) { c.save(); c.strokeStyle = "rgba(168,85,247,.75)"; c.lineWidth = Math.max(1.5, R.w * 0.004); roundRect(c, R.x, R.y, R.w, R.h, R.r); c.stroke(); c.restore(); }
 }
 // a little vinyl record; the two-colour label shows it turning
 function record(c, cx, cy, R, rot) {
@@ -535,13 +544,23 @@ function paintFront(c, W, H, r, ft = null, rot = 0) {
   if (st.series === "serious") return paintSerious(c, W, H, r, ft);
   c.clearRect(0, 0, W, H);
   c.save(); roundRect(c, 0, 0, W, H, r); c.clip();
-  if (st.frame) {
+  if (hasBar()) {
     const g = c.createLinearGradient(0, 0, 0, H); g.addColorStop(0, "#130d1d"); g.addColorStop(0.7, "#1d1230"); g.addColorStop(1, "#33195a");
     c.fillStyle = g; c.fillRect(0, 0, W, H);
   }
   const R = photoRect(W, H);
   drawPhoto(c, R, ft);
-  if (st.frame) {
+  if (hasBar() && st.logo === "small") {
+    // one line: record + DJ SPIN THAT · DJSPINTHAT.NET
+    const fh = footH(W, H), fy = H - fh / 2 - Math.min(W, H) * 0.004, m = R.x, rr = fh * 0.3, rx = m + rr + fh * 0.1;
+    record(c, rx, fy, rr, rot);
+    const tx = rx + rr + fh * 0.25, maxW = W - tx - m;
+    let size = Math.round(fh * 0.34); c.font = SG(700, size);
+    const full = "DJ SPIN THAT  DJSPINTHAT.NET";
+    while (size > 8 && c.measureText(full).width > maxW) { size--; c.font = SG(700, size); }
+    const lw = logoText(c, tx, fy, size, "left");
+    c.save(); c.font = SG(500, Math.round(size * 0.78)); c.fillStyle = "#e9e0f7"; c.textBaseline = "middle"; c.fillText("DJSPINTHAT.NET", tx + lw + size * 0.7, fy, Math.max(10, maxW - lw - size * 0.7)); c.restore();
+  } else if (hasBar()) {
     const fh = footH(W, H), fy = H - fh / 2 - Math.min(W, H) * 0.005, m = R.x;
     const rr = fh * 0.33, rx = m + rr + fh * 0.08;
     c.save(); c.strokeStyle = "rgba(255,255,255,.12)"; c.lineWidth = Math.max(1, rr * 0.06); c.beginPath(); c.arc(rx, fy, rr * 1.12, 0, Math.PI * 2); c.stroke(); c.restore();
@@ -555,6 +574,7 @@ function paintFront(c, W, H, r, ft = null, rot = 0) {
     c.fillText("DJSPINTHAT.NET", tx, fy + fh * 0.17, maxW);
     c.restore();
   }
+  if (st.frame && st.logo === "tiny") tinyTag(c, W, H);
   if (st.series === "holiday") holidayFront(c, W, H, (rot * TURN) / (2 * Math.PI));
   if (window.Stickers) Stickers.drawOn(c, W, H);
   c.restore();
@@ -642,6 +662,16 @@ function paintSerious(c, W, H, r, ft) {
   if (window.Stickers) Stickers.drawOn(c, W, H);
   c.restore();
 }
+// the tiny option: a small "made by @you" tag in the bottom-left corner, so the photo is the star
+function tinyTag(c, W, H) {
+  const S = Math.min(W, H), fs = Math.max(9, Math.round(S * 0.03)), t = "made by " + creditName();
+  c.save(); c.font = SG(600, fs); c.textBaseline = "middle"; c.textAlign = "left";
+  const rr = fs * 0.55, pad = fs * 0.55, w = c.measureText(t).width + rr * 2 + pad * 2.6, h = fs * 1.8, x = S * 0.035, y = H - h - S * 0.035;
+  c.fillStyle = "rgba(17,10,29,.62)"; roundRect(c, x, y, w, h, h / 2); c.fill();
+  record(c, x + pad + rr, y + h / 2, rr, 0.5);
+  c.fillStyle = "rgba(255,255,255,.95)"; c.fillText(t, x + pad * 1.8 + rr * 2, y + h / 2 + 0.5);
+  c.restore();
+}
 // fan photographer credit, small, bottom right of the photo
 function photoCredit(c, W, H) {
   const t = st.credit ? st.creditText.trim() : ""; if (!t) return;
@@ -704,7 +734,7 @@ function creditPill(c, W, H) {
 }
 // small signature in the bottom corner of the front
 function watermark(c, W, H) {
-  const t = st.wm ? creditName() : ""; if (!t) return;
+  const t = st.wm && !(st.frame && st.logo === "tiny" && st.series !== "serious") ? creditName() : ""; if (!t) return;
   const fs = Math.max(8, Math.round(Math.min(W, H) * 0.027));
   c.save();
   c.font = `500 ${fs}px "Space Grotesk", sans-serif`; c.textAlign = "right"; c.textBaseline = "alphabetic";
@@ -1367,6 +1397,7 @@ $("#holdF").value = Math.round(st.holdF * 10); $("#holdB").value = Math.round(st
 $("#holdF").oninput = () => { st.holdF = $("#holdF").value / 10; remember(); updateLen(); };
 $("#holdB").oninput = () => { st.holdB = $("#holdB").value / 10; remember(); updateLen(); };
 chipGroup("#flipPick", "flip");
+chipGroup("#logoPick", "logo", resetPos);
 chipGroup("#gifSize", "gifSize");
 chipGroup("#layoutPick", "layout", () => { if (front && front.kind === "slides") slidesInfo([], false); });
 function moveSlide(d) {
@@ -1648,7 +1679,7 @@ $("#makeGif").onclick = async () => {
   gifStart(out, D.W, D.H);
   // flips in 5/100s steps
   const tl = timeline(), vid = front.kind === "video" ? front.el : null, FPS = 10, NF = Math.max(8, Math.round(FLIP * 20)), FCS = Math.round(FLIP * 100 / NF);
-  const moving = (st.frame && st.series !== "serious") || st.series === "holiday" || front.kind === "video" || (front.kind === "slides" && !isCollage());
+  const moving = (hasBar() && st.series !== "serious") || st.series === "holiday" || front.kind === "video" || (front.kind === "slides" && !isCollage());
   const frames = []; // {t, cs}
   if (moving) { const n = Math.max(1, Math.round(tl.F * FPS)); for (let i = 0; i < n; i++) frames.push({ t: i / FPS, cs: 10 }); }
   else frames.push({ t: 0, cs: Math.round(tl.F * 100) });
