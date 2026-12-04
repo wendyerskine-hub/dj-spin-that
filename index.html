@@ -218,6 +218,24 @@ select option{background:#22123a;color:var(--ink)}
 .ucard .where{font-size:13px;color:var(--muted)}
 .ucard .where b{color:var(--gold);font-weight:600}
 .unit-left{display:grid;gap:8px}
+.unit-tabs{display:flex;flex-wrap:wrap;gap:8px}
+.unit-tabs button{min-height:44px;border:1px solid var(--line);background:rgba(255,255,255,.04);color:var(--ink);border-radius:999px;padding:8px 16px;font:inherit;font-size:16px;font-weight:600;cursor:pointer}
+.unit-tabs button[aria-pressed="true"]{background:var(--ink);color:var(--night);border-color:var(--ink)}
+.unit-tabs button:focus-visible{outline:2px solid var(--jade);outline-offset:2px}
+#units .unit-chips span{font-size:16px;padding:8px 14px;color:var(--ink)}
+#units .unit-chips span i{font-size:13px}
+#units .unit-chips span.none{border-style:solid;color:var(--gold)}
+html:not(.holiday) .hol-only{display:none}
+.disco-list.f-holiday details.alb:not(.hol){display:none}
+details.alb.hol{grid-column:1/-1;border-color:color-mix(in srgb,#ff4d5e 55%,var(--line));background:linear-gradient(135deg,rgba(255,77,94,.10),rgba(61,220,132,.08))}
+details.alb.hol>summary{font-size:19px;padding:14px 16px}
+details.alb.hol>summary .ay,details.alb.hol>summary .ac{font-size:15px}
+details.alb.hol ul{gap:10px;padding:0 14px 16px}
+details.alb.hol .dsong{font-size:17px;padding:9px 14px 9px 10px;min-height:44px;color:var(--ink)}
+details.alb.hol .dsong .box{width:18px;height:18px}
+details.alb.hol .dsong .tag{font-size:13px;color:#3ddc84}
+details.alb.hol .dsong .tip{font-size:15px}
+details.alb.hol .dsong .tip b{font-size:13px}
 .unit-chips{display:flex;flex-wrap:wrap;gap:8px}
 .unit-chips span{border:1px dashed var(--line);border-radius:999px;padding:6px 12px;font-size:13px;color:var(--muted)}
 .unit-chips span i{font-style:normal;font-family:var(--f-mono);font-size:10px;color:var(--jade);margin-left:6px}
@@ -1623,6 +1641,7 @@ html[data-bday] .v2xf{background:linear-gradient(90deg,#ff2a4b,var(--bd) 50%,#a8
           <button type="button" data-f="all" aria-pressed="true">All</button>
           <button type="button" data-f="played" aria-pressed="false">Played</button>
           <button type="button" data-f="left" aria-pressed="false">Still in the vault</button>
+          <button type="button" data-f="holiday" aria-pressed="false" class="hol-only">🎄 Holiday</button>
         </div>
       </div>
       <div class="disco-search"><label for="discoQ">Has it been played? Search a song</label><input id="discoQ" type="search" autocomplete="off" spellcheck="false" placeholder="e.g. Sea, Spring Day, Butterfly"><div id="discoHits" aria-live="polite"></div></div>
@@ -1688,7 +1707,8 @@ html[data-bday] .v2xf{background:linear-gradient(90deg,#ff2a4b,var(--bd) 50%,#a8
     </section>
     <section class="station units" id="units">
       <h2><small>Station 8 · Subunits</small>Subunit songs played on the tour</h2>
-      <p class="help">Rap line is RM, SUGA and j-hope. Vocal line is Jin, Jimin, V and Jung Kook. Here's every subunit song BTS has pulled out so far, and the ones still waiting.</p>
+      <p class="help">Rap line is RM, SUGA and j-hope. Vocal line is Jin, Jimin, V and Jung Kook. Duos & trios are the smaller pairings, like Jimin &amp; V on Friends. Here's every subunit song BTS has pulled out so far, and the ones still waiting.</p>
+      <div class="unit-tabs" id="unitTabs" role="group" aria-label="Show subunit"></div>
       <div class="unit-grid" id="unitPlayed"></div>
       <div class="unit-left"><div class="eyebrow" style="color:var(--muted)">Not played yet</div><div class="unit-chips" id="unitLeft"></div></div>
     </section>
@@ -2376,6 +2396,11 @@ nightSel.addEventListener("change",()=>track("city/"+citySel.value+"/"+(nightSel
 
 /* ---------- Discography checklist ---------- */
 const SOLO=m=>"Solo · "+m;
+const HOLIDAY_ALB="🎄 Christmas & holiday songs";
+const HOL_YEAR={"Christmas Day":2013,"Dynamite (Holiday Remix)":2020,"Butter (Holiday Remix)":2021,"Christmas Love":2020,"Snow Flower":2020,"Christmas Tree":2021,"It's Beginning to Look a Lot Like Christmas":2022,"White Christmas":2024,"The Christmas Song":2025};
+const HOL_NOTE={"Christmas Day":"Jimin & Jung Kook's Korean take on “Mistletoe”","Snow Flower":"feat. Peakboy","Christmas Tree":"Our Beloved Summer OST","It's Beginning to Look a Lot Like Christmas":"cover","White Christmas":"duet with Bing Crosby","The Christmas Song":"cover"};
+const holOn=()=>document.documentElement.classList.contains("holiday");
+const discoNow=()=>holOn()?[...DISCO.filter(a=>a[0]===HOLIDAY_ALB),...DISCO.filter(a=>a[0]!==HOLIDAY_ALB)]:DISCO.filter(a=>a[0]!==HOLIDAY_ALB);
 const DISCO=[
  ["2 Cool 4 Skool",2013,[["Intro: 2 Cool 4 Skool",SOLO("RM")],["We Are Bulletproof Pt.2"],["No More Dream"],["I Like It"],["Outro: Circle Room Cypher"],["Path"]]],
  ["O!RUL8,2?",2013,[["Intro: O!RUL8,2?",SOLO("RM")],["N.O"],["We On"],["If I Ruled the World"],["Coffee"],["Cypher Pt.1","Rap line"],["Attack on Bangtan"],["Paldogangsan"],["Outro: Luv in Skool"]]],
@@ -2395,10 +2420,12 @@ const DISCO=[
  ["Singles & soundtracks","2018–2023",[["DDAENG","Rap line"],["Heartbeat"],["Dynamite"],["Butter"],["Permission to Dance"],["Take Two"],["The Planet"]]],
  ["Japanese originals","2015–2021",[["Wake Up"],["The Stars"],["For You"],["Good Day"],["Wishing on a Star"],["Crystal Snow"],["Don't Leave Me"],["Let Go"],["Lights"],["Your Eyes Tell"],["Stay Gold"],["Film out"]]],
  ["ARIRANG",2026,[["Body to Body"],["Hooligan"],["Aliens"],["FYA"],["2.0"],["No. 29 (Interlude)"],["SWIM"],["Merry Go Round"],["NORMAL"],["NORMAL (Korean Ver.)"],["Like Animals"],["they don't know 'bout us"],["One More Night"],["Please"],["Into the Sun"],["Come Over"]]],
+ /* Christmas & holiday songs: only shown while the holiday look is on (Nov 30 – Dec 31). Checked against Rolling Stone, Soompi, Billboard, Korea Herald. Not counted in the "x of y played" total. */
+ [HOLIDAY_ALB,"2013–2025",[["Christmas Day","Jimin & Jung Kook"],["Dynamite (Holiday Remix)","OT7"],["Butter (Holiday Remix)","OT7"],["Christmas Love",SOLO("Jimin")],["Snow Flower",SOLO("V")],["Christmas Tree",SOLO("V")],["It's Beginning to Look a Lot Like Christmas",SOLO("V")],["White Christmas",SOLO("V")],["The Christmas Song",SOLO("Jung Kook")]]],
  ["ARIRANG · SWIM member remixes",2026,[["SWIM with RM (Chill Hip Hop Remix)"],["SWIM with Jin (Alternative Rock Remix)"],["SWIM with SUGA (Melodic Techno Remix)"],["SWIM with j-hope (Afrobeat Remix)"],["SWIM with Jimin (Slow Jam R&B Remix)"],["SWIM with V (Electronic Remix)"],["SWIM with Jung Kook (Acoustic Lofi Remix)"]]]
 ];
 const MAIN_SET=new Set(["dynamite","butter","runbts","fire","nottoday","micdrop","fakelove","idol","bodytobody","hooligan","aliens","fya","20","swim","merrygoround","normal","likeanimals","theydontknowboutus","please","intothesun","comeover"]);
-const SUBUNITS=new Set(["Rap line","Vocal line","Jin, j-hope & Jung Kook","Jimin & V","RM & SUGA"]);
+const SUBUNITS=new Set(["Rap line","Vocal line","Jin, j-hope & Jung Kook","Jimin & V","RM & SUGA","Jimin & Jung Kook"]);
 const UNIT_WHO={"Rap line":"Rap line · RM, SUGA, j-hope","Vocal line":"Vocal line · Jin, Jimin, V, Jung Kook"};
 const nk=t=>String(t).toLowerCase().replace(/[^a-z0-9]/g,"");
 let discoFilter="all";
@@ -2411,17 +2438,18 @@ function playsByKey(){const m={};SHOWS.forEach(s=>s.songTitles.forEach(t=>{(m[nk
 function placesText(pl){return pl.map(s=>`${s.city} N${(s.night.match(/\d+/)||[""])[0]}${s.date?" ("+fmtDate(s.date)+")":""}`).join(", ")}
 function renderDisco(){
   const P=playsByKey();const known=new Set();let played=0,total=0;
-  const groups=DISCO.map(([alb,yr,tracks])=>{
-    const items=tracks.map(([t,unit])=>{const k=nk(t);known.add(k);const pl=P[k]||[];const main=MAIN_SET.has(k);if(!main){total++;if(pl.length)played++}
-      const tip=main?`<b>Main set</b>Part of the regular setlist, played every night.`:pl.length?`<b>Played ${pl.length}×</b>${esc(placesText(pl))}`:`<b>Still in the vault</b>Not played yet on the ARIRANG tour.`;
+  const groups=discoNow().map(([alb,yr,tracks])=>{const hol=alb===HOLIDAY_ALB;
+    const items=tracks.map(([t,unit])=>{const k=nk(t);known.add(k);const pl=P[k]||[];const main=MAIN_SET.has(k);if(!main&&!hol){total++;if(pl.length)played++}
+      const tip=hol?(pl.length?`<b>🎄 Spun on tour ${pl.length}×</b>First at ${esc(placesText(pl.slice(0,1)))}${pl.length>1?". Also "+esc(placesText(pl.slice(1))):""}`:`<b>🎄 ${HOL_YEAR[t]||""}${HOL_NOTE[t]?" · "+esc(HOL_NOTE[t]):""}</b>Not spun on the ARIRANG tour yet. If the DJ plays it, it lights up here with the tour stop.`):main?`<b>Main set</b>Part of the regular setlist, played every night.`:pl.length?`<b>Played ${pl.length}×</b>${esc(placesText(pl))}`:`<b>Still in the vault</b>Not played yet on the ARIRANG tour.`;
       return `<li><button type="button" class="dsong${pl.length&&!main?" on":""}${main?" main":""}" aria-label="${esc(t)}: ${pl.length?"played "+pl.length+(pl.length===1?" time":" times"):"not played yet"}"><span class="box" aria-hidden="true"></span><span>${esc(t)}${pl.length>1?`<span class="n">${pl.length}×</span>`:""}</span>${unit?`<span class="tag">${esc(unit.replace("Solo · ",""))}</span>`:""}<span class="tip" role="tooltip">${tip}</span></button></li>`}).join("");
     const pc=tracks.filter(([t])=>!MAIN_SET.has(nk(t))&&(P[nk(t)]||[]).length).length,tc=tracks.filter(([t])=>!MAIN_SET.has(nk(t))).length;
-    return `<details class="alb" data-alb="${esc(alb)}"><summary><span class="an">${esc(alb)}</span><span class="ay">${yr}</span><span class="ac">${pc}/${tc}</span></summary><ul>${items}</ul></details>`});
+    return `<details class="alb${hol?" hol":""}" data-alb="${esc(alb)}"><summary><span class="an">${esc(alb)}</span><span class="ay">${yr}</span><span class="ac">${pc}/${tc}</span></summary><ul>${items}</ul></details>`});
   const extra=Object.keys(P).filter(k=>!known.has(k));
   if(extra.length){const items=extra.map(k=>{const pl=P[k];const t=pl[0].songTitles.find(x=>nk(x)===k);played++;total++;return `<li><button type="button" class="dsong on"><span class="box" aria-hidden="true"></span><span>${esc(t)}</span><span class="tip" role="tooltip"><b>Played ${pl.length}×</b>${esc(placesText(pl))}</span></button></li>`}).join("");groups.push(`<details class="alb" data-alb="Other"><summary><span class="an">Other songs played</span><span class="ac">${extra.length}</span></summary><ul>${items}</ul></details>`)}
   const list=$("#discoList");const openNow=new Set([...list.querySelectorAll("details.alb[open]")].map(d=>d.dataset.alb));
+  const first=!list.children.length;
   list.innerHTML=groups.join("");list.className="disco-list f-"+discoFilter;
-  list.querySelectorAll("details.alb").forEach(d=>{if(discoFilter!=="all"||openNow.has(d.dataset.alb))d.open=true});
+  list.querySelectorAll("details.alb").forEach(d=>{if(discoFilter!=="all"||openNow.has(d.dataset.alb)||(first&&d.classList.contains("hol")))d.open=true});
   $("#discoPlayed").textContent=played;$("#discoTotal").textContent=total;$("#discoBar").style.width=(total?played/total*100:0)+"%";
   list.querySelectorAll(".alb").forEach(a=>a.classList.toggle("empty",discoFilter!=="all"&&![...a.querySelectorAll(".dsong")].some(b=>getComputedStyle(b).display!=="none")));
   renderUnits(P);
@@ -2451,14 +2479,20 @@ $("#discoList").addEventListener("click",e=>{const b=e.target.closest(".dsong");
 document.addEventListener("click",e=>{if(!e.target.closest(".dsong"))document.querySelectorAll(".dsong.show").forEach(x=>x.classList.remove("show"))});
 
 /* ---------- Station 5: subunits ---------- */
+let unitTab="all";
+const UNIT_TABS=[["all","All"],["Rap line","Rap line"],["Vocal line","Vocal line"],["duos","Duos & trios"],["holiday","🎄 Holiday"]];
 function renderUnits(P){
-  const all=[];DISCO.forEach(([alb,yr,tr])=>tr.forEach(([t,u])=>{if(u&&SUBUNITS.has(u))all.push({t,u,alb,yr})}));
+  const every=[];discoNow().forEach(([alb,yr,tr])=>tr.forEach(([t,u])=>{if(u&&SUBUNITS.has(u))every.push({t,u,alb,yr,hol:alb===HOLIDAY_ALB})}));
+  const tabs=UNIT_TABS.filter(([k])=>k!=="holiday"||every.some(x=>x.hol));if(!tabs.some(([k])=>k===unitTab))unitTab="all";
+  $("#unitTabs").innerHTML=tabs.map(([k,l])=>`<button type="button" data-u="${esc(k)}" aria-pressed="${unitTab===k}">${esc(l)}</button>`).join("");
+  const all=every.filter(x=>unitTab==="all"||(unitTab==="holiday"?x.hol:unitTab==="duos"?x.u!=="Rap line"&&x.u!=="Vocal line":x.u===unitTab));
   const played=all.filter(x=>P[nk(x.t)]),left=all.filter(x=>!P[nk(x.t)]);
   const rows=played.map(x=>{const pl=P[nk(x.t)];const title=pl[0].songTitles.find(y=>nk(y)===nk(x.t))||x.t;
     return `<details class="urow"><summary><span class="ut">${esc(title)}</span><span class="uu">${esc(x.u)}</span><span class="uw">${pl.map(s=>`<b>${esc(s.city)}</b> ${esc(s.night.replace(" (FESTA)",""))}`).join(", ")} · ${esc(x.alb)} ${x.yr}</span></summary><div class="uplay">${svcButtons(title)}</div></details>`});
-  $("#unitPlayed").innerHTML=rows.length?rows.join(""):`<p class="help">No subunit songs yet.</p>`;
-  $("#unitLeft").innerHTML=left.map(x=>`<span>${esc(x.t)}<i>${esc(x.u==="Rap line"||x.u==="Vocal line"?x.u:x.u)}</i></span>`).join("");
+  $("#unitPlayed").innerHTML=rows.length?rows.join(""):`<p class="help">${unitTab==="all"?"No subunit songs yet.":"None of these have been played on the tour yet."}</p>`;
+  $("#unitLeft").innerHTML=left.length?left.map(x=>`<span>${x.hol?"🎄 ":""}${esc(x.t)}<i>${esc(x.u)}${x.hol&&HOL_YEAR[x.t]?" · "+HOL_YEAR[x.t]:""}</i></span>`).join(""):`<span class="none">All of them have been played 🎉</span>`;
 }
+$("#unitTabs").addEventListener("click",e=>{const b=e.target.closest("button[data-u]");if(!b)return;unitTab=b.dataset.u;renderUnits(playsByKey());track("units-tab/"+unitTab)});
 
 
 /* ---------- Station 4: liner notes (credits + behind the scenes) ---------- */
@@ -2527,7 +2561,7 @@ const ytS=q=>"https://www.youtube.com/results?search_query="+encodeURIComponent(
 function behindQuery(title,artist){return `${artist} ${title.replace(/\s*\((feat|with|Prologue|Zero)[^)]*\)\s*/gi," ").replace(/^(Intro|Outro|Interlude|Trivia [^:]+):\s*/,"")} behind the scenes`.replace(/\s+/g," ").trim()}
 let crFilter="all";
 function creditSongs(){
-  const out=[];DISCO.forEach(([alb,yr,tr])=>tr.forEach(([t,u])=>{if(!u)return;
+  const out=[];DISCO.forEach(([alb,yr,tr])=>tr.forEach(([t,u])=>{if(!u||alb===HOLIDAY_ALB)return;
     const solo=u.startsWith("Solo · ");const who=solo?[u.slice(7)]:(UNIT_MEMBERS[u]||[]);
     out.push({t,u:solo?u.slice(7):u,solo,who,alb,yr,c:CREDITS[t]||{w:null,p:null}})}));
   return out;
@@ -3117,7 +3151,7 @@ function renderInfo(){
   if(last&&lb){lb.hidden=false;lb.setAttribute("role","button");lb.tabIndex=0;
     lb.innerHTML=`<span class="k">LAST NIGHT</span><span><b>${esc(last.city)} ${esc(last.night)}</b> · ${esc(last.songTitles.join(" × "))}</span><span class="r">Every surprise song, city by city →</span>`;
     lb.onclick=()=>{openShow(last);track("v2/last")};lb.onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();lb.click()}}}
-  try{const total=DISCO.reduce((n,a)=>n+(a[2]||[]).length,0),played=Object.keys(SONGS).length;const c=q("#h2Check");if(c&&total)c.textContent=`${played} / ${total}`;const ss=q("#h2Shows");if(ss)ss.textContent=`${SHOWS.filter(s=>s.status==="played").length} shows`}catch(e){}
+  try{const total=DISCO.reduce((n,a)=>n+(a[0]===HOLIDAY_ALB?0:(a[2]||[]).length),0),played=Object.keys(SONGS).length;const c=q("#h2Check");if(c&&total)c.textContent=`${played} / ${total}`;const ss=q("#h2Shows");if(ss)ss.textContent=`${SHOWS.filter(s=>s.status==="played").length} shows`}catch(e){}
 }
 
 /* ---- two-deck spin ---- */
