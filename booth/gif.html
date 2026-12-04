@@ -161,6 +161,27 @@
   .openEd{width:100%;margin-top:10px;font-size:16px;min-height:46px;font-weight:600}
   @media (max-width:600px){header{padding:12px 14px}main{padding:12px}.card{padding:14px}.seggrid,.batchout{grid-template-columns:repeat(2,minmax(0,1fr))}}
 
+  /* ===== trim bar in the editor ===== */
+  .trim{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:14px;margin:0 0 12px}
+  .trimNow{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin-bottom:6px}
+  .trimNow .lab{font-size:16px;color:var(--muted)}
+  .trimNow b{font-size:34px;font-variant-numeric:tabular-nums;letter-spacing:.5px}
+  #trBar{width:100%;height:44px;margin:0}
+  .trimBand{position:relative;height:14px;border-radius:7px;background:var(--panel2);margin:2px 0 12px;overflow:hidden}
+  .trimBand i{position:absolute;top:0;bottom:0;background:linear-gradient(90deg,#ff2a4b,#ff63a9);opacity:.85}
+  .trimBand u{position:absolute;top:-2px;bottom:-2px;width:3px;background:#fff;text-decoration:none}
+  .trimBtns{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:10px}
+  .trimBtns button{font-size:18px;min-height:56px;font-weight:600;border-radius:14px}
+  .trimBtns .setS,.trimBtns .setE{background:#2b1630;border-color:#ff63a9}
+  .trimInfo{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;text-align:center}
+  .trimInfo div{background:var(--panel2);border-radius:12px;padding:8px 4px}
+  .trimInfo small{display:block;font-size:14px;color:var(--muted)}
+  .trimInfo b{font-size:20px;font-variant-numeric:tabular-nums}
+  .seg .cropbox{position:absolute;border:2px solid #ff63a9;box-shadow:0 0 0 999px rgba(0,0,0,.55);pointer-events:none}
+  .seg .thumb{overflow:hidden}
+  .seg img,.seg canvas.live{aspect-ratio:var(--va,16/9)!important;object-fit:contain!important}
+  .seg .badge{display:inline-block;margin-left:6px;padding:1px 8px;border-radius:99px;background:#2b1630;border:1px solid #ff63a9;color:#ffd0e6;font-size:.8em}
+  #smallRow{margin-top:8px}
   /* ===== snippet list: phone-friendly (Dec 2026) ===== */
   .seg{cursor:default}
   .seg .thumb{position:relative;cursor:pointer}
@@ -234,7 +255,7 @@
     </div>
     <div class="card" id="scanCard">
       <h2><b>✂</b>Long video? Find the snippets</h2>
-      <div class="hint">Scans the whole video for scene cuts and shows each snippet below. Tap the ones you want and make them all at once. Each GIF uses your crop, size and smoothness from step 3.</div>
+      <div class="hint">Scans the whole video for scene cuts and shows each snippet below. Tap the ones you want and make them all at once. Each GIF uses your crop and size from step 3, unless you tap <b>Edit</b> on a snippet to give it its own cut and crop first.</div>
       <div class="row" style="margin-top:8px"><button id="scanBtn">🔎 Scan video</button><button id="scanCancel" hidden>Stop</button><span id="scanStatus" class="info"></span></div>
       <div id="scanControls" hidden>
         <div class="slider">Cuts <input id="sens" type="range" min="0" max="100" value="50"><output id="sensV">Normal</output></div>
@@ -291,7 +312,7 @@
       <div class="slider">Up ↕ Down <input id="py" type="range" min="0" max="100" step="any" value="50"><output id="pyV">50</output></div>
       <div class="grid2" style="margin-top:8px">
         <div><div class="label">Width</div>
-          <select id="width"><option>320</option><option selected>480</option><option>540</option><option>640</option><option>800</option></select></div>
+          <select id="width"><option value="full" selected>Full size (sharpest)</option><option>800</option><option>640</option><option>540</option><option>480</option><option>320</option></select></div>
         <div><div class="label">Smoothness (frames/sec)</div>
           <select id="fps"><option>10</option><option>12</option><option selected>15</option><option>20</option><option>24</option></select></div>
       </div>
@@ -313,6 +334,7 @@
 
     <div class="card">
       <h2><b>5</b>Make it</h2>
+      <label class="toggle" style="margin-bottom:10px"><input id="also480" type="checkbox" checked> Also make a small copy, 480 wide: the standard size for posting, much smaller file</label>
       <label class="toggle" style="margin-bottom:10px"><input id="dither" type="checkbox" checked> Smooth colors (dithering): better gradients, slightly bigger file</label>
       <button id="make" class="primary">Make GIF</button>
       <div class="bar" id="bar"><i></i></div>
@@ -323,6 +345,7 @@
           <span id="outInfo" class="info"></span>
           <button id="save">⬇ Download GIF</button>
         </div>
+        <div class="row" id="smallRow" hidden style="justify-content:space-between"><span id="smallInfo" class="info"></span><button id="saveSmall">⬇ Download small copy</button></div>
         <div id="saveHint" class="hint"></div>
       </div>
     </div>
@@ -334,8 +357,18 @@
   <div class="in">
     <div class="top"><h2 id="edTitle">Edit GIF</h2><button id="edClose" aria-label="Close editor">✕ Close</button></div>
     <div class="cropWrap"><canvas id="cropView" width="640" height="360"></canvas></div>
-    <div class="edHint">Drag the pink box to move it. Drag a corner to make it bigger or smaller. Pick <b>Free</b> below to crop any shape.</div>
-    <div class="edRow"><button id="edPlay">❚❚ Pause</button><button id="edReset">↺ Reset crop</button></div>
+    <div class="edHint">Drag the pink box to move it. Drag a corner to make it bigger or smaller. Slide the bar below to find a moment, then tap <b>Start here</b> or <b>End here</b> to cut.</div>
+    <div class="edRow"><button id="edPlay">▶ Play</button><button id="edReset">↺ Reset crop</button></div>
+    <div class="trim" id="trim">
+      <div class="trimNow"><span class="lab">Where you are</span><b id="trNow">0:00.00</b></div>
+      <input id="trBar" type="range" min="0" max="1" step="0.01" value="0" aria-label="Slide through the video">
+      <div class="trimBand" aria-hidden="true"><i id="trSel"></i><u id="trHead"></u></div>
+      <div class="trimBtns">
+        <button id="trBack">◀ Back a bit</button><button id="trFwd">Forward a bit ▶</button>
+        <button class="setS" id="trStart">⟦ Start here</button><button class="setE" id="trEnd">End here ⟧</button>
+      </div>
+      <div class="trimInfo"><div><small>Start</small><b id="trS">–</b></div><div><small>End</small><b id="trE">–</b></div><div><small>Length</small><b id="trL">–</b></div></div>
+    </div>
     <div id="edSlot"></div>
   </div>
   <div class="bot"><div class="in2">
@@ -353,11 +386,11 @@ let fileName = 'clip', aspect = 'orig', freeA = 1, loopRange = false, gifBlob = 
 // ---------- settings memory ----------
 const KEY = 'spinstudio-settings';
 function saveSettings(){
-  try{ localStorage.setItem(KEY, JSON.stringify({minLen:$('#minLen').value,width:$('#width').value,fps:$('#fps').value,dither:$('#dither').checked,aspect,freeA,capSize:$('#capSize').value,capPos:$('#capPos').value})); }catch(e){}
+  try{ localStorage.setItem(KEY, JSON.stringify({minLen:$('#minLen').value,width:$('#width').value,fps:$('#fps').value,dither:$('#dither').checked,also480:$('#also480').checked,v2:1,aspect,freeA,capSize:$('#capSize').value,capPos:$('#capPos').value})); }catch(e){}
 }
 try{
   const s = JSON.parse(localStorage.getItem(KEY)||'null');
-  if(s){ $('#width').value=s.width||'480'; $('#fps').value=s.fps||'15'; $('#dither').checked=s.dither!==false;
+  if(s){ $('#width').value=s.v2 ? (s.width||'full') : 'full'; $('#also480').checked=s.also480!==false; $('#fps').value=s.fps||'15'; $('#dither').checked=s.dither!==false;
     $('#capSize').value=s.capSize||'m'; $('#capPos').value=s.capPos||'bottom'; if(s.freeA > 0) freeA = s.freeA; if(s.aspect) setAspect(s.aspect,true); if(s.minLen) $('#minLen').value = s.minLen; }
 }catch(e){}
 
@@ -532,6 +565,7 @@ $('#playRange').onclick = () => {
 video.addEventListener('pause', () => { if(loopRange){ loopRange = false; $('#playRange').textContent = '▶ Loop this clip'; } });
 
 function updateClipInfo(){
+  if(typeof updateTrim === 'function') try{ updateTrim(); }catch(e){}
   const st = getSt(), en = getEn(), fps = +$('#fps').value;
   const el = $('#clipLen');
   if(isNaN(st) || isNaN(en)) { el.innerHTML = '<span class="err">Check the time. Type it like 1:23.5, or on a phone 123.5 (or 1.23.5) for 1:23.5</span>'; return; }
@@ -556,21 +590,33 @@ document.querySelectorAll('#aspects .chip').forEach(c => c.onclick = () => setAs
   const inp = $('#'+id), out = $('#'+id+'V');
   inp.oninput = () => { out.textContent = Math.round(+inp.value) + suf; updatePreview(); };
 });
-['width','fps','capSize','capPos','dither'].forEach(id => $('#'+id).addEventListener('change', () => { saveSettings(); updateClipInfo(); updatePreview(); }));
+['width','fps','capSize','capPos','dither','also480'].forEach(id => $('#'+id).addEventListener('change', () => { saveSettings(); updateClipInfo(); updatePreview(); }));
 $('#capText').addEventListener('input', updatePreview);
 
-function getGeom(){
+function curFraming(){ return {aspect, freeA, zoom: +$('#zoom').value, px: +$('#px').value, py: +$('#py').value}; }
+function applyFraming(f){
+  if(!f) return;
+  setAspect(f.aspect, true); freeA = f.freeA;
+  [['zoom', f.zoom, '%'], ['px', f.px, ''], ['py', f.py, '']].forEach(([id, v, suf]) => { $('#' + id).value = v; $('#' + id + 'V').textContent = Math.round(v) + suf; });
+  updatePreview();
+}
+function geomOf(f, Wover){
   const vw = video.videoWidth || 16, vh = video.videoHeight || 9;
   let sw = vw, sh = vh;
-  if(aspect !== 'orig'){
-    const a = aspect === 'free' ? freeA : parseFloat(aspect);
+  if(f.aspect !== 'orig'){
+    const a = f.aspect === 'free' ? f.freeA : parseFloat(f.aspect);
     if(vw / vh > a){ sh = vh; sw = vh * a; } else { sw = vw; sh = vw / a; }
   }
-  const z = (+$('#zoom').value) / 100; sw /= z; sh /= z;
-  const sx = (vw - sw) * (+$('#px').value / 100), sy = (vh - sh) * (+$('#py').value / 100);
-  const W = +$('#width').value, H = Math.max(2, Math.round(W * sh / sw));
+  const z = f.zoom / 100; sw /= z; sh /= z;
+  const sx = (vw - sw) * (f.px / 100), sy = (vh - sh) * (f.py / 100);
+  const wsel = $('#width').value;
+  let W = Wover || (wsel === 'full' ? Math.min(1080, Math.round(sw)) : +wsel);
+  W = Math.max(2, Math.round(W / 2) * 2);
+  const H = Math.max(2, Math.round(W * sh / sw));
   return {sx, sy, sw, sh, W, H};
 }
+function getGeom(Wover){ return geomOf(curFraming(), Wover); }
+const wantSmall = g => $('#also480').checked && g.W > 480;
 
 function drawCaption(ctx, W, H){
   const text = $('#capText').value.trim(); if(!text) return;
@@ -603,8 +649,8 @@ function updatePreview(){
   const g = getGeom();
   if(prev.width !== g.W || prev.height !== g.H){ prev.width = g.W; prev.height = g.H; }
   drawFrame(pctx, g);
-  $('#dims').textContent = `${g.W}×${g.H}px`;
-  drawCropView();
+  $('#dims').textContent = `${g.W}×${g.H}px` + (wantSmall(g) ? ' + small copy' : '');
+  drawCropView(); updateTrim(); refreshSegCrops();
 }
 
 // ---------- crop editor (drag the box on the full picture) ----------
@@ -669,25 +715,51 @@ cropWrap.addEventListener('pointerup', endDrag); cropWrap.addEventListener('poin
 window.addEventListener('resize', drawCropView);
 
 let edState = null;
-const edCards = ['previewCard', 'frameCard', 'clipCard', 'capCard'];
+function updateTrim(){
+  if($('#sheet').hidden || !edState || !video.duration) return;
+  const lo = Math.min(edState.lo, getSt() || 0), hi = Math.max(edState.hi, Math.min(video.duration, getEn() || 0));
+  const t = video.currentTime, span = Math.max(0.01, hi - lo), bar = $('#trBar');
+  bar.min = lo; bar.max = hi; if(document.activeElement !== bar || !video.paused) bar.value = t;
+  $('#trNow').textContent = fmtTime(toYT(t));
+  const st = getSt(), en = getEn(), pct = v => Math.max(0, Math.min(100, (v - lo) / span * 100));
+  $('#trSel').style.left = pct(st) + '%'; $('#trSel').style.width = Math.max(0, pct(en) - pct(st)) + '%';
+  $('#trHead').style.left = 'calc(' + pct(t) + '% - 1px)';
+  $('#trS').textContent = isNaN(st) ? '–' : fmtTime(toYT(st));
+  $('#trE').textContent = isNaN(en) ? '–' : fmtTime(toYT(en));
+  $('#trL').textContent = (isNaN(st) || isNaN(en)) ? '–' : (en > st ? (en - st).toFixed(1) + 's' : 'End before start');
+}
+$('#trBar').addEventListener('input', e => { if(!video.paused) edPlay(false); video.currentTime = +e.target.value; updateTrim(); });
+$('#trBack').onclick = () => { edPlay(false); seek(Math.max(0, video.currentTime - 0.1)); };
+$('#trFwd').onclick = () => { edPlay(false); seek(video.currentTime + 0.1); };
+$('#trStart').onclick = () => { setSt(video.currentTime); if(getEn() <= getSt()) setEn(Math.min(video.duration, video.currentTime + 2)); updateClipInfo(); updateTrim(); };
+$('#trEnd').onclick = () => { setEn(video.currentTime); updateClipInfo(); updateTrim(); };
+video.addEventListener('timeupdate', updateTrim);
+const edCards = ['previewCard', 'frameCard', 'capCard', 'clipCard'];
 function openEditor(opts){
   if(!video.videoWidth){ $('#status').innerHTML = '<span class="warn">Load your video first (step 1).</span>'; return; }
   if(busy) return;
   edState = opts || {};
+  edState.prevFraming = curFraming();
+  if(edState.framing) applyFraming(edState.framing);
+  { const st = getSt(), en = getEn(), d = video.duration || 0;
+    edState.lo = edState.snip ? Math.max(0, st - 3) : 0; edState.hi = edState.snip ? Math.min(d, en + 3) : d; }
   const slot = $('#edSlot');
   edCards.forEach(id => { const c = $('#' + id); const ph = document.createComment(id); c.parentNode.insertBefore(ph, c); c._ph = ph; slot.appendChild(c); });
   $('#edTitle').textContent = edState.title || 'Edit GIF';
-  $('#edGo').textContent = edState.remake ? '↻ Remake this GIF' : 'Make this GIF';
+  $('#edGo').textContent = edState.remake ? '↻ Remake this GIF' : edState.snip ? '✓ Use this cut + crop' : 'Make this GIF';
   $('#edStatus').textContent = '';
   $('#sheet').hidden = false; document.body.classList.add('editing'); $('#sheet').scrollTop = 0;
-  requestAnimationFrame(() => { drawCropView(); edPlay(true); });
+  edPlay(false); seek(Math.max(0, getSt() || 0));
+  requestAnimationFrame(() => { drawCropView(); updateTrim(); });
 }
 function closeEditor(){
   if(busy) return;
   loopRange = false; video.pause();
   edCards.forEach(id => { const c = $('#' + id); if(c._ph){ c._ph.parentNode.insertBefore(c, c._ph); c._ph.remove(); c._ph = null; } });
   $('#sheet').hidden = true; document.body.classList.remove('editing');
-  const back = edState && edState.back; edState = null;
+  const back = edState && edState.back;
+  if(edState && edState.snip) applyFraming(edState.prevFraming);
+  edState = null;
   if(back) back.scrollIntoView({block: 'center'});
 }
 function edPlay(on){
@@ -715,6 +787,12 @@ $('#edGo').onclick = async () => {
     }catch(err){ $('#edStatus').innerHTML = '<span class="err">Something went wrong: ' + escapeHtml(String(err && err.message || err)) + '</span>'; }
     finally{ busy = false; $('#edGo').disabled = false; }
     if(!$('#edStatus').querySelector('.err')) closeEditor();
+  } else if(edState.snip){
+    const st = getSt(), en = getEn();
+    if(isNaN(st) || isNaN(en) || en <= st){ $('#edStatus').innerHTML = '<span class="err">End needs to be after start.</span>'; return; }
+    const sn = edState.snip;
+    trims.set(sn.key, {s: st, e: en}); segFrames.set(sn.key, curFraming()); picked.add(sn.key);
+    closeEditor(); renderSegs();
   } else {
     closeEditor();
     $('#make').scrollIntoView({behavior: 'smooth', block: 'center'});
@@ -884,6 +962,9 @@ async function encodeRange(st, en, onFrame){
   const ctx = cv.getContext('2d', {willReadFrequently: true});
   const out = new ByteOut(1 << 22);
   gifHeader(out, g.W, g.H);
+  const gs = wantSmall(g) ? getGeom(480) : null;
+  let cv2, ctx2, out2;
+  if(gs){ cv2 = document.createElement('canvas'); cv2.width = gs.W; cv2.height = gs.H; ctx2 = cv2.getContext('2d', {willReadFrequently: true}); out2 = new ByteOut(1 << 21); gifHeader(out2, gs.W, gs.H); }
   const stats = {maxJump: 0, jumpAt: 0, lum: 0, dark: 0, still: 0, maxScene: 0, sceneAt: 0};
   let prevSig = null, prevH = null;
   for(let i = 0; i < n; i++){
@@ -901,12 +982,15 @@ async function encodeRange(st, en, onFrame){
     const ind = mapFrame(img, g.W, g.H, P, dither);
     const delay = Math.round((i + 1) * 100 / fps) - Math.round(i * 100 / fps);
     gifFrame(out, g.W, g.H, P, ind, delay);
+    if(gs){ drawFrame(ctx2, gs); const im2 = ctx2.getImageData(0, 0, gs.W, gs.H).data, P2 = buildPalette(im2); gifFrame(out2, gs.W, gs.H, P2, mapFrame(im2, gs.W, gs.H, P2, dither), delay); }
     onFrame && onFrame(i, n);
     await yieldUI();
   }
   out.byte(0x3B);
+  let small = null;
+  if(gs){ out2.byte(0x3B); small = {blob: new Blob([out2.result()], {type: 'image/gif'}), g: gs}; }
   stats.lum /= n; stats.darkShare = stats.dark / n; stats.stillShare = n > 1 ? stats.still / (n - 1) : 0;
-  return {blob: new Blob([out.result()], {type: 'image/gif'}), g, n, stats};
+  return {blob: new Blob([out.result()], {type: 'image/gif'}), g, n, stats, small};
 }
 const fmtSize = b => b < 1048576 ? Math.round(b/1024) + ' KB' : (b/1048576).toFixed(1) + ' MB';
 
@@ -933,6 +1017,9 @@ $('#make').onclick = async () => {
     const img = $('#out'); if(img.src) URL.revokeObjectURL(img.src); img.src = URL.createObjectURL(gifBlob);
     const mb = gifBlob.size / 1048576;
     $('#outInfo').innerHTML = `<b>${r.g.W}×${r.g.H}</b> · ${r.n} frames · <b>${fmtSize(gifBlob.size)}</b>` + (mb > 8 ? ' <span class="warn">(big: try a smaller width or lower fps)</span>' : '');
+    smallBlob = r.small ? r.small.blob : null;
+    $('#smallRow').hidden = !smallBlob;
+    if(smallBlob){ $('#smallInfo').innerHTML = `Small copy: <b>${r.small.g.W}×${r.small.g.H}</b> · <b>${fmtSize(smallBlob.size)}</b>`; if(mb > 8) $('#outInfo').innerHTML = `<b>${r.g.W}×${r.g.H}</b> · ${r.n} frames · <b>${fmtSize(gifBlob.size)}</b> (big, so use the small copy for posting)`; }
     $('#result').style.display = 'block';
     status.textContent = `Done in ${((performance.now() - t0)/1000).toFixed(1)}s ✨`;
     $('#saveHint').textContent = downloads ? '' : 'To save: right-click the GIF → "Save image as…" (or long-press on phone).';
@@ -958,6 +1045,12 @@ async function offerSave(name, blob, hint, fallback){
       'Download isn\'t available here. ' + fallback;
   }
 }
+let smallBlob = null;
+$('#saveSmall').onclick = () => {
+  if(!smallBlob) return;
+  const name = `${/^spin-/i.test(fileName) ? '' : 'spin-'}${fileName}-${$('#start').value.replace(/[:.]/g,'-')}-small.gif`;
+  offerSave(name, smallBlob, $('#saveHint'), 'Long-press the GIF to save it.');
+};
 $('#save').onclick = () => {
   if(!gifBlob) return;
   const name = `${/^spin-/i.test(fileName) ? '' : 'spin-'}${fileName}-${$('#start').value.replace(/[:.]/g,'-')}.gif`;
@@ -1020,7 +1113,7 @@ function reviewGif(r, len, edgeFuzzy, part){
   if(r.stats.maxScene >= NEW_CLIP && r.stats.sceneAt > 0.3 && r.stats.sceneAt < len - 0.3) why.push(`Looks like 2 clips: it changes to a new scene at ${r.stats.sceneAt.toFixed(1)}s`);
   if(r.stats.darkShare > 0.5) why.push('Mostly dark or blank');
   if(r.stats.stillShare > 0.85 && len > 1) why.push('Barely moves (maybe a title card or a pause)');
-  if(r.blob.size > 8 * 1048576) why.push(`Big file (${fmtSize(r.blob.size)}): try width 320 or fewer frames/sec`);
+  if(r.blob.size > 8 * 1048576 && !(r.small && r.small.blob.size <= 8 * 1048576)) why.push(`Big file (${fmtSize(r.blob.size)}): try width 320 or fewer frames/sec`);
   if(edgeFuzzy) why.push('The cut at the start or end may be off by a frame');
   if(part) why.push(`Long snippet, saved as ${part}`);
   return why;
@@ -1029,13 +1122,14 @@ function fillFig(fig, entry){
   const {name, blob, why} = entry;
   fig.className = why.length ? 'flag' : '';
   const old = fig.querySelector('img'); if(old) URL.revokeObjectURL(old.src);
-  fig.innerHTML = `<img src="${URL.createObjectURL(blob)}" alt=""><div>${escapeHtml(name)}</div><div>${fmtSize(blob.size)} · ${(entry.e - entry.s).toFixed(1)}s</div>${why.length ? `<ul class="why">${why.map(w => `<li>${escapeHtml(w)}</li>`).join('')}</ul>` : '<div class="okk">✓ Looks good</div>'}<button class="sm">⬇ Save</button><button class="sm redo">✂ Edit / crop</button><div class="hint"></div>`;
-  fig.querySelector('button').onclick = () => offerSave(name, entry.blob, fig.querySelector('.hint'), 'Right-click the GIF → "Save image as…"');
+  fig.innerHTML = `<img src="${URL.createObjectURL(blob)}" alt=""><div>${escapeHtml(name)}</div><div>${fmtSize(blob.size)} · ${(entry.e - entry.s).toFixed(1)}s</div>${why.length ? `<ul class="why">${why.map(w => `<li>${escapeHtml(w)}</li>`).join('')}</ul>` : '<div class="okk">✓ Looks good</div>'}<button class="sm saveFull">⬇ Save${entry.small ? ' full size · ' + fmtSize(blob.size) : ''}</button>${entry.small ? `<button class="sm saveSmall">⬇ Save small · ${fmtSize(entry.small.blob.size)}</button>` : ''}<button class="sm redo">✂ Edit / crop</button><div class="hint"></div>`;
+  fig.querySelector('.saveFull').onclick = () => offerSave(name, entry.blob, fig.querySelector('.hint'), 'Long-press the GIF to save it.');
+  if(entry.small) fig.querySelector('.saveSmall').onclick = () => offerSave(name.replace(/\.gif$/, '-small.gif'), entry.small.blob, fig.querySelector('.hint'), 'Long-press the GIF to save it.');
   fig.querySelector('.redo').onclick = () => {
     if(busy) return;
     setSt(entry.s); setEn(entry.e); updateClipInfo(); seek(entry.s);
     openEditor({title: 'Edit ' + name, back: fig, remake: (r, st, en) => {
-      entry.blob = r.blob; entry.s = st; entry.e = en; entry.why = reviewGif(r, en - st, false, '');
+      entry.blob = r.blob; entry.small = r.small; entry.s = st; entry.e = en; entry.why = reviewGif(r, en - st, false, '');
       fillFig(fig, entry);
     }});
   };
@@ -1069,6 +1163,20 @@ async function exactTimes(sg){
   } finally { busy = was; }
 }
 let segPlaying = null;
+const trims = new Map(), segFrames = new Map();
+let segCropSig = '';
+function refreshSegCrops(force){
+  if(!video.videoWidth) return;
+  const base = curFraming(), sig = JSON.stringify(base) + segFrames.size + trims.size;
+  if(!force && sig === segCropSig) return; segCropSig = sig;
+  const vw = video.videoWidth, vh = video.videoHeight;
+  $('#segGrid').style.setProperty('--va', vw + '/' + vh);
+  document.querySelectorAll('#segGrid .seg').forEach(el => {
+    const f = segFrames.get(el.dataset.key) || base, g = geomOf(f), b = el.querySelector('.cropbox'); if(!b) return;
+    const full = f.aspect === 'orig' && f.zoom <= 100.5;
+    b.hidden = full; b.style.left = g.sx / vw * 100 + '%'; b.style.top = g.sy / vh * 100 + '%'; b.style.width = g.sw / vw * 100 + '%'; b.style.height = g.sh / vh * 100 + '%';
+  });
+}
 function stopSegPlay(){
   if(!segPlaying) return;
   const {el} = segPlaying; cancelAnimationFrame(segPlaying.raf); segPlaying = null;
@@ -1094,12 +1202,12 @@ function renderSegs(){
   stopSegPlay();
   const grid = $('#segGrid'); grid.innerHTML = '';
   segs.forEach((sg, i) => {
-    const len = sg.e - sg.s;
-    const el = document.createElement('div');
+    const tr = trims.get(sg.key), len = tr ? tr.e - tr.s : sg.e - sg.s;
+    const el = document.createElement('div'); el.dataset.key = sg.key;
     const on = picked.has(sg.key);
     el.className = 'seg' + (on ? ' on' : '');
-    el.innerHTML = `<div class="thumb" data-act="play"><img src="${sg.thumb}" alt=""><canvas class="live"></canvas><span class="playov">▶</span><button class="check" data-act="pick" aria-label="Pick snippet ${i+1}">✓</button></div>
-      <div class="meta"><span>#${i+1} · ${fmtTime(toYT(sg.s))}</span><span class="${len > 12 ? 'long' : ''}">${len.toFixed(1)}s</span></div>
+    el.innerHTML = `<div class="thumb" data-act="play"><img src="${sg.thumb}" alt=""><canvas class="live"></canvas><span class="cropbox" hidden></span><span class="playov">▶</span><button class="check" data-act="pick" aria-label="Pick snippet ${i+1}">✓</button></div>
+      <div class="meta"><span>#${i+1} · ${fmtTime(toYT(tr ? tr.s : sg.s))}${tr || segFrames.has(sg.key) ? '<span class="badge">✂ edited</span>' : ''}</span><span class="${len > 12 ? 'long' : ''}">${len.toFixed(1)}s</span></div>
       <div class="lblShow">${escapeHtml(labels.get(sg.key) || '')}</div>
       <input class="lbl" type="text" placeholder="Name this GIF" enterkeyhint="done" hidden value="${escapeHtml(labels.get(sg.key) || '')}">
       <div class="acts"><button class="pickBtn" data-act="pick">${on ? '✓ Picked' : '＋ Pick'}</button><button data-act="play">▶ Watch</button><button data-act="edit">✂ Edit</button><button data-act="name">🏷 Name it</button>${i < segs.length - 1 ? '<button data-act="join" title="Merge with the next snippet">⤓ Join next</button>' : ''}</div>`;
@@ -1109,11 +1217,12 @@ function renderSegs(){
       const btn = e.target.closest('[data-act]'); const act = btn ? btn.dataset.act : 'pick';
       if(act === 'play'){
         if(segPlaying && segPlaying.el === el){ stopSegPlay(); return; }
-        if(busy) return; exactTimes(sg).then(([s0, e0]) => startSegPlay(el, s0, e0)); return;
+        if(busy) return; if(tr){ startSegPlay(el, tr.s, tr.e); return; } exactTimes(sg).then(([s0, e0]) => startSegPlay(el, s0, e0)); return;
       }
       if(act === 'edit'){
         if(busy) return; stopSegPlay();
-        exactTimes(sg).then(([s0, e0]) => { setSt(s0); setEn(e0); updateClipInfo(); seek(s0); openEditor({title: `Edit snippet #${i + 1}`, back: el}); });
+        const go = ([s0, e0]) => { setSt(s0); setEn(e0); updateClipInfo(); seek(s0); openEditor({title: `Edit snippet #${i + 1}`, back: el, snip: {key: sg.key}, framing: segFrames.get(sg.key)}); };
+        if(tr) go([tr.s, tr.e]); else exactTimes(sg).then(go);
         return;
       }
       if(act === 'name'){ inp.hidden = false; inp.focus(); return; }
@@ -1128,7 +1237,7 @@ function renderSegs(){
     inp.onblur = () => { inp.hidden = true; };
     grid.appendChild(el);
   });
-  updateBatchBtn();
+  updateBatchBtn(); refreshSegCrops(true);
 }
 function updateBatchBtn(){
   const n = segs.filter(s => picked.has(s.key)).length;
@@ -1148,7 +1257,7 @@ $('#scanBtn').onclick = async () => {
   const t0 = performance.now();
   try{
     scan = await doScan(p => st.textContent = `Scanning… ${Math.round(p * 100)}%`);
-    joined.clear(); picked.clear(); labels.clear(); batchFiles = [];
+    joined.clear(); picked.clear(); labels.clear(); trims.clear(); segFrames.clear(); batchFiles = [];
     $('#batchOut').innerHTML = ''; $('#batchSaveRow').hidden = true;
     $('#scanControls').hidden = false;
     computeSegs();
@@ -1180,13 +1289,16 @@ $('#batchBtn').onclick = async () => {
   const outEl = $('#batchOut'); outEl.innerHTML = ''; $('#batchSaveRow').hidden = true;
   const base = slug(fileName.replace(/^spin-/i, '')) || 'clip';
   const t0 = performance.now();
+  const baseFraming = curFraming();
   try{
     for(let k = 0; k < list.length; k++){
       const sg = list[k];
       status.textContent = `GIF ${k + 1} of ${list.length} · finding the exact cut…`;
-      const s0 = sg.c ? (await refineCut(sg.c)).hi + 0.005 : sg.s;
-      const e0 = sg.endC ? (await refineCut(sg.endC)).lo : sg.e;
-      const fuzzy = (sg.c && sg.c.ref && sg.c.ref.hi - sg.c.ref.lo > 0.08) || (sg.endC && sg.endC.ref && sg.endC.ref.hi - sg.endC.ref.lo > 0.08);
+      const tr = trims.get(sg.key);
+      const s0 = tr ? tr.s : sg.c ? (await refineCut(sg.c)).hi + 0.005 : sg.s;
+      const e0 = tr ? tr.e : sg.endC ? (await refineCut(sg.endC)).lo : sg.e;
+      applyFraming(segFrames.get(sg.key) || baseFraming);
+      const fuzzy = !tr && (sg.c && sg.c.ref && sg.c.ref.hi - sg.c.ref.lo > 0.08) || (sg.endC && sg.endC.ref && sg.endC.ref.hi - sg.endC.ref.lo > 0.08);
       const total = e0 - s0, parts = Math.max(1, Math.ceil(total / maxLen - 0.001));
       if(parts > 1) trimmed++;
       for(let q = 0; q < parts; q++){
@@ -1199,7 +1311,7 @@ $('#batchBtn').onclick = async () => {
         const name = `spin-${lbl || base}-${String(segs.indexOf(sg) + 1).padStart(2, '0')}${parts > 1 ? 'abcdefghij'[q] : ''}.gif`;
         const why = reviewGif(r, pe - ps, fuzzy, parts > 1 ? `part ${q + 1} of ${parts}` : '');
         if(why.length) flagged++;
-        const entry = {name, blob: r.blob, why, s: ps, e: pe};
+        const entry = {name, blob: r.blob, small: r.small, why, s: ps, e: pe};
         batchFiles.push(entry);
         const fig = document.createElement('figure');
         fillFig(fig, entry);
@@ -1214,6 +1326,7 @@ $('#batchBtn').onclick = async () => {
   }catch(err){
     status.innerHTML = '<span class="err">Something went wrong: ' + escapeHtml(String(err && err.message || err)) + '</span>';
   }finally{
+    applyFraming(baseFraming);
     busy = false; bar.style.display = 'none'; updateBatchBtn();
     $('#make').disabled = false; $('#scanBtn').disabled = false;
   }
@@ -1239,7 +1352,7 @@ async function makeZip(files){
 }
 $('#saveZip').onclick = async () => {
   if(!batchFiles.length) return;
-  const zip = await makeZip(batchFiles);
+  const zip = await makeZip(batchFiles.flatMap(f => f.small ? [f, {name: f.name.replace(/\.gif$/, '-small.gif'), blob: f.small.blob}] : [f]));
   offerSave(`spin-${slug(fileName.replace(/^spin-/i, '')) || 'clip'}-${batchFiles.length}-gifs.zip`, zip, $('#zipHint'), 'Save each GIF with its own button instead.');
 };
 
