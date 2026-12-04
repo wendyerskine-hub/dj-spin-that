@@ -3228,7 +3228,7 @@ let tries=0;(function ready(){if(typeof playedTitles!=="undefined"&&playedTitles
 })();
 
 /* ---------- Fit the first station of each tab to the screen ---------- */
-(()=>{const FIT=["city","disco","burrow","chantsSt","freebies"];
+(()=>{const FIT=["city","disco","chantsSt","freebies"]; /* DJ Spin TV (burrow) is the only station on its tab, so it scrolls with the page instead of inside a box */
  FIT.forEach(id=>{const el=document.getElementById(id);if(el)el.classList.add("fit")});
  const size=()=>{const vh=window.visualViewport?window.visualViewport.height:innerHeight;let top=0,bot=0;
   for(const id of ["v2head","tabbar"]){const e=document.getElementById(id);if(!e)continue;const cs=getComputedStyle(e);if(cs.display==="none")continue;const r=e.getBoundingClientRect();
