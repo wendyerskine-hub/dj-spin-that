@@ -3709,7 +3709,9 @@ deck.addEventListener("click",e=>{const b=e.target.closest(".tp");if(!b)return;s
 document.getElementById("stream").addEventListener("click",e=>{const a=e.target.closest("a.svc");if(!a)return;
   const id=(a.closest(".mg")||{}).dataset?.id||(focus[sel]||{}).id||"album";const k=a.classList.contains("sp")?"spotify":a.classList.contains("am")?"apple":"youtube";try{track("stream/play/"+id+"/"+k)}catch(_){}});
 document.getElementById("stShare").addEventListener("click",()=>{
-  const bits=focus.map(x=>{const n=est(x);const wk=x.deadline?" in week 1":"";return n?`${x.short||x.title}: ${big(n)} of ${big(x.goal)}${wk}`:`${x.short||x.title}: just dropped, goal ${big(x.goal)}${wk}`});
+  /* share the last real Spotify count (a floor, never an estimate), e.g. 888.9M+ */
+  const floor=n=>n>=1e9?(Math.floor(n/1e7)/100)+"B":(Math.floor(n/1e5)/10)+"M";
+  const bits=focus.map(x=>{const n=x.streams?floor(x.streams)+"+":null;const wk=x.deadline?" in week 1":"";return n?`${x.short||x.title}: ${n} of ${big(x.goal)}${wk}`:`${x.short||x.title}: just dropped, goal ${big(x.goal)}${wk}`});
   try{track("share-page/stream")}catch(_){}
   doShare("Keep it spinning · DJ Spin That",`Help ARMY hit the stream goals! ${bits.join(" · ")} 🎧💜`,"https://djspinthat.net/#stream")});
 fetch("streams.json?v="+Date.now().toString(36).slice(0,-4),{cache:"no-cache"}).then(r=>r.json()).then(d=>{
