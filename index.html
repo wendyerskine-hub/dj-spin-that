@@ -1257,6 +1257,37 @@ details.v2filt:not([open])>:not(summary),details.v2fold:not([open])>:not(summary
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700;800;900&family=Geist+Mono:wght@400;500;600&family=Black+Han+Sans&display=swap">
 <style>
 /* ======================= Upcoming schedule (Tour tab) + next-show bar ======================= */
+section#stream{grid-column:1/-1;scroll-margin-top:110px}
+@media (max-width:760px){section#stream{scroll-margin-top:96px}}
+.st-today{font-size:17px;color:var(--v2muted);margin:0}.st-today b{color:#fff}
+.st-crate{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.st-card{--mc:#b48cff;position:relative;display:grid;grid-template-columns:64px minmax(0,1fr);gap:4px 14px;align-content:start;padding:16px;border-radius:16px;border:1px solid rgba(255,255,255,.12);background:rgba(0,0,0,.25);min-width:0}
+.st-card.alb{grid-column:1/-1}
+.st-rec{grid-row:1/span 2;width:64px;height:64px;border-radius:50%;display:grid;place-items:center;font-size:24px;background:radial-gradient(circle,var(--mc) 0 26%,#120b1d 27% 31%,#1d1430 32% 100%);box-shadow:inset 0 0 0 2px rgba(255,255,255,.08),0 0 0 3px color-mix(in srgb,var(--mc) 35%,transparent)}
+.st-rec span{filter:drop-shadow(0 1px 1px rgba(0,0,0,.6))}
+.st-card.spin .st-rec{animation:strot 3.2s linear infinite}@keyframes strot{to{transform:rotate(360deg)}}
+.st-t{margin:0;font:400 22px/1.1 var(--hfont,inherit)!important;font-family:var(--hfont)!important;color:#fff;overflow-wrap:anywhere}
+.st-a{margin:0;color:var(--v2muted);font-size:15px}
+.st-new{display:inline-block;vertical-align:middle;margin-left:6px;background:var(--gold);color:#1a0b14;font:700 12px var(--v2mono);letter-spacing:.08em;border-radius:99px;padding:3px 9px}
+.st-body{grid-column:1/-1;display:grid;gap:8px;margin-top:8px}
+.st-n{font:700 clamp(26px,4.6vw,34px)/1 var(--v2mono);color:#fff;font-variant-numeric:tabular-nums;letter-spacing:-.02em;overflow-wrap:anywhere}
+.st-n small{display:block;font:500 14px var(--v2sans);color:var(--v2muted);letter-spacing:0;margin-top:4px}
+.st-bar{height:14px;border-radius:99px;background:rgba(255,255,255,.1);overflow:hidden}
+.st-bar i{display:block;height:100%;width:0;border-radius:inherit;background:linear-gradient(90deg,#ff2a4b,#ff63a9,#a855f7);transition:width .6s ease}
+.st-goal{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;font-size:15px;color:var(--v2muted)}.st-goal b{color:#ffc6d2}
+.st-card .svc-btns{margin-top:4px}
+.st-src{font-size:13px;color:var(--v2muted);margin:0}.st-src a{color:inherit}
+.st-how{border:1px solid rgba(255,255,255,.12);border-radius:14px;padding:0 16px}
+.st-how>summary{display:flex;justify-content:space-between;align-items:center;gap:10px;min-height:52px;cursor:pointer;font-weight:700;font-size:17px;list-style:none}
+.st-how>summary::-webkit-details-marker{display:none}.st-how>summary b{font:500 14px var(--v2mono);color:var(--v2muted)}
+.st-how[open]>summary b{visibility:hidden}
+.st-tips{margin:0 0 14px;padding-left:22px;display:grid;gap:8px;font-size:17px;line-height:1.4}
+.st-bcd{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:14px;align-items:center;padding:16px;border-radius:16px;background:color-mix(in srgb,var(--gold) 12%,transparent);border:1px solid color-mix(in srgb,var(--gold) 35%,transparent)}
+.st-bcd p{margin:0;font-size:17px;line-height:1.4}.st-bcd .st-bcd-k{font-weight:700;color:#fff;margin-bottom:4px}
+.st-bcd-btns{display:grid;gap:8px}.st-bcd-btns .sc-btn{white-space:normal;text-align:center}
+@media (max-width:760px){.st-crate{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:10px;scrollbar-width:none;margin-inline:-4px;padding:0 4px 4px}
+ .st-crate::-webkit-scrollbar{display:none}.st-card{flex:0 0 88%;scroll-snap-align:start}.st-bcd{grid-template-columns:minmax(0,1fr)}}
+@media (prefers-reduced-motion:reduce){.st-card.spin .st-rec{animation:none}.st-bar i{transition:none}}
 section#bdays{grid-column:1/-1;scroll-margin-top:110px}
 @media (max-width:760px){section#bdays{scroll-margin-top:96px}}
 .bd-cake{border-radius:16px;padding:16px 10px 0;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.1);overflow:hidden}
@@ -1612,6 +1643,33 @@ html[data-bday] .v2xf{background:linear-gradient(90deg,#ff2a4b,var(--bd) 50%,#a8
           <button type="button" class="qrtoggle" aria-expanded="false">Show QR code</button>
         </div>
       </div>
+    </section>
+
+    <section class="station stream" id="stream" aria-labelledby="streamH">
+      <h2 id="streamH"><small>On rotation · ARMY stream goals</small>Keep it spinning</h2>
+      <p class="help">Where ARMY's streaming goals stand right now. Tap play on a song, then keep it in your rotation 💜</p>
+      <div class="st-today" id="stToday" aria-live="polite"></div>
+      <div class="st-crate" id="stCrate"><p class="sc-wait">Loading the stream counts…</p></div>
+      <details class="st-how">
+        <summary><span>🎧 Stream like a DJ: 4 quick tips</span><b>Open ▾</b></summary>
+        <ol class="st-tips">
+          <li><b>Mix your set.</b> Put the goal songs in a playlist with other songs between them. Looping one song over and over may not count.</li>
+          <li><b>Let it play.</b> Play each song all the way through, with the volume up, not muted.</li>
+          <li><b>Every account helps.</b> Free and Premium Spotify both count. Stay logged in.</li>
+          <li><b>Stream together.</b> Join an ARMY streaming party on Stationhead, or a challenge on BCD.</li>
+        </ol>
+      </details>
+      <div class="st-bcd">
+        <div>
+          <p class="st-bcd-k">Want challenges and leaderboards?</p>
+          <p>BCD (b-cd.app) is an ARMY-made app with streaming challenges, charts and games. Head there to compete, then come back here for the quick count.</p>
+        </div>
+        <div class="st-bcd-btns">
+          <a class="sc-btn pri" href="https://b-cd.app" target="_blank" rel="noopener" data-track="stream/bcd">Go to BCD challenges →</a>
+          <a class="sc-btn" href="https://www.stationhead.com" target="_blank" rel="noopener" data-track="stream/stationhead">Stream party on Stationhead</a>
+        </div>
+      </div>
+      <p class="v-note" id="stNote">Counts are Spotify streams from kworb.net and BIGHIT MUSIC. Between updates, the "about now" number is an estimate from each song's daily streams. DJ Spin That isn't connected to BCD.</p>
     </section>
 
     <section class="station disco" id="disco">
@@ -2854,9 +2912,9 @@ function syncFixFromCity(){ if(!fixCity.dataset.touched){fixCity.value=citySel.v
 fixCity.addEventListener("change",()=>fixCity.dataset.touched="1");
 
 /* ---------- Tabs, find your show, share links ---------- */
-const TAB_SECTIONS={spin:["home2"],tour:["city","sched","bdays","tourLinks","watch"],music:["disco","credits","units","vault","fix"],army:["armyLinks","chantsSt","freebies","gifs"],tv:["burrow"]};
+const TAB_SECTIONS={spin:["home2"],tour:["city","sched","bdays","tourLinks","watch"],music:["stream","disco","credits","units","vault","fix"],army:["armyLinks","chantsSt","freebies","gifs"],tv:["burrow"]};
 // old tab links keep working: #show, #bias, #list, #burrow, #freebies go to their new home
-const TAB_ALIAS={show:["tour"],list:["music"],bias:["spin","h2bias"],city:["tour","city"],disco:["music","disco"],checklist:["music","disco"],"remix-the-set":["spin","h2remix"],"be-the-dj":["army","armyLinks"],burrow:["tv","burrow"],more:["music","vault"],fix:["music","fix"],freebies:["army","freebies"],gifs:["army","gifs"],watch:["tour","watch"],schedule:["tour","sched"],sched:["tour","sched"],birthdays:["tour","bdays"],bdays:["tour","bdays"],vault:["music","vault"],credits:["music","credits"],units:["music","units"],moments:["tour","tourLinks"],remix:["army","armyLinks"]};
+const TAB_ALIAS={stream:["music","stream"],streaming:["music","stream"],goals:["music","stream"],show:["tour"],list:["music"],bias:["spin","h2bias"],city:["tour","city"],disco:["music","disco"],checklist:["music","disco"],"remix-the-set":["spin","h2remix"],"be-the-dj":["army","armyLinks"],burrow:["tv","burrow"],more:["music","vault"],fix:["music","fix"],freebies:["army","freebies"],gifs:["army","gifs"],watch:["tour","watch"],schedule:["tour","sched"],sched:["tour","sched"],birthdays:["tour","bdays"],bdays:["tour","bdays"],vault:["music","vault"],credits:["music","credits"],units:["music","units"],moments:["tour","tourLinks"],remix:["army","armyLinks"]};
 const TAB_NAMES=Object.keys(TAB_SECTIONS);
 const citySlug=s=>s.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
 const showSlug=s=>citySlug(s.city)+"-"+((s.night.match(/\d+/)||["1"])[0]);
@@ -3451,6 +3509,59 @@ function place(){const sec=$("#bdays"),city=$("#city"),watch=$("#watch");if(!sec
 const _render=render;render=function(){_render();try{place()}catch(_){}};
 window.djBdays={render,open};
 render();
+})();
+</script>
+<script>
+/* ---------- Music: Keep it spinning (ARMY stream goals). Counts live in streams.json, never in this file ---------- */
+(function(){
+const crate=document.getElementById("stCrate");if(!crate)return;
+const E=s=>String(s==null?"":s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const fmt=n=>Math.round(n).toLocaleString("en-US");
+const big=n=>n>=1e9?(+(n/1e9).toFixed(2))+"B":Math.round(n/1e6)+"M";
+const MON=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+const day=iso=>{const [y,m,d]=String(iso).split("-").map(Number);return MON[m-1]+" "+d};
+const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
+let songs=[];
+function est(x){if(!x.streams)return null;if(!x.daily||!x.asOf)return x.streams;
+  const days=Math.min(10,Math.max(0,(Date.now()-Date.parse(x.asOf+"T00:00:00Z"))/864e5));return x.streams+x.daily*days}
+function eta(x,now){if(!x.daily||now==null)return "";const left=x.goal-now;if(left<=0)return "Goal reached 🎉";
+  const d=Math.ceil(left/x.daily);const t=new Date(Date.now()+d*864e5);return `≈ ${d} day${d===1?"":"s"} at today's pace (around ${MON[t.getMonth()]} ${t.getDate()})`}
+function svc(x){const b=svcButtons(x.title,x.artist);if(!x.spotify)return b;
+  /* exact track link: drop data-t so the phone "spotify:search" handler leaves it alone (open.spotify.com/track opens the app) */
+  return b.replace(/<a class="svc sp" data-t="[^"]*" data-a="[^"]*" href="[^"]*"/,`<a class="svc sp" href="${E(x.spotify)}"`)}
+function card(x){const now=est(x);const pct=now?Math.min(100,now/x.goal*100):0;
+  const n=now==null?`<div class="st-n">Just dropped<small>Out ${day(x.released)} · the first count shows up after Spotify's next daily update</small></div>`
+   :`<div class="st-n"><span data-live="${E(x.id)}">${fmt(now)}</span><small>Spotify streams, about now${x.daily?` · counted ${fmt(x.streams)} on ${day(x.asOf)}`:""}</small></div>`;
+  return `<article class="st-card" style="--mc:${E(x.color)}" data-id="${E(x.id)}">
+<div class="st-rec" aria-hidden="true"><span>${x.emoji}</span></div>
+<h3 class="st-t">${E(x.short||x.title)}${x.isNew?'<span class="st-new">NEW</span>':""}</h3>
+<p class="st-a">${E(x.artist)}${x.who&&x.who!==x.artist?` · ${E(x.who)}`:""}</p>
+<div class="st-body">${n}
+<div class="st-bar" role="progressbar" aria-label="${E(x.short||x.title)}: progress to ${big(x.goal)}" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${Math.round(pct)}"><i data-bar="${E(x.id)}" style="width:${pct.toFixed(2)}%"></i></div>
+<div class="st-goal"><span><b>${E(x.push)}</b>${now?` · ${Math.floor(pct)}% there`:""}</span><span data-eta="${E(x.id)}">${E(eta(x,now))}</span></div>
+${svc(x)}</div></article>`}
+function album(a){const pct=Math.min(100,a.streams/a.goal*100);const q=encodeURIComponent("BTS ARIRANG");
+  return `<article class="st-card alb" style="--mc:#a855f7" data-id="${E(a.id)}">
+<div class="st-rec" aria-hidden="true"><span>${a.emoji}</span></div>
+<h3 class="st-t">${E(a.title)}</h3>
+<p class="st-a">The album · ${E(a.artist)} · OT7</p>
+<div class="st-body"><div class="st-n">${big(a.streams)}${a.plus?"+":""}<small>Spotify streams as of ${day(a.asOf)} (BIGHIT MUSIC). ${E(a.fact||"")}</small></div>
+<div class="st-bar" role="progressbar" aria-label="ARIRANG: progress to ${big(a.goal)}" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${Math.round(pct)}"><i style="width:${pct.toFixed(2)}%"></i></div>
+<div class="st-goal"><span><b>${E(a.push)}</b></span></div>
+<div class="svc-btns"><a class="svc sp" href="https://open.spotify.com/search/${q}/albums" target="_blank" rel="noopener"><span class="dot" aria-hidden="true"></span>Play the album on Spotify</a><a class="svc am" href="https://music.apple.com/us/search?term=${q}" target="_blank" rel="noopener"><span class="dot" aria-hidden="true"></span>Apple Music</a><a class="svc yt" href="https://www.youtube.com/results?search_query=${q}" target="_blank" rel="noopener"><span class="dot" aria-hidden="true"></span>YouTube</a></div>
+</div></article>`}
+function today(){const live=songs.filter(x=>x.daily);if(!live.length)return;const sum=live.reduce((t,x)=>t+x.daily,0);
+  document.getElementById("stToday").innerHTML=`Right now ARMY is spinning these ${live.length} songs about <b>${(sum/1e6).toFixed(1)} million times a day</b> on Spotify.`}
+function tick(){songs.forEach(x=>{const now=est(x);if(now==null)return;const el=crate.querySelector(`[data-live="${x.id}"]`);if(el)el.textContent=fmt(now);
+  const bar=crate.querySelector(`[data-bar="${x.id}"]`);if(bar)bar.style.width=Math.min(100,now/x.goal*100).toFixed(2)+"%"})}
+fetch("streams.json?v="+Date.now().toString(36).slice(0,-4),{cache:"no-cache"}).then(r=>r.json()).then(d=>{
+  songs=d.songs||[];crate.innerHTML=songs.map(card).join("")+(d.album?album(d.album):"");today();
+  if(d.updated)document.getElementById("stNote").insertAdjacentText("afterbegin",`Updated ${day(d.updated)}. `);
+  setInterval(()=>{if(!document.hidden)tick()},reduce?60000:1000);
+}).catch(()=>{crate.innerHTML='<p class="sc-wait">The stream counts didn\'t load. Pull down to refresh, or check BCD below.</p>'});
+crate.addEventListener("click",e=>{const a=e.target.closest("a.svc");if(!a)return;const c=a.closest(".st-card");if(!c)return;
+  crate.querySelectorAll(".st-card.spin").forEach(x=>x.classList.remove("spin"));c.classList.add("spin");
+  const kind=a.classList.contains("sp")?"spotify":a.classList.contains("am")?"apple":"youtube";try{track("stream/play/"+c.dataset.id+"/"+kind)}catch(_){}});
 })();
 </script>
 </body>
