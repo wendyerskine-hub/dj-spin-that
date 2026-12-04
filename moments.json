@@ -1,6 +1,6 @@
 {
  "updated": "2026-12-04",
- "about": "Moments to watch for at every ARIRANG show, in concert order (live moments and all-night ones last). Moments with top: true show on every show; the rest sit under More moments. Add a clip to clips: show = the show id from shows.json, moment = a moment id below, url = link to the fan's own post, credit = their handle, first = true if it happened for the first time at that show. check = true marks a new find the owner hasn't looked at yet.",
+ "about": "Moments to watch for at every ARIRANG show, in concert order (live moments and all-night ones last). Moments with top: true show on every show; the rest sit under More moments. Moments with special: true (fireworks) only show in a show's Only at this show card, when that show has a clip for them. Add a clip to clips: show = the show id from shows.json, moment = a moment id below, url = link to the fan's own post, credit = their handle, first = true if it happened for the first time at that show. check = true marks a new find the owner hasn't looked at yet.",
  "moments": [
   {
    "id": "opening-film",
@@ -37,10 +37,12 @@
   },
   {
    "id": "hobi-mic-drop-intro",
-   "label": "Hobi's intro",
-   "song": "MIC Drop",
+   "label": "Yoongi & Hobi open MIC Drop",
+   "song": "Start of MIC Drop",
    "q": "MIC Drop",
-   "act": "Act 2"
+   "act": "Act 2",
+   "top": true,
+   "note": "Our bias 🐱 and Hobi kick it off"
   },
   {
    "id": "rm-born-in-seoul",
@@ -130,10 +132,11 @@
    "id": "fireworks-finale",
    "label": "Fireworks finale",
    "song": "Last notes of Into the Sun",
-   "note": "The fireworks that close every show",
+   "note": "Open-air stadiums only: the fireworks that close the show",
    "q": "Into the Sun fireworks",
    "act": "Encore",
-   "top": true
+   "special": true,
+   "emoji": "🎆"
   },
   {
    "id": "yoongi-mianhae-eomma",

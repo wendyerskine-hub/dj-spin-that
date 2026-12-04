@@ -225,7 +225,7 @@ const MON=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","De
 const fmt=d=>{if(!d)return"";const[y,m,dd]=d.split("-");return MON[+m-1]+" "+(+dd)};
 const tr=p=>{try{if(window.goatcounter&&window.goatcounter.count)window.goatcounter.count({path:String(p).slice(0,200),title:String(p),event:true})}catch(e){}};
 let SHOWS=[],PLAYED=[],MOM=[],CLIPS=[],SPECIAL=[],cur=0;
-const TOP=()=>MOM.filter(m=>m.top),REST=()=>MOM.filter(m=>!m.top),byId=id=>MOM.find(m=>m.id===id)||SPECIAL.find(m=>m.id===id);
+const TOP=()=>MOM.filter(m=>m.top),REST=()=>MOM.filter(m=>!m.top&&!m.special),byId=id=>MOM.find(m=>m.id===id)||SPECIAL.find(m=>m.id===id);
 const nm=S=>`${S.city} ${String(S.night||"").replace(" (FESTA)","")}`;
 const clipsFor=(sid,mid)=>CLIPS.filter(c=>c.show===sid&&c.moment===mid&&c.url);
 function host(u){try{const h=new URL(u).hostname.replace(/^www\./,"");return /tiktok/.test(h)?"TikTok":/instagram/.test(h)?"Instagram":/youtu/.test(h)?"YouTube":/threads/.test(h)?"Threads":/x\.com|twitter/.test(h)?"X":h}catch(e){return"clip"}}
@@ -248,7 +248,7 @@ function acts(S,list){let h="",act="";list.forEach(m=>{if(m.act&&m.act!==act){ac
 function render(){
   const S=PLAYED[cur];if(!S)return;
   $("#showSel").value=String(cur);$("#prev").disabled=cur>=PLAYED.length-1;$("#next").disabled=cur<=0;
-  const top=TOP(),rest=REST(),sp=SPECIAL.filter(x=>x.show===S.id);
+  const top=TOP(),rest=REST(),sp=SPECIAL.filter(x=>x.show===S.id).concat(MOM.filter(m=>m.special&&clipsFor(S.id,m.id).length));
   const lit=top.filter(m=>clipsFor(S.id,m.id).length).length;
   $("#sum").innerHTML=`<span><b>${esc(nm(S))}</b> · ${esc(fmt(S.date))}${S.songs&&S.songs.length?` · surprise songs: ${esc(S.songs.map(x=>x.title).join(" × "))}`:""}</span><span class="meter" aria-label="${lit} of ${top.length} big moments have a fancam">${top.map(m=>`<i class="${clipsFor(S.id,m.id).length?"on":""}"></i>`).join("")}<span style="margin-left:8px">${lit}/${top.length}</span></span>`;
   let h="";
