@@ -1874,9 +1874,6 @@
  ],
  "about_searched": "fancamSearched: show id -> date the daily fancam finder last searched that show. Shows not listed still need a backfill search.",
  "fancamSearched": {
-  "2026-0350-los-angeles-n1": "2026-12-04",
-  "2026-0380-los-angeles-n4": "2026-12-04",
-  "2026-0440-santiago-n1": "2026-12-04",
   "2026-0560-bangkok-n1": "2026-12-04"
  }
 }
