@@ -115,6 +115,16 @@ textarea.msg { resize: vertical; min-height: 64px; font-size: 16px; }
 .slider.wide { grid-template-columns: 136px 1fr 56px; }
 @media (max-width: 420px) { .slider.wide { grid-template-columns: 1fr 56px; } .slider.wide > span { grid-column: 1 / -1; } }
 .slideAdd { flex: none; width: 64px; aspect-ratio: 4 / 7; display: grid; place-items: center; font-size: 22px; color: var(--muted); border-style: dashed; }
+/* new parts: big text and big tap targets */
+#seriesPick .chip, #seenPick .chip { font-size: 16px; padding: 10px 16px; min-height: 44px; }
+.say { font-size: 16px; line-height: 1.45; color: var(--text); margin: 4px 0 10px; }
+.subpanel { border: 1px solid var(--line); border-radius: 12px; padding: 12px; margin-top: 12px; background: var(--panel2); }
+.subpanel .field, #seriesBox .field { font-size: 16px; color: var(--text); }
+.field textarea { font: inherit; font-size: 16px; color: var(--text); background: var(--bg); border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; width: 100%; resize: vertical; }
+#seriesBox .check, #seriesBox .hint, #seenInfo, #sendBox .hint, #funnyInfo { font-size: 16px; }
+#seriesBox .check input[type=checkbox] { width: 22px; height: 22px; }
+#sendBox .say b { color: var(--accent2); }
+#sendBox button, #pickFunny { min-height: 46px; font-size: 16px; }
 kbd { font-family: var(--mono); background: var(--panel2); border: 1px solid var(--line); border-radius: 4px; padding: 0 5px; font-size: 14px; }
 </style>
 
@@ -141,6 +151,29 @@ kbd { font-family: var(--mono); background: var(--panel2); border: 1px solid var
   </section>
 
   <section>
+    <div class="box" id="seriesBox">
+      <h2><b>★</b>Card series</h2>
+      <div class="chips row" id="seriesPick">
+        <button class="chip" type="button" data-v="classic" aria-pressed="true">Classic</button>
+        <button class="chip" type="button" data-v="holiday" aria-pressed="false">🎄 Holiday</button>
+        <button class="chip" type="button" data-v="serious" aria-pressed="false">🧐 Serious front, funny back</button>
+      </div>
+      <div id="holidayPanel" class="subpanel" hidden>
+        <p class="say">Snow and twinkle lights on the front, a <b>Happy Holidays</b> back with your holiday playlist, and a snowy end card. Same lights and snow as the site's holiday look.</p>
+        <label class="field">Songs on the back (one per line, up to 5)<textarea id="hSongs" rows="5" autocomplete="off"></textarea></label>
+      </div>
+      <div id="seriousPanel" class="subpanel" hidden>
+        <p class="say">A very formal portrait on the front. Then the card flips to a funny GIF on the back.</p>
+        <label class="field">Name on the front<input id="serTitle" type="text" maxlength="28" placeholder="KIM SEOKJIN" autocomplete="off"></label>
+        <label class="field">Line under the name<input id="serSub" type="text" maxlength="44" placeholder="Official portrait" autocomplete="off"></label>
+        <label class="check" style="margin:0 0 12px"><input id="serBW" type="checkbox" checked> Black-and-white photo (extra serious)</label>
+        <div class="row"><button class="primary" id="pickFunny" type="button">Choose the funny GIF for the back</button></div>
+        <div id="funnyInfo" class="hint"></div>
+        <label class="field" style="margin-top:10px">Words on top of the GIF (optional)<input id="backCap" type="text" maxlength="30" placeholder="MEANWHILE…" autocomplete="off"></label>
+      </div>
+      <label class="field" id="seriesNoField" style="margin-top:12px" hidden>Card number (optional)<input id="seriesNo" type="text" maxlength="12" placeholder="1 of 7" autocomplete="off"></label>
+    </div>
+
     <div class="box">
       <h2><b>1</b>Load the front</h2>
       <div id="drop" tabindex="0" role="button"><strong>Drop a photo, a video clip, or several photos</strong> or tap to choose<br><span class="info">Pick 2 or more photos for a slideshow or a collage. Nothing gets uploaded; it all stays on your device.</span></div>
@@ -185,10 +218,11 @@ kbd { font-family: var(--mono); background: var(--panel2); border: 1px solid var
       <div class="backs" id="backs">
         <button class="backOpt" type="button" data-v="made-night" aria-pressed="false"><canvas class="ph madeThumb" data-style="night" width="120" height="210"></canvas>Made by me (night)</button>
         <button class="backOpt" type="button" data-v="made-lilac" aria-pressed="false"><canvas class="ph madeThumb" data-style="lilac" width="120" height="210"></canvas>Made by me (lilac)</button>
+        <button class="backOpt" type="button" data-v="made-holiday" aria-pressed="false"><canvas class="ph madeThumb" data-style="holiday" width="120" height="210"></canvas>Happy Holidays</button>
         <button class="backOpt" type="button" data-v="link" aria-pressed="false"><span class="ph">🔗</span>Link + QR</button>
         <button class="backOpt" type="button" data-v="custom" aria-pressed="false"><span class="ph" id="customThumb">+</span>Upload one</button>
       </div>
-      <input id="backFile" type="file" accept="image/*" hidden>
+      <input id="backFile" type="file" accept="image/*,.gif" hidden>
       <div id="linkPanel" hidden>
         <label class="field">Link (Stationhead, playlist, voting page…)<input id="lkUrl" type="url" inputmode="url" autocomplete="off" placeholder="https://share.stationhead.com/…"></label>
         <label class="field">Big title<input id="lkTitle" type="text" maxlength="28" placeholder="HYUNG LINE"></label>
@@ -205,6 +239,13 @@ kbd { font-family: var(--mono); background: var(--panel2); border: 1px solid var
         <label class="check" style="margin-top:0"><input id="lkPhoto" type="checkbox" checked> Put a small circle of the front photo on the back</label>
         <div id="lkInfo" class="hint"></div>
       </div>
+      <div class="label" style="margin-top:14px">Where will people see this card?</div>
+      <div class="chips row" id="seenPick">
+        <button class="chip" type="button" data-v="auto" aria-pressed="true">Both: link for phones, QR for print</button>
+        <button class="chip" type="button" data-v="phone" aria-pressed="false">Phones only: tap link</button>
+        <button class="chip" type="button" data-v="qr" aria-pressed="false">Print only: QR</button>
+      </div>
+      <div class="hint" id="seenInfo"></div>
       <div class="label" style="margin-top:12px">Background around the card</div>
       <div class="chips" id="bgPick">
         <button class="chip" type="button" data-v="lilac" aria-pressed="true">Lilac</button>
@@ -255,16 +296,18 @@ kbd { font-family: var(--mono); background: var(--panel2); border: 1px solid var
       </div>
       <div class="row"><button id="makePng" type="button" style="flex:1">Save print PNGs (front + back)</button></div>
       <label class="check"><input id="endOn" type="checkbox" checked> End with a still card (2.5s): big logo, DJSPINTHAT.NET, "Link in bio"</label>
-      <label class="check" style="margin-top:6px"><input id="endQR" type="checkbox" checked> Put a QR to djspinthat.net on the end card</label>
+      <label class="check" style="margin-top:6px"><input id="endQR" type="checkbox" checked> Point to djspinthat.net on the end card (tap-the-link arrow on GIF/MP4, QR on print)</label>
       <div id="lenInfo" class="hint"></div>
       <div class="hint">GIF: plays in email and every texting app. MP4: sharper, best for iPhone texts and stories. Both use the whole slideshow, or up to 15 seconds of a video. The back and the end card hold still so the QR codes are easy to scan; give a QR back at least 4 seconds. The MP4 records in real time, so keep this tab open while it runs. Print PNGs are 2 × 3.5 in at 300 dpi, like your printed cards.</div>
       <div class="bar" id="bar" hidden><i></i></div>
       <div id="status" class="info"></div>
       <div class="results" id="results"></div>
       <div id="sendBox" hidden>
-        <div class="label">A GIF or video can't hold a tappable link, and nobody can scan a QR on their own phone screen. So the Share button sends this text with it (tap Copy to paste it yourself):</div>
+        <div class="label">Make the link tappable</div>
+        <p class="say">A GIF or video can't hold a link, and nobody can scan a QR on their own phone. So tap <b>Share</b> under your card: this text goes with it, and the link in it is tappable in Messages, Threads, X and WhatsApp.</p>
         <textarea class="msg" id="msg" rows="3"></textarea>
-        <div class="row" style="margin-top:8px"><button id="copyMsg" type="button">Copy text</button><span class="info" id="copyInfo"></span></div>
+        <div class="row" style="margin-top:8px"><button id="copyMsg" type="button">Copy text</button><button id="copyLink" type="button">Copy just the link</button><span class="info" id="copyInfo"></span></div>
+        <p class="say" style="margin-top:10px"><b>Instagram post or TikTok:</b> links don't work in captions, so put the link in your bio and the card's arrow says "tap the link".<br><b>Instagram Story:</b> add the Link sticker and set it right over the arrow on the card.</p>
       </div>
     </div>
     <div class="hint">Tip: name your photo file after the member (like <kbd>jimin-vogue.jpg</kbd>) and the saved card keeps that name.</div>
@@ -284,7 +327,16 @@ const stage = $("#stage"), sctx = stage.getContext("2d");
 // ---------- state ----------
 const st = { orient: "portrait", fit: "fill", zoom: 1, px: 0, py: 0, back: "standard", bg: "lilac", side: "front", wm: true, wmText: "@djspinthat", forWho: "me", forName: "",
   frame: true, credit: false, creditText: "Photos: fan photographers · fan-made", endCard: true, endQR: true, per: 2.5,
-  layout: "slideshow", holdF: 3, holdB: 4, flip: "1.3", gifSize: "large" };
+  layout: "slideshow", holdF: 3, holdB: 4, flip: "1.3", gifSize: "large",
+  // card series (classic / holiday / serious front + funny GIF back) and where people see the card (phone link vs printed QR)
+  series: "classic", seenOn: "auto", seriesNo: "",
+  hSongs: "Crystal Snow\nWinter Bear\nChristmas Tree\nSnow Flower\nChristmas Love",
+  serTitle: "", serSub: "", serBW: true, backCap: "" };
+// true only while the print PNGs are drawn: "Both" then uses the QR; GIFs, MP4s and the preview use the tap-the-link arrow
+let printMode = false;
+const useQR = () => st.seenOn === "qr" || (st.seenOn === "auto" && printMode);
+// an animated GIF picked for the back: { frames: [{ cv, t }], dur }
+let backAnim = null, customVer = 0;
 // the "Link + QR" back
 const lk = { url: "", title: "", sub: "", btn: "Scan · Tap · Stream", foot: "", style: "night", photo: true };
 let frontThumb = null, thumbVer = 0;
@@ -342,11 +394,16 @@ try {
     if (typeof s.holdB === "number" && s.holdB >= 2 && s.holdB <= 10) st.holdB = s.holdB;
     if (["0.8", "1.3", "2"].includes(s.flip)) st.flip = s.flip;
     if (s.gifSize === "large" || s.gifSize === "small") st.gifSize = s.gifSize;
+    if (["classic", "holiday", "serious"].includes(s.series)) st.series = s.series;
+    if (["auto", "phone", "qr"].includes(s.seenOn)) st.seenOn = s.seenOn;
+    for (const k of ["seriesNo", "hSongs", "serTitle", "serSub", "backCap"]) if (typeof s[k] === "string") st[k] = s[k];
+    if (typeof s.serBW === "boolean") st.serBW = s.serBW;
   }
 } catch (e) {}
 const remember = () => { try { localStorage.setItem("flipstudio", JSON.stringify({ back: st.back, bg: st.bg, wm: st.wm, wmText: st.wmText, forWho: st.forWho, forName: st.forName, lk,
   frame: st.frame, credit: st.credit, creditText: st.creditText, endCard: st.endCard, endQR: st.endQR, per: st.per,
-  layout: st.layout, holdF: st.holdF, holdB: st.holdB, flip: st.flip, gifSize: st.gifSize })); } catch (e) {} };
+  layout: st.layout, holdF: st.holdF, holdB: st.holdB, flip: st.flip, gifSize: st.gifSize,
+  series: st.series, seenOn: st.seenOn, seriesNo: st.seriesNo, hSongs: st.hSongs, serTitle: st.serTitle, serSub: st.serSub, serBW: st.serBW, backCap: st.backCap })); } catch (e) {} };
 
 // ---------- geometry ----------
 // small = preview; big = MP4
@@ -377,6 +434,7 @@ function roundRect(c, x, y, w, h, r) { c.beginPath(); c.moveTo(x + r, y); c.arcT
 // the photo window on the front (smaller when the DJ Spin That frame is on)
 function footH(W, H) { return st.orient === "portrait" ? H * 0.165 : H * 0.2; }
 function photoRect(W, H) {
+  if (st.series === "serious") { const m = Math.round(Math.min(W, H) * 0.07); return { x: m, y: m, w: W - 2 * m, h: Math.round(H * (W > H ? 0.66 : 0.72)) - m, r: 3 }; }
   if (!st.frame) return { x: 0, y: 0, w: W, h: H, r: 0 };
   const m = Math.round(Math.min(W, H) * 0.035), fh = footH(W, H);
   return { x: m, y: m, w: W - 2 * m, h: H - fh - m, r: Math.round(Math.min(W, H) * 0.04) };
@@ -443,11 +501,13 @@ function drawPhoto(c, R, ft) {
       drawSrc(c, srcOf(i), R, 1);
       if (a > 0) drawSrc(c, srcOf(i + 1), R, a);
     } else drawSrc(c, srcOf(), R, 1);
+    if (st.series === "serious" && st.serBW) grayscale(c, R);
     c.translate(R.x, R.y);
     photoCredit(c, R.w, R.h);
     watermark(c, R.w, R.h);
   }
   c.restore();
+  if (st.series === "serious") { c.save(); c.strokeStyle = "#c9a85a"; c.lineWidth = Math.max(1.5, R.w * 0.005); c.strokeRect(R.x, R.y, R.w, R.h); c.restore(); return; }
   if (st.frame) { c.save(); c.strokeStyle = "rgba(168,85,247,.75)"; c.lineWidth = Math.max(1.5, R.w * 0.004); roundRect(c, R.x, R.y, R.w, R.h, R.r); c.stroke(); c.restore(); }
 }
 // a little vinyl record; the two-colour label shows it turning
@@ -472,6 +532,7 @@ function logoText(c, x, y, size, align) {
   c.restore(); return wa + wb;
 }
 function paintFront(c, W, H, r, ft = null, rot = 0) {
+  if (st.series === "serious") return paintSerious(c, W, H, r, ft);
   c.clearRect(0, 0, W, H);
   c.save(); roundRect(c, 0, 0, W, H, r); c.clip();
   if (st.frame) {
@@ -494,6 +555,90 @@ function paintFront(c, W, H, r, ft = null, rot = 0) {
     c.fillText("DJSPINTHAT.NET", tx, fy + fh * 0.17, maxW);
     c.restore();
   }
+  if (st.series === "holiday") holidayFront(c, W, H, (rot * TURN) / (2 * Math.PI));
+  if (window.Stickers) Stickers.drawOn(c, W, H);
+  c.restore();
+}
+// ---------- holiday series: falling snow and a string of twinkle lights (same colours as the site's holiday look) ----------
+const BULBS = ["#ff4d5e", "#3ddc84", "#e8c46a", "#b48cff", "#ff8fc8"];
+const FLAKES = Array.from({ length: 48 }, (_, i) => {
+  const r = n => { const v = Math.sin(i * 12.9898 + n * 78.233) * 43758.5453; return v - Math.floor(v); };
+  return { x: r(1), y: r(2), s: 0.05 + r(3) * 0.09, z: 0.6 + r(4) * 1.5, w: r(5) * 6.28, a: 0.4 + r(6) * 0.5 };
+});
+function snow(c, X, Y, W, H, t, scale) {
+  c.save(); c.fillStyle = "#fff";
+  for (const f of FLAKES) {
+    const y = ((f.y + f.s * t) % 1) * H, x = ((f.x + Math.sin(t * 0.9 + f.w) * 0.015) % 1) * W;
+    c.globalAlpha = f.a; c.beginPath(); c.arc(X + x, Y + y, f.z * scale, 0, Math.PI * 2); c.fill();
+  }
+  c.restore();
+}
+function garland(c, x0, y0, w, sag, n, t, bulb) {
+  c.save();
+  c.strokeStyle = "#2c5d3c"; c.lineWidth = Math.max(2, bulb * 0.28); c.beginPath(); c.moveTo(x0, y0);
+  for (let i = 0; i < n; i++) { const a = x0 + i * w / n, b = x0 + (i + 1) * w / n; c.quadraticCurveTo((a + b) / 2, y0 + sag * 2, b, y0); }
+  c.stroke();
+  for (let i = 0; i < n; i++) {
+    const x = x0 + (i + 0.5) * w / n, y = y0 + sag, col = BULBS[i % 5];
+    const on = 0.62 + 0.38 * Math.sin(t * 3.2 + i * 1.7);
+    c.fillStyle = "#3b3b44"; c.fillRect(x - bulb * 0.32, y - bulb * 0.15, bulb * 0.64, bulb * 0.55);
+    c.save(); c.globalAlpha = on; c.shadowColor = col; c.shadowBlur = bulb * 1.4 * on; c.fillStyle = col;
+    c.beginPath(); c.ellipse(x, y + bulb * 1.05, bulb * 0.62, bulb * 0.85, 0, 0, Math.PI * 2); c.fill(); c.restore();
+  }
+  c.restore();
+}
+function holidayChip(c, x, y, size) {
+  const t = ("🎄 HOLIDAY EDITION" + (st.seriesNo.trim() ? " · " + st.seriesNo.trim().toUpperCase() : ""));
+  c.save(); c.font = SG(700, size); if ("letterSpacing" in c) c.letterSpacing = Math.round(size * 0.1) + "px";
+  const w = c.measureText(t).width + size * 1.3, h = size * 1.9;
+  const g = c.createLinearGradient(x, 0, x + w, 0); g.addColorStop(0, "#ff4d5e"); g.addColorStop(0.5, "#e8c46a"); g.addColorStop(1, "#3ddc84");
+  c.shadowColor = "rgba(0,0,0,.45)"; c.shadowBlur = size * 0.6; c.fillStyle = g; roundRect(c, x, y, w, h, h / 2); c.fill();
+  c.shadowBlur = 0; c.fillStyle = "#1a0b2e"; c.textBaseline = "middle"; c.textAlign = "left"; c.fillText(t, x + size * 0.65, y + h / 2 + 1);
+  c.restore();
+}
+function holidayFront(c, W, H, t) {
+  const R = photoRect(W, H), S = Math.min(W, H);
+  c.save(); roundRect(c, R.x, R.y, R.w, R.h, R.r); c.clip(); snow(c, R.x, R.y, R.w, R.h, t, S * 0.006); c.restore();
+  const bulb = S * 0.022, sag = S * 0.035;
+  garland(c, -S * 0.02, S * 0.012, W + S * 0.04, sag, W > H ? 11 : 7, t, bulb);
+  holidayChip(c, R.x + S * 0.03, S * 0.012 + sag + bulb * 2.6, Math.round(S * 0.03));
+}
+// ---------- serious series: a formal museum-style portrait ----------
+const SERIF = (w, px, it) => `${it ? "italic " : ""}${w} ${px}px Georgia, "Times New Roman", serif`;
+function grayscale(c, R) {
+  const x = Math.max(0, Math.floor(R.x)), y = Math.max(0, Math.floor(R.y)), w = Math.ceil(R.w), h = Math.ceil(R.h);
+  let d; try { d = c.getImageData(x, y, w, h); } catch (e) { return; }
+  const p = d.data;
+  for (let i = 0; i < p.length; i += 4) { const v = 0.299 * p[i] + 0.587 * p[i + 1] + 0.114 * p[i + 2]; p[i] = p[i + 1] = p[i + 2] = v * 1.04 > 255 ? 255 : v * 1.04; }
+  c.putImageData(d, x, y);
+}
+function paintSerious(c, W, H, r, ft) {
+  c.clearRect(0, 0, W, H);
+  c.save(); roundRect(c, 0, 0, W, H, r); c.clip();
+  const g = c.createRadialGradient(W / 2, H * 0.4, 0, W / 2, H * 0.45, Math.max(W, H) * 0.75); g.addColorStop(0, "#1d1a1f"); g.addColorStop(1, "#08070a");
+  c.fillStyle = g; c.fillRect(0, 0, W, H);
+  const S = Math.min(W, H), m = S * 0.035, gold = "#c9a85a";
+  c.save(); c.strokeStyle = gold; c.lineWidth = Math.max(1, S * 0.003); c.strokeRect(m, m, W - 2 * m, H - 2 * m);
+  c.globalAlpha = 0.5; c.strokeRect(m * 1.35, m * 1.35, W - 2.7 * m, H - 2.7 * m); c.restore();
+  const R = photoRect(W, H);
+  drawPhoto(c, R, ft);
+  // the placard under the portrait
+  const top = R.y + R.h, bot = H - m * 1.6, ph = bot - top, cx = W / 2, maxW = W - R.x * 2.4;
+  const name = (st.serTitle.trim() || "A Very Serious Portrait").toUpperCase(), sub = st.serSub.trim() || "Official portrait";
+  let ns = Math.round(ph * 0.3); c.font = SERIF(700, ns);
+  const sp = () => ("letterSpacing" in c) ? ns * 0.14 : 0;
+  while (ns > 10 && c.measureText(name).width + sp() * name.length > maxW) { ns--; c.font = SERIF(700, ns); }
+  c.save(); c.textAlign = "center"; c.textBaseline = "middle"; c.fillStyle = "#f3ead7";
+  if ("letterSpacing" in c) c.letterSpacing = Math.round(ns * 0.14) + "px";
+  c.fillText(name, cx + sp() / 2, top + ph * 0.3); c.restore();
+  c.save(); c.fillStyle = gold; c.fillRect(cx - S * 0.08, top + ph * 0.5, S * 0.16, Math.max(1.5, S * 0.003)); c.restore();
+  let ss = Math.round(ph * 0.15); c.font = SERIF(400, ss, true);
+  while (ss > 8 && c.measureText(sub).width > maxW) { ss--; c.font = SERIF(400, ss, true); }
+  c.save(); c.textAlign = "center"; c.textBaseline = "middle"; c.fillStyle = "#cdbb8f"; c.fillText(sub, cx, top + ph * 0.66); c.restore();
+  const no = st.seriesNo.trim(), foot = (no ? "No. " + no + "  ·  " : "") + "DJSPINTHAT.NET";
+  c.save(); c.font = SG(600, Math.round(ph * 0.085)); c.textAlign = "center"; c.textBaseline = "middle"; c.fillStyle = gold;
+  if ("letterSpacing" in c) c.letterSpacing = Math.round(ph * 0.02) + "px";
+  c.fillText(foot, cx, top + ph * 0.88, maxW); c.restore();
   if (window.Stickers) Stickers.drawOn(c, W, H);
   c.restore();
 }
@@ -517,6 +662,7 @@ function paintEnd(c, W, H, r) {
   glow(W * 0.1, H * 0.15, Math.max(W, H) * 0.6, "rgba(255,46,99,.22)");
   glow(W * 0.95, H * 0.9, Math.max(W, H) * 0.7, "rgba(168,85,247,.28)");
   const land = W > H, S = Math.min(W, H);
+  if (st.series === "holiday") { snow(c, 0, 0, W, H, 1.3, S * 0.006); garland(c, -S * 0.02, S * 0.012, W + S * 0.04, S * 0.035, land ? 11 : 7, 0.4, S * 0.022); }
   const col = land ? { x: W * 0.36, w: W * 0.6 } : { x: W / 2, w: W * 0.86 };
   const qr = st.endQR, items = [];
   items.push({ h: S * 0.26, draw: y => { record(c, col.x, y + S * 0.13, S * 0.13, -0.6); c.save(); c.strokeStyle = "rgba(255,255,255,.14)"; c.lineWidth = 2; c.beginPath(); c.arc(col.x, y + S * 0.13, S * 0.146, 0, Math.PI * 2); c.stroke(); c.restore(); } });
@@ -530,14 +676,15 @@ function paintEnd(c, W, H, r) {
     c.fillStyle = "rgba(255,255,255,.06)"; c.strokeStyle = "rgba(255,255,255,.28)"; c.lineWidth = 1.5;
     roundRect(c, col.x - pw / 2, y, pw, pill, pill / 2); c.fill(); c.stroke();
     c.fillStyle = "#ffffff"; c.textAlign = "center"; c.textBaseline = "middle"; c.fillText("DJSPINTHAT.NET", col.x + pill * 0.03, y + pill / 2 + 1); c.restore(); } });
-  items.push({ h: S * 0.06, draw: y => { c.save(); c.font = SG(700, Math.round(S * 0.05)); if ("letterSpacing" in c) c.letterSpacing = Math.round(S * 0.012) + "px"; c.fillStyle = "#f2eef7"; c.textAlign = "center"; c.textBaseline = "middle"; c.fillText("LINK IN BIO", col.x, y + S * 0.03); c.restore(); } });
+  // with the tap-the-link arrow showing, "LINK IN BIO" would say the same thing twice
+  if (!qr || useQR() || st.series === "holiday") items.push({ h: S * 0.06, draw: y => { c.save(); c.font = SG(700, Math.round(S * 0.05)); if ("letterSpacing" in c) c.letterSpacing = Math.round(S * 0.012) + "px"; c.fillStyle = "#f2eef7"; c.textAlign = "center"; c.textBaseline = "middle"; c.fillText(st.series === "holiday" ? "HAPPY HOLIDAYS" : "LINK IN BIO", col.x, y + S * 0.03); c.restore(); } });
   const Q = land ? H * 0.52 : S * 0.42;
-  if (qr && !land) items.push({ h: Q, draw: y => drawQR(c, END_URL, col.x - Q / 2, y, Q, "#140c24") });
+  if (qr && !land) items.push({ h: Q, draw: y => linkSpot(c, END_URL, col.x - Q / 2, y, Q, TAP_DARK) });
   const gapDefault = S * 0.04;
   const total = items.reduce((a, it, i) => a + it.h + (i < items.length - 1 ? (it.gap != null ? it.gap : gapDefault) : 0), 0);
   let y = (H - total) / 2;
   for (const it of items) { it.draw(y); y += it.h + (it.gap != null ? it.gap : gapDefault); }
-  if (qr && land) drawQR(c, END_URL, W * 0.72, (H - Q) / 2, Q, "#140c24");
+  if (qr && land) linkSpot(c, END_URL, W * 0.72, (H - Q) / 2, Q, TAP_DARK);
   c.restore();
 }
 // credit: who made it (always on the back) and who it's for
@@ -602,6 +749,26 @@ function drawQR(c, url, x, y, size, ink) {
   for (let r = 0; r < n; r++) for (let k = 0; k < n; k++) if (q.isDark(r, k)) c.fillRect(x + off + k * m, y + off + r * m, m, m);
   return true;
 }
+// what goes where a QR would be: the QR itself (print), or a big "tap the link" arrow with the web address (phones)
+const TAP_DARK = { tile: "#ffffff", fg: "#1a0b2e", url: "#764cff", arrow: "#ff2a4b", qr: "#140c24" };
+function tapUrl(u) { const sh = shortUrl(u); if (sh.length <= 26) return sh; const host = sh.split("/")[0]; return host.length <= 24 ? host + "/…" : host.slice(0, 23) + "…"; }
+function linkSpot(c, url, x, y, size, P) {
+  if (useQR()) return drawQR(c, url, x, y, size, P.qr);
+  c.save();
+  c.fillStyle = P.tile; roundRect(c, x, y, size, size, size * 0.085); c.fill();
+  const cx = x + size / 2, inner = size * 0.84;
+  text(c, "TAP THE LINK", cx, y + size * 0.17, 700, Math.round(size * 0.115), inner, P.fg, 1);
+  if (url) text(c, tapUrl(url), cx, y + size * 0.33, 600, Math.round(size * 0.085), inner, P.url);
+  text(c, "IN THE POST", cx, y + size * 0.47, 600, Math.round(size * 0.07), inner, P.fg, 3);
+  // a big round arrow pointing down at the caption
+  const ay = y + size * 0.74, ar = size * 0.17;
+  c.fillStyle = P.arrow; c.beginPath(); c.arc(cx, ay, ar, 0, Math.PI * 2); c.fill();
+  c.fillStyle = "#ffffff"; const sw = ar * 0.26, hw = ar * 0.62;
+  c.fillRect(cx - sw / 2, ay - ar * 0.62, sw, ar * 0.7);
+  c.beginPath(); c.moveTo(cx - hw, ay + ar * 0.02); c.lineTo(cx + hw, ay + ar * 0.02); c.lineTo(cx, ay + ar * 0.66); c.closePath(); c.fill();
+  c.restore();
+  return true;
+}
 function circlePhoto(c, cx, cy, d, ring) {
   if (!frontThumb) return;
   c.save();
@@ -617,13 +784,15 @@ const LK_STYLE = {
 const linkCv = document.createElement("canvas"); let linkKey = "";
 function linkBack() {
   const land = st.orient === "landscape", W = land ? 1050 : 600, H = land ? 600 : 1050;
-  const key = JSON.stringify([lk, land, creditLine(), thumbVer, typeof qrcode]);
+  const key = JSON.stringify([lk, land, creditLine(), thumbVer, typeof qrcode, useQR()]);
   if (key === linkKey) return linkCv;
   linkKey = key; linkCv.width = W; linkCv.height = H;
   const c = linkCv.getContext("2d"), S = LK_STYLE[lk.style] || LK_STYLE.night, url = normUrl(lk.url);
   const g = c.createLinearGradient(0, 0, 0, H); g.addColorStop(0, S.bg[0]); g.addColorStop(1, S.bg[1]); c.fillStyle = g; c.fillRect(0, 0, W, H);
   const photo = lk.photo && frontThumb, wmT = creditLine();
-  const title = lk.title.trim(), sub = lk.sub.trim().toUpperCase(), btn = lk.btn.trim().toUpperCase(), foot = lk.foot.trim();
+  // no QR on phone cards, so the default button text drops "Scan"
+  const btnRaw = !useQR() && lk.btn.trim() === "Scan · Tap · Stream" ? "Tap · Stream" : lk.btn.trim();
+  const title = lk.title.trim(), sub = lk.sub.trim().toUpperCase(), btn = btnRaw.toUpperCase(), foot = lk.foot.trim();
   // left/main column items, stacked and centred
   const colW = land ? 500 : W, colX = land ? 40 : 0, cx = colX + colW / 2;
   const Q = land ? 420 : (photo ? 314 : 390);
@@ -631,7 +800,8 @@ function linkBack() {
   if (photo) items.push({ h: land ? 170 : 208, gap: land ? 18 : 22, draw: y => circlePhoto(c, cx, y + (land ? 85 : 104), land ? 158 : 196, S.ring) });
   if (title) items.push({ h: 70, gap: 2, draw: y => text(c, title, cx, y + 38, 700, 66, colW - 70, S.title, 2) });
   if (sub) items.push({ h: 32, gap: 20, draw: y => text(c, sub, cx, y + 16, 500, 25, colW - 80, S.sub, 3) });
-  if (!land) items.push({ h: Q, gap: 26, draw: y => drawQR(c, url, (W - Q) / 2, y, Q, S.qr) });
+  const tap = { tile: "#ffffff", fg: "#1a0b2e", url: S.btn === "#764cff" ? "#764cff" : "#8a5cdc", arrow: "#ff2a4b", qr: S.qr };
+  if (!land) items.push({ h: Q, gap: 26, draw: y => linkSpot(c, url, (W - Q) / 2, y, Q, tap) });
   if (btn) items.push({ h: 56, gap: 20, draw: y => { const bw = Math.min(colW - 120, 400); c.fillStyle = S.btn; roundRect(c, cx - bw / 2, y, bw, 56, 28); c.fill(); text(c, btn, cx, y + 29, 600, 24, bw - 40, S.btnText, 2); } });
   if (url) items.push({ h: 28, gap: 8, draw: y => text(c, shortUrl(url), cx, y + 14, 600, 25, colW - 60, S.url) });
   if (foot) items.push({ h: 22, gap: 0, draw: y => text(c, foot, cx, y + 11, 400, 18, colW - 60, S.foot) });
@@ -639,7 +809,7 @@ function linkBack() {
   let y = Math.max(30, (H - 36 - total) / 2);
   if (lk.style === "lilac") { c.strokeStyle = "#c8b4f0"; c.lineWidth = 3; roundRect(c, 24, 24, W - 48, H - 48, 30); c.stroke(); }
   for (const it of items) { it.draw(y); y += it.h + it.gap; }
-  if (land) drawQR(c, url, W - Q - 70, (H - Q) / 2 - 8, Q, S.qr);
+  if (land) linkSpot(c, url, W - Q - 70, (H - Q) / 2 - 8, Q, tap);
   if (wmT) text(c, wmT, W / 2, H - (lk.style === "lilac" ? 46 : 30), 600, 17, W - 100, S.foot, 1);
   return linkCv;
 }
@@ -649,11 +819,12 @@ let fontVer = 0;
 const madeCv = {}, madeKey = {};
 function madeBack(style, land = st.orient === "landscape") {
   const W = land ? 1050 : 600, H = land ? 600 : 1050, ck = style + (land ? "-w" : "");
-  const key = JSON.stringify([creditName(), recipient(), fontVer, typeof qrcode]);
+  const key = JSON.stringify([creditName(), recipient(), fontVer, typeof qrcode, useQR(), style === "holiday" ? [st.hSongs, st.seriesNo] : ""]);
   if (madeCv[ck] && madeKey[ck] === key) return madeCv[ck];
   const cv = madeCv[ck] || (madeCv[ck] = document.createElement("canvas")); madeKey[ck] = key;
   cv.width = W; cv.height = H;
   const c = cv.getContext("2d"), dark = style !== "lilac";
+  if (style === "holiday") { holidayBack(c, W, H, land); return cv; }
   const ink = dark ? "#f4efff" : "#2a1840", soft = dark ? "#c2b4dc" : "#6e5c96";
   if (dark) { c.fillStyle = "#110a1d"; c.fillRect(0, 0, W, H); }
   else { const g = c.createLinearGradient(0, 0, 0, H); g.addColorStop(0, "#fdf1f6"); g.addColorStop(1, "#ebe2fc"); c.fillStyle = g; c.fillRect(0, 0, W, H); }
@@ -693,16 +864,50 @@ function madeBack(style, land = st.orient === "landscape") {
     record(c, W / 2, after + 150, 112, 0.5);
     c.save(); c.strokeStyle = dark ? "rgba(255,255,255,.14)" : "rgba(80,40,140,.18)"; c.lineWidth = 2; c.beginPath(); c.arc(W / 2, after + 150, 126, 0, Math.PI * 2); c.stroke(); c.restore();
     madeBy(W / 2, after + 330, W - 120);
-    const Q = 210; drawQR(c, END_URL, (W - Q) / 2, H - 318, Q, qrInk);
+    const Q = 210; linkSpot(c, END_URL, (W - Q) / 2, H - 318, Q, { ...TAP_DARK, qr: qrInk });
     text(c, "DJSPINTHAT.NET", W / 2, H - 72, 700, 36, W - 100, ink, 3);
   } else {
     const cx = W * 0.37, after = logo(cx, 170, W * 0.6);
     const yy = madeBy(cx, after + 70, W * 0.6);
     text(c, "DJSPINTHAT.NET", cx, Math.max(yy + 40, H - 110), 700, 36, W * 0.6, ink, 3);
-    const Q = 270; drawQR(c, END_URL, W * 0.72, (H - Q) / 2 - 20, Q, qrInk);
+    const Q = 270; linkSpot(c, END_URL, W * 0.72, (H - Q) / 2 - 20, Q, { ...TAP_DARK, qr: qrInk });
     record(c, W * 0.72 + Q / 2, H - 70, 34, 0.5);
   }
   return cv;
+}
+// the Happy Holidays back: lights, snow, your credit, the holiday playlist, and a QR or tap link to djspinthat.net
+function holidayBack(c, W, H, land) {
+  const g = c.createLinearGradient(0, 0, 0, H); g.addColorStop(0, "#0b1230"); g.addColorStop(1, "#2a1240"); c.fillStyle = g; c.fillRect(0, 0, W, H);
+  const glow = (x, y, rad, col) => { const gg = c.createRadialGradient(x, y, 0, x, y, rad); gg.addColorStop(0, col); gg.addColorStop(1, "rgba(0,0,0,0)"); c.fillStyle = gg; c.fillRect(0, 0, W, H); };
+  glow(W * 0.1, H * 0.2, Math.max(W, H) * 0.5, "rgba(255,77,94,.18)"); glow(W * 0.9, H * 0.85, Math.max(W, H) * 0.55, "rgba(61,220,132,.12)");
+  snow(c, 0, 0, W, H, 2.1, 2.2);
+  c.save(); c.strokeStyle = "rgba(255,255,255,.14)"; c.lineWidth = 2; roundRect(c, 22, 22, W - 44, H - 44, 28); c.stroke(); c.restore();
+  garland(c, -10, 14, W + 20, 30, land ? 11 : 7, 0.4, 13);
+  const ink = "#f4efff", soft = "#c2b4dc", songs = st.hSongs.split(/\n|·/).map(x => x.trim()).filter(Boolean).slice(0, 5);
+  const who = creditName(), forWho = recipient(), no = st.seriesNo.trim();
+  const big = (txt, cx, y, maxW, max, fill) => { let sz = max; c.font = BHS(sz); while (sz > 20 && c.measureText(txt).width > maxW) { sz -= 2; c.font = BHS(sz); } c.fillStyle = fill; c.textAlign = "center"; c.textBaseline = "middle"; c.fillText(txt, cx, y); return sz; };
+  const festive = (x0, x1) => { const gg = c.createLinearGradient(x0, 0, x1, 0); gg.addColorStop(0, "#ff4d5e"); gg.addColorStop(0.5, "#e8c46a"); gg.addColorStop(1, "#3ddc84"); return gg; };
+  if (no) { c.save(); c.font = SG(700, 22); const tw = c.measureText(no.toUpperCase()).width + 30; c.fillStyle = "rgba(255,255,255,.12)"; roundRect(c, W - tw - 40, land ? 78 : 96, tw, 38, 19); c.fill(); c.fillStyle = ink; c.textAlign = "center"; c.textBaseline = "middle"; c.fillText(no.toUpperCase(), W - tw / 2 - 40, (land ? 78 : 96) + 20); c.restore(); }
+  const playlist = (cx, y, maxW, size, step) => {
+    text(c, "ON THE HOLIDAY PLAYLIST", cx, y, 600, Math.round(size * 0.7), maxW, soft, 4);
+    songs.forEach((sg, i) => text(c, "♪ " + sg, cx, y + step * (i + 1), 700, size, maxW, ink));
+  };
+  if (!land) {
+    big("HAPPY", W / 2, 210, W - 120, 112, ink);
+    big("HOLIDAYS", W / 2, 316, W - 100, 112, festive(80, W - 80));
+    text(c, "with love from " + who, W / 2, 392, 600, 32, W - 110, "#ffd7e6");
+    if (forWho) text(c, "for " + forWho, W / 2, 432, 500, 28, W - 110, "#b48cff");
+    playlist(W / 2, forWho ? 488 : 472, W - 110, 32, 42);
+    const Q = 200; linkSpot(c, END_URL, (W - Q) / 2, H - 300, Q, TAP_DARK);
+    text(c, "DJSPINTHAT.NET", W / 2, H - 66, 700, 34, W - 100, ink, 3);
+  } else {
+    const cx = W * 0.37, mw = W * 0.6;
+    big("HAPPY HOLIDAYS", cx, 135, mw, 92, festive(cx - mw / 2, cx + mw / 2));
+    text(c, "with love from " + who + (forWho ? " · for " + forWho : ""), cx, 200, 600, 28, mw, "#ffd7e6");
+    playlist(cx, 255, mw, 27, 38);
+    text(c, "DJSPINTHAT.NET", cx, H - 52, 700, 30, mw, ink, 3);
+    const Q = 260; linkSpot(c, END_URL, W * 0.72, (H - Q) / 2 + 6, Q, TAP_DARK);
+  }
 }
 function drawMadeThumbs() {
   document.querySelectorAll("canvas.madeThumb").forEach(t => {
@@ -710,16 +915,23 @@ function drawMadeThumbs() {
     x.clearRect(0, 0, t.width, t.height); x.drawImage(src, 0, 0, t.width, t.height);
   });
 }
-function backImage() {
+const animBack = () => st.back === "custom" && backAnim && backAnim.frames.length > 1;
+function backFrameIdx(bt) {
+  const A = backAnim, t = ((bt % A.dur) + A.dur) % A.dur; let k = 0;
+  while (k + 1 < A.frames.length && A.frames[k + 1].t <= t) k++;
+  return k;
+}
+function backImage(bt = 0) {
   if (st.back === "link") return linkBack();
-  if (st.back === "made-night" || st.back === "made-lilac") return madeBack(st.back.slice(5));
+  if (st.back.startsWith("made-")) return madeBack(st.back.slice(5));
+  if (animBack()) return backAnim.frames[backFrameIdx(bt)].cv;
   if (st.back === "custom" && customBack) return customBack;
   const b = BACKS[st.back] || BACKS.standard; if (!b) return null;
   return st.orient === "landscape" && b.wide ? b.wide : b.img;
 }
-function paintBack(c, W, H, r) {
+function paintBack(c, W, H, r, bt = 0) {
   c.clearRect(0, 0, W, H);
-  const img = backImage(); if (!img) return;
+  const img = backImage(bt); if (!img) return;
   c.save(); roundRect(c, 0, 0, W, H, r); c.clip();
   c.fillStyle = "#fff"; c.fillRect(0, 0, W, H);
   let iw = img.naturalWidth || img.width, ih = img.naturalHeight || img.height, rotate = false;
@@ -729,6 +941,14 @@ function paintBack(c, W, H, r) {
   else { const s = Math.max(W / iw, H / ih); c.drawImage(img, (W - iw * s) / 2, (H - ih * s) / 2, iw * s, ih * s); }
   c.restore();
   if (st.back !== "link" && !st.back.startsWith("made-")) creditPill(c, W, H); // these backs carry their own credit line
+  // serious series: big meme-style words over the top of the funny GIF
+  const cap = st.series === "serious" && st.back === "custom" ? st.backCap.trim().toUpperCase() : "";
+  if (cap) {
+    const S = Math.min(W, H), bh = S * 0.17;
+    c.fillStyle = "rgba(0,0,0,.72)"; c.fillRect(0, 0, W, bh);
+    let sz = Math.round(bh * 0.5); c.font = BHS(sz); while (sz > 10 && c.measureText(cap).width > W * 0.88) { sz--; c.font = BHS(sz); }
+    c.fillStyle = "#ffffff"; c.textAlign = "center"; c.textBaseline = "middle"; c.fillText(cap, W / 2, bh * 0.54);
+  }
   c.restore();
 }
 
@@ -766,13 +986,13 @@ function composite(ctx, D, theta, fc, bc) {
 }
 // face canvases are reused; the back and end card only repaint when something about them changes
 const faces = { f: document.createElement("canvas"), b: document.createElement("canvas"), e: document.createElement("canvas"), bKey: "", eKey: "" };
-function faceCanvases(D, ft = null, rot = 0) {
+function faceCanvases(D, ft = null, rot = 0, bt = 0) {
   const { f, b, e } = faces;
   for (const cv of [f, b, e]) if (cv.width !== D.cw || cv.height !== D.ch) { cv.width = D.cw; cv.height = D.ch; faces.bKey = faces.eKey = ""; }
   paintFront(f.getContext("2d"), D.cw, D.ch, D.r, ft, rot);
-  const bKey = JSON.stringify([st.back, st.orient, creditLine(), lk, thumbVer, !!backImage(), customBack ? customBack.src : "", fontVer]);
-  if (bKey !== faces.bKey || st.back === "link") { paintBack(b.getContext("2d"), D.cw, D.ch, D.r); faces.bKey = bKey; }
-  const eKey = JSON.stringify([st.endQR, D.cw, D.ch, typeof qrcode]);
+  const bKey = JSON.stringify([st.back, st.orient, creditLine(), lk, thumbVer, !!backImage(), customVer, fontVer, useQR(), st.series, st.backCap, st.hSongs, st.seriesNo, animBack() ? backFrameIdx(bt) : -1]);
+  if (bKey !== faces.bKey || st.back === "link") { paintBack(b.getContext("2d"), D.cw, D.ch, D.r, bt); faces.bKey = bKey; }
+  const eKey = JSON.stringify([st.endQR, D.cw, D.ch, typeof qrcode, useQR(), st.series]);
   if (eKey !== faces.eKey) { paintEnd(e.getContext("2d"), D.cw, D.ch, D.r); faces.eKey = eKey; }
   return [f, b, e];
 }
@@ -783,7 +1003,8 @@ const ease = t => 0.5 - 0.5 * Math.cos(Math.PI * t);
 // slow 1.3s flips; the back holds 3s so its QR is easy to scan
 let FLIP = 1.3, BACK_HOLD = 4, PHOTO_HOLD = 3;
 const END_HOLD = 2.5, VIDEO_MAX = 15;
-function applyTiming() { FLIP = +st.flip || 1.3; BACK_HOLD = st.holdB; PHOTO_HOLD = st.holdF; }
+// a funny GIF on the back plays all the way through at least once (up to 8 seconds)
+function applyTiming() { FLIP = +st.flip || 1.3; BACK_HOLD = animBack() ? Math.max(st.holdB, Math.min(backAnim.dur, 8)) : st.holdB; PHOTO_HOLD = st.holdF; }
 applyTiming();
 function frontLen() {
   if (!front) return PHOTO_HOLD;
@@ -796,11 +1017,11 @@ function timeline() {
   const total = F + FLIP + BACK_HOLD + FLIP + (end ? END_HOLD : 0);
   // th: card angle; ft: time on the front (null = still); face: what the "front side" shows during the second flip
   const at = t => {
-    if (t < F) return { th: 0, ft: t, seg: "front" };
-    t -= F; if (t < FLIP) return { th: Math.PI * ease(t / FLIP), ft: F, seg: "flip1" };
-    t -= FLIP; if (t < BACK_HOLD) return { th: Math.PI, ft: F, seg: "back" };
-    t -= BACK_HOLD; if (t < FLIP) return { th: Math.PI + Math.PI * ease(t / FLIP), ft: 0, seg: "flip2", toEnd: end };
-    return { th: 0, ft: 0, seg: end ? "end" : "front", toEnd: end };
+    if (t < F) return { th: 0, ft: t, seg: "front", bt: 0 };
+    t -= F; if (t < FLIP) return { th: Math.PI * ease(t / FLIP), ft: F, seg: "flip1", bt: 0 };
+    t -= FLIP; if (t < BACK_HOLD) return { th: Math.PI, ft: F, seg: "back", bt: t };
+    t -= BACK_HOLD; if (t < FLIP) return { th: Math.PI + Math.PI * ease(t / FLIP), ft: 0, seg: "flip2", toEnd: end, bt: BACK_HOLD - 0.01 };
+    return { th: 0, ft: 0, seg: end ? "end" : "front", toEnd: end, bt: 0 };
   };
   return { F, total, end, at };
 }
@@ -817,7 +1038,7 @@ function updateLen() {
 let pD;
 window.__boothFlip = { front: () => st.side === "front", dims: b => dims(b), redraw: () => { if (st.side !== "front") { st.side = "front"; try { syncSideBtn(); } catch (_) {} } draw(); } };
 function drawAt(ctx, D, t, tl) {
-  const s = tl.at(t), [f, b, e] = faceCanvases(D, s.seg === "front" || s.seg === "flip1" || s.seg === "back" ? s.ft : 0, rotAt(t));
+  const s = tl.at(t), [f, b, e] = faceCanvases(D, s.seg === "front" || s.seg === "flip1" || s.seg === "back" ? s.ft : 0, rotAt(t), s.bt);
   composite(ctx, D, s.th, (s.seg === "flip2" || s.seg === "end") && s.toEnd ? e : f, b);
 }
 function syncPos() {
@@ -830,14 +1051,15 @@ function draw() {
   syncPos();
   pD = dims(false);
   if (stage.width !== pD.W || stage.height !== pD.H) { stage.width = pD.W; stage.height = pD.H; }
-  const [f, b, e] = faceCanvases(pD, null, 0);
+  const bt = st.side === "back" && animBack() ? (performance.now() / 1000) % backAnim.dur : 0;
+  const [f, b, e] = faceCanvases(pD, null, 0, bt);
   if (st.side === "end") composite(sctx, pD, 0, e, b);
   else composite(sctx, pD, st.side === "back" ? Math.PI : 0, f, b);
   $("#dims").textContent = st.orient === "portrait" ? "portrait card" : "landscape card";
   updateLen();
 }
 function liveVideoLoop() {
-  if (front && front.kind === "video" && !playing && !busy && st.side === "front") draw();
+  if (!playing && !busy && ((front && front.kind === "video" && st.side === "front") || (animBack() && st.side === "back"))) draw();
   requestAnimationFrame(liveVideoLoop);
 }
 requestAnimationFrame(liveVideoLoop);
@@ -907,7 +1129,7 @@ function chipGroup(sel, key, after) {
 const resetPos = () => { st.px = st.py = 0; if (front && front.kind === "slides") front.slides.forEach(s => { s.px = s.py = 0; }); };
 chipGroup("#orient", "orient", resetPos);
 chipGroup("#fitMode", "fit", resetPos);
-chipGroup("#backs", "back", () => syncLinkUi());
+chipGroup("#backs", "back", () => { syncLinkUi(); syncFunny(); });
 chipGroup("#bgPick", "bg");
 
 // Link + QR panel, watermark, and the text to send with the card
@@ -954,9 +1176,25 @@ function syncLinkUi(fromField) {
   if (fromField || !msgEdited) { $("#msg").value = sendText(); msgEdited = false; }
   $("#lkInfo").innerHTML = !on ? "" : !url ? "Paste the link to make the QR code." :
     typeof qrcode !== "function" ? '<span class="err">The QR maker didn\'t load. Check your connection and reload.</span>' :
-    '<span class="ok">QR ready.</span> It opens ' + escapeHtml(shortUrl(url)) + ".";
+    '<span class="ok">' + (st.seenOn === "qr" ? "QR ready." : st.seenOn === "phone" ? "Tap link ready." : "Ready: tap link on GIF/MP4, QR on print.") + '</span> It opens ' + escapeHtml(shortUrl(url)) + ".";
+  syncSeen();
 }
+const SEEN_SAY = {
+  auto: "GIFs and MP4s show a big <b>Tap the link</b> arrow with the web address, because nobody can scan a QR on their own phone. Your print PNGs still get the QR code.",
+  phone: "Every card shows the big <b>Tap the link</b> arrow and the web address, never a QR.",
+  qr: "Every card shows the QR code, even GIFs and MP4s. Good for showing on a big screen that people scan with their phone.",
+};
+function syncSeen() {
+  document.querySelectorAll("#seenPick [data-v]").forEach(x => x.setAttribute("aria-pressed", String(x.dataset.v === st.seenOn)));
+  $("#seenInfo").innerHTML = SEEN_SAY[st.seenOn];
+}
+document.querySelectorAll("#seenPick [data-v]").forEach(b => b.onclick = () => { st.seenOn = b.dataset.v; remember(); syncLinkUi(); drawMadeThumbs(); draw(); });
 syncLinkUi(); syncCredit();
+$("#copyLink").onclick = async () => {
+  const u = cardLink(); if (!u) return;
+  try { await navigator.clipboard.writeText(u); $("#copyInfo").innerHTML = '<span class="ok">Link copied ✓</span>'; }
+  catch (e) { $("#copyInfo").textContent = u; }
+};
 $("#copyMsg").onclick = async () => {
   const t = $("#msg").value;
   try { await navigator.clipboard.writeText(t); $("#copyInfo").innerHTML = '<span class="ok">Copied ✓</span>'; return; } catch (e) {}
@@ -976,16 +1214,144 @@ $("#zoom").oninput = () => { st.zoom = $("#zoom").value / 100; $("#zoomV").textC
   pos[id === "posX" ? "px" : "py"] = $("#" + id).value / 100; draw();
 });
 $("#recenter").onclick = () => { const p = srcOf() ? srcOf().pos : st; p.px = p.py = 0; st.zoom = 1; $("#zoom").value = 100; $("#zoomV").textContent = "100%"; draw(); };
-$("#backFile").onchange = e => {
-  const f = e.target.files[0]; if (!f) return;
+$("#backFile").onchange = async e => {
+  const f = e.target.files[0]; e.target.value = ""; if (!f) return;
   const url = URL.createObjectURL(f);
-  loadImg(url).then(img => {
-    customBack = img; st.back = "custom";
+  const isGif = f.type === "image/gif" || /\.gif$/i.test(f.name);
+  $("#funnyInfo").textContent = isGif ? "Opening the GIF…" : "";
+  try {
+    let anim = null;
+    if (isGif) anim = decodeGif(await f.arrayBuffer());
+    const img = anim ? anim.frames[0].cv : await loadImg(url);
+    customBack = img; backAnim = anim; customVer++; setBack("custom");
     $("#customThumb").outerHTML = `<img src="${url}" alt="" id="customThumb">`;
-    document.querySelectorAll("#backs [data-v]").forEach(x => x.setAttribute("aria-pressed", String(x.dataset.v === "custom")));
-    draw();
-  }).catch(() => { $("#status").innerHTML = '<span class="err">That back image didn\'t open. Try a JPG or PNG.</span>'; });
+    st.side = "back"; syncSideBtn(); syncFunny(); draw();
+  } catch (err) {
+    $("#funnyInfo").innerHTML = '<span class="err">That file didn\'t open.</span> Try a GIF, JPG or PNG.';
+    $("#status").innerHTML = '<span class="err">That back picture didn\'t open. Try a GIF, JPG or PNG.</span>';
+  }
 };
+
+// ---------- card series ----------
+function setBack(v) {
+  st.back = v;
+  document.querySelectorAll("#backs [data-v]").forEach(x => x.setAttribute("aria-pressed", String(x.dataset.v === v)));
+  syncLinkUi();
+}
+function syncSeries() {
+  document.querySelectorAll("#seriesPick [data-v]").forEach(x => x.setAttribute("aria-pressed", String(x.dataset.v === st.series)));
+  $("#holidayPanel").hidden = st.series !== "holiday";
+  $("#seriousPanel").hidden = st.series !== "serious";
+  $("#seriesNoField").hidden = st.series === "classic";
+  $("#frameOn").disabled = st.series === "serious";
+  syncFunny();
+}
+function syncFunny() {
+  $("#funnyInfo").innerHTML = st.back === "custom" && backAnim
+    ? (backAnim.frames.length > 1 ? `<span class="ok">Funny GIF on the back ✓</span> ${backAnim.dur.toFixed(1)}s, plays all the way through when the card flips.` : '<span class="ok">Picture on the back ✓</span> (it\'s a still picture, not a moving GIF)')
+    : st.back === "custom" && customBack ? '<span class="ok">Your picture is on the back ✓</span>' : "Pick a GIF from your phone or computer. GIFs from the GIF studio work great.";
+  $("#pickFunny").textContent = st.back === "custom" && customBack ? "Choose a different GIF" : "Choose the funny GIF for the back";
+}
+document.querySelectorAll("#seriesPick [data-v]").forEach(b => b.onclick = () => {
+  const v = b.dataset.v; st.series = v;
+  if (v === "holiday") setBack("made-holiday");
+  else if (v === "serious") { if (customBack) setBack("custom"); }
+  else if (st.back === "made-holiday") setBack("made-night");
+  resetPos(); remember(); syncSeries(); drawMadeThumbs(); draw();
+  if (v === "serious" && !customBack) $("#funnyInfo").scrollIntoView({ block: "nearest", behavior: "smooth" });
+});
+for (const id of ["hSongs", "serTitle", "serSub", "backCap", "seriesNo"]) {
+  const el = document.getElementById(id); el.value = st[id];
+  el.oninput = () => { st[id] = el.value; remember(); drawMadeThumbs(); if (id === "backCap" && st.back === "custom") st.side = "back"; syncSideBtn(); draw(); };
+}
+$("#serBW").checked = st.serBW;
+$("#serBW").onchange = () => { st.serBW = $("#serBW").checked; remember(); draw(); };
+$("#pickFunny").onclick = () => $("#backFile").click();
+
+// ---------- reading an animated GIF (so a funny GIF can play on the back) ----------
+// Returns frames drawn onto small canvases (longest side up to 480px), at most 8 seconds and 80 frames.
+function decodeGif(buf) {
+  const d = new Uint8Array(buf); let p = 0;
+  const u8 = () => d[p++], u16 = () => { const v = d[p] | d[p + 1] << 8; p += 2; return v; };
+  const sig = String.fromCharCode(...d.subarray(0, 6)); if (!/^GIF8[79]a$/.test(sig)) throw new Error("not a GIF");
+  p = 6; const W = u16(), H = u16(), fl = u8(); u8(); u8();
+  const readTable = n => { const t = d.subarray(p, p + 3 * n); p += 3 * n; return t; };
+  const gct = fl & 0x80 ? readTable(1 << ((fl & 7) + 1)) : null;
+  const MAXD = 480, sc = Math.min(1, MAXD / Math.max(W, H)), OW = Math.max(1, Math.round(W * sc)), OH = Math.max(1, Math.round(H * sc));
+  const work = document.createElement("canvas"); work.width = W; work.height = H;
+  const wctx = work.getContext("2d"), img = wctx.createImageData(W, H), px = img.data;
+  const MAX_T = 8, MAX_F = 80, frames = [];
+  let gce = { disp: 0, delay: 10, tr: -1 }, t = 0, saved = null, nextKeep = 0, step = 0;
+  const all = [];
+  while (p < d.length) {
+    const b = u8();
+    if (b === 0x3B) break;
+    if (b === 0x21) {
+      const lab = u8();
+      if (lab === 0xF9) { u8(); const f = u8(), dl = u16(), ti = u8(); u8(); gce = { disp: (f >> 2) & 7, delay: dl || 10, tr: f & 1 ? ti : -1 }; }
+      else { let n; while ((n = u8())) p += n; }
+      continue;
+    }
+    if (b !== 0x2C) break;
+    const fx = u16(), fy = u16(), fw = u16(), fh = u16(), ff = u8();
+    const lct = ff & 0x80 ? readTable(1 << ((ff & 7) + 1)) : null, pal = lct || gct, inter = ff & 0x40;
+    const minSize = u8(); const chunks = []; let n, len = 0;
+    while ((n = u8())) { chunks.push(d.subarray(p, p + n)); len += n; p += n; }
+    const data = new Uint8Array(len); let o = 0; for (const ch of chunks) { data.set(ch, o); o += ch.length; }
+    const idx = lzwDecode(minSize, data, fw * fh);
+    if (gce.disp === 3) saved = new Uint8ClampedArray(px);
+    // rows of an interlaced GIF come in 4 passes
+    const rowOf = r => { if (!inter) return r; const a = Math.ceil(fh / 8), b2 = Math.ceil((fh - 4) / 8), c2 = Math.ceil((fh - 2) / 4); if (r < a) return r * 8; r -= a; if (r < b2) return 4 + r * 8; r -= b2; if (r < c2) return 2 + r * 4; r -= c2; return 1 + r * 2; };
+    if (pal) for (let r = 0; r < fh; r++) {
+      const yy = fy + rowOf(r); if (yy >= H) continue;
+      for (let k = 0; k < fw; k++) {
+        const xx = fx + k; if (xx >= W) continue;
+        const ci = idx[r * fw + k]; if (ci === gce.tr) continue;
+        const q = (yy * W + xx) * 4; px[q] = pal[ci * 3]; px[q + 1] = pal[ci * 3 + 1]; px[q + 2] = pal[ci * 3 + 2]; px[q + 3] = 255;
+      }
+    }
+    all.push({ t, delay: gce.delay / 100 });
+    if (t < MAX_T) {
+      wctx.putImageData(img, 0, 0);
+      const cv = document.createElement("canvas"); cv.width = OW; cv.height = OH;
+      const cx = cv.getContext("2d"); cx.fillStyle = "#ffffff"; cx.fillRect(0, 0, OW, OH); cx.drawImage(work, 0, 0, OW, OH);
+      frames.push({ cv, t });
+    }
+    t += gce.delay / 100;
+    // what happens to this frame before the next one is drawn
+    if (gce.disp === 2) for (let r = fy; r < Math.min(H, fy + fh); r++) for (let k = fx; k < Math.min(W, fx + fw); k++) { const q = (r * W + k) * 4; px[q + 3] = 0; }
+    else if (gce.disp === 3 && saved) px.set(saved);
+    gce = { disp: 0, delay: 10, tr: -1 };
+    if (t >= MAX_T && frames.length) break;
+  }
+  if (!frames.length) throw new Error("no pictures in the GIF");
+  const dur = Math.max(0.1, Math.min(MAX_T, t));
+  // too many frames for a phone: keep an even spread
+  let keep = frames;
+  if (frames.length > MAX_F) { keep = []; let nx = 0; for (const f of frames) if (f.t >= nx) { keep.push(f); nx += dur / MAX_F; } }
+  return { frames: keep, dur, w: OW, h: OH };
+}
+function lzwDecode(minSize, data, count) {
+  const out = new Uint8Array(count), clear = 1 << minSize, eoi = clear + 1;
+  const prefix = new Int16Array(4096), suffix = new Uint8Array(4096), stack = new Uint8Array(4097);
+  for (let i = 0; i < clear; i++) { prefix[i] = -1; suffix[i] = i; }
+  let size = minSize + 1, next = eoi + 1, old = -1, first = 0, op = 0, acc = 0, bits = 0, bp = 0;
+  while (op < count) {
+    while (bits < size) { if (bp >= data.length) return out; acc |= data[bp++] << bits; bits += 8; }
+    let code = acc & ((1 << size) - 1); acc >>>= size; bits -= size;
+    if (code === clear) { size = minSize + 1; next = eoi + 1; old = -1; continue; }
+    if (code === eoi) break;
+    if (old === -1) { out[op++] = suffix[code]; first = suffix[code]; old = code; continue; }
+    const inCode = code; let sp = 0;
+    if (code >= next) { stack[sp++] = first; code = old; }
+    while (code > eoi) { stack[sp++] = suffix[code]; code = prefix[code]; }
+    first = suffix[code]; stack[sp++] = first;
+    if (next < 4096) { prefix[next] = old; suffix[next] = first; next++; if (next === (1 << size) && size < 12) size++; }
+    old = inCode;
+    while (sp > 0 && op < count) out[op++] = stack[--sp];
+  }
+  return out;
+}
 
 // frame, photo credit, end card, slide length
 $("#frameOn").checked = st.frame; $("#creditOn").checked = st.credit; $("#creditText").value = st.creditText;
@@ -1282,13 +1648,14 @@ $("#makeGif").onclick = async () => {
   gifStart(out, D.W, D.H);
   // flips in 5/100s steps
   const tl = timeline(), vid = front.kind === "video" ? front.el : null, FPS = 10, NF = Math.max(8, Math.round(FLIP * 20)), FCS = Math.round(FLIP * 100 / NF);
-  const moving = st.frame || front.kind === "video" || (front.kind === "slides" && !isCollage());
+  const moving = (st.frame && st.series !== "serious") || st.series === "holiday" || front.kind === "video" || (front.kind === "slides" && !isCollage());
   const frames = []; // {t, cs}
   if (moving) { const n = Math.max(1, Math.round(tl.F * FPS)); for (let i = 0; i < n; i++) frames.push({ t: i / FPS, cs: 10 }); }
   else frames.push({ t: 0, cs: Math.round(tl.F * 100) });
   const flip = t0 => { for (let i = 1; i < NF; i++) frames.push({ t: t0 + FLIP * i / NF, cs: FCS }); };
   flip(tl.F);
-  frames.push({ t: tl.F + FLIP + 0.01, cs: Math.round(BACK_HOLD * 100) });
+  if (animBack()) { const n = Math.max(1, Math.round(BACK_HOLD * FPS)); for (let i = 0; i < n; i++) frames.push({ t: tl.F + FLIP + i / FPS + 0.001, cs: 10 }); }
+  else frames.push({ t: tl.F + FLIP + 0.01, cs: Math.round(BACK_HOLD * 100) });
   flip(tl.F + FLIP + BACK_HOLD);
   if (tl.end) frames.push({ t: tl.total - 0.01, cs: END_HOLD * 100 });
   const t0 = performance.now();
@@ -1417,6 +1784,7 @@ $("#makePng").onclick = async () => {
     const sides = sl ? front.slides.map((_, k) => ["front-" + (k + 1), (c, W, H, r) => { front.idx = k; paintFront(c, W, H, r); front.idx = keep; }]) : [["front", paintFront]];
     sides.push(["back", paintBack]);
     if (st.endCard) sides.push(["end-card", paintEnd]);
+    printMode = true;
     for (const [side, paint] of sides) {
       const cv = document.createElement("canvas"); cv.width = W; cv.height = H;
       paint(cv.getContext("2d"), W, H, 0);
@@ -1426,9 +1794,10 @@ $("#makePng").onclick = async () => {
     $("#status").innerHTML = '<span class="ok">Print PNGs ready</span> · ' + (sl ? front.slides.length + " fronts" : "front") + ' and back' + (st.endCard ? " and end card" : "") + ', 2 × 3.5 in at 300 dpi';
   } catch (err) {
     $("#status").innerHTML = '<span class="err">Couldn\'t make the PNGs: ' + escapeHtml(String(err && err.message || err)) + "</span>";
-  } finally { setBusy(false); draw(); }
+  } finally { printMode = false; setBusy(false); draw(); }
 };
 
+syncSeries(); syncSeen();
 draw();
 if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { linkKey = ""; fontVer++; drawMadeThumbs(); draw(); });
 // the "Made by me" backs use Black Han Sans for the logo: redraw once it has loaded
