@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-03",
+ "updated": "2026-12-04",
  "note": "Spotify counts from kworb.net (artist 'Spotify Top Songs' pages). 'asOf' = the kworb 'Last updated' date. 'daily' = kworb's daily streams, used only to estimate the count between updates. Update by hand or with a scheduled task; never edit index.html for this.",
  "songs": [
   {
@@ -12,17 +12,18 @@
    "color": "#f2c14e",
    "isNew": true,
    "released": "2026-12-03",
-   "streams": null,
+   "streams": 3772974,
    "daily": null,
-   "asOf": null,
+   "asOf": "2026-12-03",
    "goal": 8000000,
    "push": "First-week goal: 8M",
    "deadline": "2026-12-10T09:00:00Z",
    "spotify": "https://open.spotify.com/track/6DBSLZM0XwIeRtlb5RaFw7",
-   "src": "https://open.spotify.com/track/6DBSLZM0XwIeRtlb5RaFw7",
+   "src": "https://businessupturn.com/entertainment/hollywood/hollywood-music/jungkook-and-code-kunsts-love-is-blind-debuts-at-no-8-on-spotify-global-chart-with-3-7-million-streams/",
    "focus": true,
    "mic": "gold",
-   "label": "linear-gradient(135deg,#fff1b8 0%,#f2c14e 45%,#c9952a 100%)"
+   "label": "linear-gradient(135deg,#fff1b8 0%,#f2c14e 45%,#c9952a 100%)",
+   "srcNote": "Spotify Global chart, Dec 3 (first 15 hours)"
   },
   {
    "id": "haegeum",

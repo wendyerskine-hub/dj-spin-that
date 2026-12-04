@@ -3663,7 +3663,7 @@ const deck=document.getElementById("tpDeck");if(!deck)return;
 const now$=document.getElementById("tpNow"),more=document.getElementById("mgList");
 const E=s=>String(s==null?"":s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const fmt=n=>Math.round(n).toLocaleString("en-US");
-const big=n=>n>=1e9?(+(n/1e9).toFixed(2))+"B":n>=1e6?(+(n/1e6).toFixed(n<1e7?1:0))+"M":Math.round(n/1e3)+"K";
+const big=n=>n>=1e9?(Math.floor(n/1e7)/100)+"B":n>=1e7?Math.floor(n/1e6)+"M":n>=1e6?(Math.floor(n/1e5)/10)+"M":Math.floor(n/1e3)+"K"; /* rounded down so it never overstates */
 const MON=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
 const day=iso=>{const [y,m,d]=String(iso).slice(0,10).split("-").map(Number);return MON[m-1]+" "+d};
 const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -3689,7 +3689,7 @@ function tape(x,i){const n=est(x),p=pct(x,n);
 <span class="tp-n"><span data-tn="${E(x.id)}">${n?big(n):"NEW"}</span><small>of ${big(x.goal)}</small></span></button>`}
 function panel(){const x=focus[sel];if(!x){now$.innerHTML="";return}const n=est(x),p=pct(x,n);now$.style.setProperty("--mc",x.color);
   now$.innerHTML=`<p class="tp-k">▶ NOW LOADED · ${E(x.short||x.title)}${x.isNew?'<span class="st-new">NEW</span>':""}</p>
-<div class="tp-big">${n==null?"Just dropped":`<span data-live="${E(x.id)}">${fmt(n)}</span>`}<small>${n==null?`Out ${day(x.released)}. The first count shows up after Spotify's next daily update.`:`Spotify streams, about now · counted ${fmt(x.streams)} on ${day(x.asOf)}`} · ${E(x.artist)}${x.who&&x.who!==x.artist?" · "+E(x.who):""}</small></div>
+<div class="tp-big">${n==null?"Just dropped":`<span data-live="${E(x.id)}">${fmt(n)}</span>`}<small>${n==null?`Out ${day(x.released)}. The first count shows up after Spotify's next daily update.`:(x.daily?`Spotify streams, about now · counted ${fmt(x.streams)} on ${day(x.asOf)}`:`Spotify streams · ${x.srcNote?E(x.srcNote):"counted "+day(x.asOf)}`)} · ${E(x.artist)}${x.who&&x.who!==x.artist?" · "+E(x.who):""}</small></div>
 <div class="st-bar" role="progressbar" aria-label="Progress to ${big(x.goal)}" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${Math.round(p)}"><i data-bar="${E(x.id)}" style="width:${p.toFixed(2)}%"></i></div>
 <div class="st-goal"><span><b>${E(x.push)}</b>${n?` · ${Math.floor(p)}% there`:""}</span><span>${E(eta(x,n))}</span></div>${svc(x)}`}
 function moreRow(x){const n=est(x),p=pct(x,n);
