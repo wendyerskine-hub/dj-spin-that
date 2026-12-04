@@ -115,6 +115,21 @@ input,select{width:100%;background:rgba(255,255,255,.04);color:var(--ink);border
 @media (hover:hover) and (pointer:fine) and (min-width:1024px){html{zoom:1.12}}
 @media (hover:hover) and (pointer:fine) and (min-width:1500px){html{zoom:1.22}}
 body{font-size:17px}.mo h3{font-size:17px}.mo .s{font-size:15px}.pill{font-size:15px;height:40px}.kick{font-size:13px}.msg,.sum{font-size:15px}.find{font-size:15px}
+/* headline moments + specials (Dec 2026) */
+.spec{margin:0 0 18px;padding:14px 16px 6px;border-radius:14px;border:1px solid rgba(255,209,102,.45);background:linear-gradient(135deg,rgba(255,209,102,.12),rgba(255,99,169,.10))}
+.spec>.spk{margin:0 0 4px;font:600 14px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:#ffd166}
+.spec .mo h3{font-size:19px}.spec .em{margin-right:6px}
+.newtag{display:inline-block;margin-left:8px;padding:2px 8px;border-radius:6px;background:#ffd166;color:#2a0812;font:700 12px var(--sans);vertical-align:middle}
+details.more{margin-top:18px;border-top:1px solid var(--line);padding-top:12px}
+details.more>summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:10px;min-height:44px;font:600 17px var(--sans)}
+details.more>summary::-webkit-details-marker{display:none}
+details.more>summary::after{content:"Show ▾";font:500 14px var(--mono);color:var(--muted)}
+details.more[open]>summary::after{content:"Hide ▴"}
+details.more>summary small{font-weight:400;color:var(--muted);font-size:15px}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 6px;scrollbar-width:thin}
+.chip{all:unset;cursor:pointer;flex:0 0 auto;display:grid;gap:2px;min-height:44px;padding:10px 14px;border-radius:12px;border:1px solid rgba(255,209,102,.4);background:rgba(255,209,102,.07)}
+.chip b{font:600 16px var(--sans)}.chip small{font-size:14px;color:var(--muted)}
+.chip:hover{border-color:#ffd166}.chip:focus-visible{outline:2px solid #fff;outline-offset:2px}
 footer{max-width:920px;margin:0 auto;padding:0 16px 40px;color:var(--muted);font-size:13px}
 </style>
 </head>
@@ -127,10 +142,15 @@ footer{max-width:920px;margin:0 auto;padding:0 16px 40px;color:var(--muted);font
   <div>
     <p class="kick">Station 4 · Every show, every moment</p>
     <h1>Scrapbook</h1>
-    <p class="lede">The show is told in three acts: <b>BTS</b> (han, deep emotion), <b>KOREA</b> (heung, joy) and <b>ARIRANG</b> (love, where the two meet). Pick a show to see each act's moments and the fancams fans shared. Missing one? Send yours.</p>
+    <p class="lede">The show is told in three acts: <b>BTS</b> (han, deep emotion), <b>KOREA</b> (heung, joy) and <b>ARIRANG</b> (love, where the two meet). Pick a show to see the big moments, anything that only happened that night, and the fancams fans shared. Missing one? Send yours.</p>
   </div>
 
   <div id="featured" hidden></div>
+
+  <section class="card" id="specAll" aria-labelledby="specH" hidden>
+    <h2 id="specH" class="kick" style="margin:0 0 10px">🎂 Birthdays & firsts on tour</h2>
+    <div class="chips" id="chips"></div>
+  </section>
 
   <section class="card" aria-labelledby="pickH">
     <h2 id="pickH" class="kick" style="margin:0 0 10px">Which show?</h2>
@@ -175,7 +195,7 @@ footer{max-width:920px;margin:0 auto;padding:0 16px 40px;color:var(--muted);font
 
   <details class="card" id="tallyBox">
     <summary><h2>Across the whole tour</h2></summary>
-    <p class="msg" style="margin:10px 0 0">How many shows have a fancam for each moment so far.</p>
+    <p class="msg" style="margin:10px 0 0">How many shows have a fancam for each big moment so far.</p>
     <div class="tally" id="tally"></div>
   </details>
 
@@ -204,7 +224,8 @@ const ISSUES="https://github.com/wendyerskine-hub/dj-spin-that/issues/new";
 const MON=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
 const fmt=d=>{if(!d)return"";const[y,m,dd]=d.split("-");return MON[+m-1]+" "+(+dd)};
 const tr=p=>{try{if(window.goatcounter&&window.goatcounter.count)window.goatcounter.count({path:String(p).slice(0,200),title:String(p),event:true})}catch(e){}};
-let SHOWS=[],PLAYED=[],MOM=[],CLIPS=[],cur=0;
+let SHOWS=[],PLAYED=[],MOM=[],CLIPS=[],SPECIAL=[],cur=0;
+const TOP=()=>MOM.filter(m=>m.top),REST=()=>MOM.filter(m=>!m.top),byId=id=>MOM.find(m=>m.id===id)||SPECIAL.find(m=>m.id===id);
 const nm=S=>`${S.city} ${String(S.night||"").replace(" (FESTA)","")}`;
 const clipsFor=(sid,mid)=>CLIPS.filter(c=>c.show===sid&&c.moment===mid&&c.url);
 function host(u){try{const h=new URL(u).hostname.replace(/^www\./,"");return /tiktok/.test(h)?"TikTok":/instagram/.test(h)?"Instagram":/youtu/.test(h)?"YouTube":/threads/.test(h)?"Threads":/x\.com|twitter/.test(h)?"X":h}catch(e){return"clip"}}
@@ -216,33 +237,40 @@ function findLinks(S,m){let q=m.q||m.label;if(m.id==="who-says-dj-spin-that")q=(
     L("https://www.instagram.com/explore/tags/"+encodeURIComponent(tag.toLowerCase())+"/","Reels","instagram")+
     L("https://www.threads.com/search?q="+encodeURIComponent(`BTS ${S.city} ${q} day ${n}`)+"&serp_type=default","Threads","threads")+
     L("https://www.youtube.com/results?search_query="+encodeURIComponent(`BTS ${S.city} ${d} ${q} fancam`),"YouTube","youtube")}
+function row(S,m,sp){
+    const cl=clipsFor(S.id,m.id),isNew=cl.some(c=>c.check);
+    const watch=cl.slice(0,3).map(c=>`<a class="pill watch" href="${esc(c.url)}" target="_blank" rel="noopener" data-clip="${esc(m.id)}" title="${esc(c.credit||"")}">Watch${cl.length>1?"":" on "+esc(host(c.url))}</a>`).join("");
+    return `<div class="mo"><div><h3>${sp?`<span class="em" aria-hidden="true">${esc(m.emoji||"✨")}</span>`:""}${esc(m.label)}${isNew?'<span class="newtag">New find</span>':""}</h3><p class="s">${esc([m.song,m.note].filter(Boolean).join(" · "))}</p></div>
+      <div class="acts">${m.id==="fan-chants"?`<button type="button" class="pill watch" data-learn="1">Learn them</button>`:""}${watch||`<button type="button" class="pill ghost" data-findt="1">Find it</button>`}<button type="button" class="pill ghost" data-send="${esc(m.id)}" aria-label="Send a fancam of ${esc(m.label)}">+ Send</button></div>
+      <div class="find">${findLinks(S,m)}</div></div>`}
+const ACT={"Act 1":["한","Act 1 · BTS","Han · deep emotion","#ff5468"],"Act 2":["흥","Act 2 · KOREA","Heung · joy and excitement","#ff63a9"],"Encore":["사랑","Act 3 · ARIRANG","Love · where the two meet","#b48cff"],"Act 3":["사랑","Act 3 · ARIRANG","Love · where the two meet","#b48cff"],"Anytime":["✦","All night","Moments that can happen anytime","#dc74f0"]};
+function acts(S,list){let h="",act="";list.forEach(m=>{if(m.act&&m.act!==act){act=m.act;const a=ACT[act];h+=a?`<div class="acthd" style="--ac:${a[3]}"><span class="ko" aria-hidden="true">${a[0]}</span><b>${a[1]}</b><small>${a[2]}</small></div>`:`<p class="act">${esc(act)}</p>`}h+=row(S,m)});return h}
 function render(){
   const S=PLAYED[cur];if(!S)return;
   $("#showSel").value=String(cur);$("#prev").disabled=cur>=PLAYED.length-1;$("#next").disabled=cur<=0;
-  const lit=MOM.filter(m=>clipsFor(S.id,m.id).length).length;
-  $("#sum").innerHTML=`<span><b>${esc(nm(S))}</b> · ${esc(fmt(S.date))}${S.songs&&S.songs.length?` · surprise songs: ${esc(S.songs.map(x=>x.title).join(" × "))}`:""}</span><span class="meter" aria-label="${lit} of ${MOM.length} moments have a fancam">${MOM.map(m=>`<i class="${clipsFor(S.id,m.id).length?"on":""}"></i>`).join("")}<span style="margin-left:8px">${lit}/${MOM.length}</span></span>`;
-  let h="",act="";
-  const ACT={"Act 1":["한","Act 1 · BTS","Han · deep emotion","#ff5468"],"Act 2":["흥","Act 2 · KOREA","Heung · joy and excitement","#ff63a9"],"Encore":["사랑","Act 3 · ARIRANG","Love · where the two meet","#b48cff"],"Act 3":["사랑","Act 3 · ARIRANG","Love · where the two meet","#b48cff"],"Anytime":["✦","All night","Moments that can happen anytime","#dc74f0"]};
-  MOM.forEach((m,i)=>{if(m.act&&m.act!==act){act=m.act;const a=ACT[act];h+=a?`<div class="acthd" style="--ac:${a[3]}"><span class="ko" aria-hidden="true">${a[0]}</span><b>${a[1]}</b><small>${a[2]}</small></div>`:`<p class="act">${esc(act)}</p>`}
-    const cl=clipsFor(S.id,m.id);
-    const watch=cl.slice(0,3).map(c=>`<a class="pill watch" href="${esc(c.url)}" target="_blank" rel="noopener" data-clip="${esc(m.id)}" title="${esc(c.credit||"")}">Watch${cl.length>1?"":" on "+esc(host(c.url))}</a>`).join("");
-    h+=`<div class="mo" data-i="${i}"><div><h3>${esc(m.label)}</h3><p class="s">${esc([m.song,m.note].filter(Boolean).join(" · "))}</p></div>
-      <div class="acts">${m.id==="fan-chants"?`<button type="button" class="pill watch" data-learn="1">Learn them</button>`:""}${watch||`<button type="button" class="pill ghost" data-findt="${i}">Find it</button>`}<button type="button" class="pill ghost" data-send="${i}" aria-label="Send a fancam of ${esc(m.label)}">+ Send</button></div>
-      <div class="find">${findLinks(S,m)}</div></div>`});
+  const top=TOP(),rest=REST(),sp=SPECIAL.filter(x=>x.show===S.id);
+  const lit=top.filter(m=>clipsFor(S.id,m.id).length).length;
+  $("#sum").innerHTML=`<span><b>${esc(nm(S))}</b> · ${esc(fmt(S.date))}${S.songs&&S.songs.length?` · surprise songs: ${esc(S.songs.map(x=>x.title).join(" × "))}`:""}</span><span class="meter" aria-label="${lit} of ${top.length} big moments have a fancam">${top.map(m=>`<i class="${clipsFor(S.id,m.id).length?"on":""}"></i>`).join("")}<span style="margin-left:8px">${lit}/${top.length}</span></span>`;
+  let h="";
+  if(sp.length)h+=`<div class="spec"><p class="spk">★ Only at this show</p>${sp.map(m=>row(S,m,1)).join("")}</div>`;
+  h+=acts(S,top);
+  const rl=rest.filter(m=>clipsFor(S.id,m.id).length).length;
+  if(rest.length)h+=`<details class="more"><summary><span>More moments <small>${rest.length} more${rl?` · ${rl} with fancams`:""}</small></span></summary>${acts(S,rest)}</details>`;
   $("#list").innerHTML=h;
   try{history.replaceState(null,"","#"+S.id)}catch(e){}
 }
 function tally(){const n=PLAYED.length||1;
-  $("#tally").innerHTML=MOM.map(m=>{const k=PLAYED.filter(S=>clipsFor(S.id,m.id).length).length;
+  $("#tally").innerHTML=TOP().map(m=>{const k=PLAYED.filter(S=>clipsFor(S.id,m.id).length).length;
     return `<div class="tr"><span>${esc(m.label)}</span><span class="bar"><i style="width:${Math.round(100*k/n)}%"></i></span><span>${k}/${PLAYED.length}</span></div>`}).join("")}
-function sendText(){const S=SHOWS.find(x=>x.id===$("#sShow").value),m=MOM[+$("#sMoment").value]||MOM[0];
+function sendText(){const S=SHOWS.find(x=>x.id===$("#sShow").value),m=byId($("#sMoment").value)||MOM[0];
   const link=$("#sLink").value.trim(),who=$("#sWho").value.trim();
   return{title:`Fancam: ${m.label} · ${S?nm(S):""}`,body:`Show: ${S?nm(S)+" ("+S.id+")":""}\nMoment: ${m.label} (${m.id})\nLink: ${link}\nCredit: ${who}\nI filmed this or have the filmer's OK: ${$("#sOk").checked?"yes":"no"}`}}
 function upd(){const ok=/^https?:\/\/\S+$/.test($("#sLink").value.trim())&&$("#sOk").checked;const a=$("#sSend");a.setAttribute("aria-disabled",ok?"false":"true");
   const t=sendText();a.href=ISSUES+"?labels=fancam&title="+encodeURIComponent(t.title)+"&body="+encodeURIComponent(t.body)}
 document.addEventListener("click",e=>{
+  const sc=e.target.closest("[data-spec]");if(sc){cur=+sc.dataset.spec;render();$("#list").scrollIntoView({behavior:"smooth",block:"start"});tr("moments/special/"+PLAYED[cur].id);return}
   const f=e.target.closest("[data-findt]");if(f){const row=f.closest(".mo");row.classList.toggle("open");tr("moments/find-open");return}
-  const s=e.target.closest("[data-send]");if(s){$("#sShow").value=PLAYED[cur].id;$("#sMoment").value=s.dataset.send;$("#send").open=true;upd();$("#send").scrollIntoView({behavior:"smooth",block:"start"});setTimeout(()=>$("#sLink").focus(),400);tr("moments/send-open");return}
+  const s=e.target.closest("[data-send]");if(s){$("#sShow").value=PLAYED[cur].id;fillMoments();$("#sMoment").value=s.dataset.send;$("#send").open=true;upd();$("#send").scrollIntoView({behavior:"smooth",block:"start"});setTimeout(()=>$("#sLink").focus(),400);tr("moments/send-open");return}
   const ln=e.target.closest("[data-learn]");if(ln){$("#chants").open=true;$("#chants").scrollIntoView({behavior:"smooth",block:"start"});tr("moments/learn-chants");return}
   const ch=e.target.closest("[data-chant]");if(ch){tr("moments/chants/"+ch.dataset.chant);return}
   if(e.target.closest("#chGo"))tr("moments/chants/song/"+$("#chSong").value);if(e.target.closest("#chTT"))tr("moments/chants/erica/"+$("#chSong").value);
@@ -252,8 +280,8 @@ document.addEventListener("click",e=>{
 });
 $("#shr").onclick=async()=>{const S=PLAYED[cur];const url="https://djspinthat.net/moments.html"+(S?"#"+S.id:"");
   const title=S?`${nm(S)} · Tour Scrapbook · DJ Spin That`:"Tour Scrapbook · DJ Spin That";
-  const lit=S?MOM.filter(m=>clipsFor(S.id,m.id).length).length:0;
-  const text=S?`Every moment from BTS ARIRANG ${nm(S)}, with fancams 📸 (${lit} of ${MOM.length} moments so far)`:"Every ARIRANG show, every moment, with fancams 📸";
+  const lit=S?TOP().filter(m=>clipsFor(S.id,m.id).length).length:0;
+  const text=S?`The big moments from BTS ARIRANG ${nm(S)}, with fancams 📸 (${lit} of ${TOP().length} so far)`:"Every ARIRANG show, every moment, with fancams 📸";
   tr("moments/share/"+(S?S.id:"page"));
   if(navigator.share){try{await navigator.share({title,text,url});return}catch(e){if(e&&e.name==="AbortError")return}}
   try{await navigator.clipboard.writeText(url);toast("Link copied. Paste it anywhere 💜")}catch(e){toast(url)}};
@@ -261,6 +289,8 @@ function toast(t){const d=document.createElement("div");d.className="toast";d.se
 $("#showSel").onchange=()=>{cur=+$("#showSel").value;render();tr("moments/show/"+PLAYED[cur].id)};
 $("#prev").onclick=()=>{if(cur<PLAYED.length-1){cur++;render()}};
 $("#next").onclick=()=>{if(cur>0){cur--;render()}};
+function fillMoments(){const v=$("#sMoment").value,sid=$("#sShow").value;const sp=SPECIAL.filter(x=>x.show===sid);$("#sMoment").innerHTML=(sp.length?`<optgroup label="Only at this show">${sp.map(x=>`<option value="${esc(x.id)}">${esc(x.label)}</option>`).join("")}</optgroup>`:"")+`<optgroup label="Every show">${MOM.map(x=>`<option value="${esc(x.id)}">${esc(x.label)}</option>`).join("")}</optgroup>`;if(byId(v))$("#sMoment").value=v}
+$("#sShow").addEventListener("change",()=>{fillMoments();upd()});
 ["#sShow","#sMoment","#sLink","#sWho","#sOk"].forEach(id=>$(id).addEventListener("input",upd));
 $("#sCopy").onclick=async()=>{const t=sendText();const txt=t.title+"\n"+t.body;try{await navigator.clipboard.writeText(txt);$("#sMsg").textContent="Copied. Paste it in a DM to @djspinthat0 on TikTok."}catch(e){$("#sMsg").textContent=txt}tr("moments/copy-as-text")};
 (async()=>{
@@ -269,17 +299,18 @@ $("#sCopy").onclick=async()=>{const t=sendText();const txt=t.title+"\n"+t.body;t
   if(!s||!m){$("#list").innerHTML='<p class="msg">The scrapbook couldn\'t load. Reload the page to try again.</p>';return}
   SHOWS=(s.shows||[]).slice().sort((a,b)=>(a.order||0)-(b.order||0));
   PLAYED=SHOWS.filter(x=>x.status==="played").reverse();
-  MOM=m.moments||[];CLIPS=m.clips||[];
+  MOM=m.moments||[];CLIPS=m.clips||[];SPECIAL=m.specials||[];
   $("#showSel").innerHTML=PLAYED.map((S,i)=>`<option value="${i}">${esc(nm(S))} · ${esc(fmt(S.date))}</option>`).join("");
   $("#sShow").innerHTML=PLAYED.map(S=>`<option value="${esc(S.id)}">${esc(nm(S))} · ${esc(fmt(S.date))}</option>`).join("");
-  $("#sMoment").innerHTML=MOM.map((x,i)=>`<option value="${i}">${esc(x.label)}</option>`).join("");
+  const SP=SPECIAL.map(x=>({x,i:PLAYED.findIndex(S=>S.id===x.show)})).filter(o=>o.i>=0).sort((a,b)=>a.i-b.i);
+  if(SP.length){$("#specAll").hidden=false;$("#chips").innerHTML=SP.map(({x,i})=>`<button type="button" class="chip" data-spec="${i}"><b>${esc(x.emoji||"✨")} ${esc(x.label)}</b><small>${esc(nm(PLAYED[i]))} · ${esc(fmt(PLAYED[i].date))}</small></button>`).join("")}
   const f=(m.featured||[])[0];const fm=f&&MOM.find(x=>x.id===f.moment),fs=f&&SHOWS.find(x=>x.id===f.show);
   if(f&&f.url&&f.credit&&fm){const b=$("#featured");b.className="card";b.hidden=false;b.innerHTML=`<div class="feat"><p class="kick">Moment of the week${f.week?" · "+esc(f.week):""}</p><h3>${esc(fm.label)}${fs?" · "+esc(nm(fs)):""}</h3><p>Filmed by ${esc(f.credit)}</p><div class="row"><a class="btn ghost" href="${esc(f.url)}" target="_blank" rel="noopener">Watch on ${esc(host(f.url))} ↗</a></div></div>`}
   const h=(location.hash||"").slice(1);const hi=PLAYED.findIndex(x=>x.id===h);const withClips=PLAYED.findIndex(S=>CLIPS.some(c=>c.show===S.id&&c.url));cur=hi>=0?hi:(withClips>=0?withClips:0);
   fetch("setlist.json",{cache:"no-cache"}).then(r=>r.ok?r.json():null).then(j=>{if(!j)return;const songs=(j.acts||[]).flatMap(a=>a.songs||[]).filter(x=>x!=="*");
     const sel=$("#chSong");sel.innerHTML=songs.map(x=>`<option>${esc(x)}</option>`).join("");const ERICA={"hooligan":"7697394843709951263","normal":"7624721870289505567","mic drop":"7607806954970320159","body to body":"7624664067868724510","idol":"7613003410039770399","boy with luv":"7608359240217922847","save me":"7611360800053153054","airplane pt. 2":"7610786822616026398","euphoria":"7613912223446076702","dna":"7615215194809142558","killin' it":"7616916692915981599","no. 29":"7625032088713973022","fya":"7625408130142227742","aliens":"7625770462085156127","come over":"7633623972856270111"};const go=()=>{$("#chGo").href="https://www.youtube.com/results?search_query="+encodeURIComponent(`BTS ${sel.value} fanchant guide`);const v=ERICA[sel.value.toLowerCase()],t=$("#chTT");t.hidden=!v;if(v)t.href="https://www.tiktok.com/@missnotright/video/"+v};sel.onchange=go;go()}).catch(()=>{});
   if(h==="chants"){$("#chants").open=true;setTimeout(()=>$("#chants").scrollIntoView(),300)}
-  render();tally();upd();
+  $("#sShow").value=PLAYED[cur]?PLAYED[cur].id:"";fillMoments();render();tally();upd();
   if(h==="send"){$("#send").open=true;$("#send").scrollIntoView()}
 })();
 })();

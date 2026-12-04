@@ -1,6 +1,6 @@
 {
- "updated": "2026-11-22",
- "about": "Moments to watch for at every ARIRANG show, in concert order (live moments and all-night ones last). Add a clip to clips: show = the show id from shows.json, moment = a moment id below, url = link to the fan's own post, credit = their handle, first = true if it happened for the first time at that show.",
+ "updated": "2026-12-04",
+ "about": "Moments to watch for at every ARIRANG show, in concert order (live moments and all-night ones last). Moments with top: true show on every show; the rest sit under More moments. Add a clip to clips: show = the show id from shows.json, moment = a moment id below, url = link to the fan's own post, credit = their handle, first = true if it happened for the first time at that show. check = true marks a new find the owner hasn't looked at yet.",
  "moments": [
   {
    "id": "opening-film",
@@ -24,14 +24,16 @@
    "song": "SWIM into Merry Go Round",
    "note": "Dancers’ cloth wave turns from ocean blue to pink and purple. V swam the stage in Goyang",
    "q": "SWIM Merry Go Round",
-   "act": "Act 1"
+   "act": "Act 1",
+   "top": true
   },
   {
    "id": "jimin-hip-rolls",
    "label": "Jimin's hip rolls",
    "song": "2.0",
    "q": "2.0",
-   "act": "Act 2"
+   "act": "Act 2",
+   "top": true
   },
   {
    "id": "hobi-mic-drop-intro",
@@ -75,7 +77,8 @@
    "song": "End of Body to Body",
    "note": "Then the whole stadium sings Arirang",
    "q": "Body to Body",
-   "act": "Act 2"
+   "act": "Act 2",
+   "top": true
   },
   {
    "id": "idol-walk",
@@ -96,28 +99,32 @@
    "label": "Butter trio",
    "song": "Butter · V, JK & Jin",
    "q": "Butter",
-   "act": "Encore"
+   "act": "Encore",
+   "top": true
   },
   {
    "id": "dynamite-dance-break",
    "label": "Dynamite dance break",
    "song": "Dynamite · Jimin, JK, Jin & V",
    "q": "Dynamite",
-   "act": "Encore"
+   "act": "Encore",
+   "top": true
   },
   {
    "id": "who-says-dj-spin-that",
    "label": "Who says “DJ Spin That”",
    "song": "Each surprise song",
    "q": "",
-   "act": "Encore"
+   "act": "Encore",
+   "top": true
   },
   {
    "id": "into-the-sun-adlibs",
    "label": "Into the Sun ad libs",
    "song": "End of Into the Sun · Jin & vocal line",
    "q": "Into the Sun",
-   "act": "Encore"
+   "act": "Encore",
+   "top": true
   },
   {
    "id": "fireworks-finale",
@@ -125,7 +132,8 @@
    "song": "Last notes of Into the Sun",
    "note": "The fireworks that close every show",
    "q": "Into the Sun fireworks",
-   "act": "Encore"
+   "act": "Encore",
+   "top": true
   },
   {
    "id": "yoongi-mianhae-eomma",
@@ -1711,8 +1719,163 @@
    "url": "https://www.tiktok.com/t/ZTPXEF2eB/",
    "credit": "@armystreamfinder on TikTok · Surprise songs (Blanket Kick / Boy With Luv)",
    "found": "2026-11-22"
+  },
+  {
+   "show": "2026-0350-los-angeles-n1",
+   "moment": "bday-jungkook",
+   "url": "https://www.youtube.com/watch?v=J4uX-6i1LHk",
+   "credit": "YouTube fancam · Happy Birthday Jung Kook",
+   "found": "2026-12-04",
+   "check": true
+  },
+  {
+   "show": "2026-0440-santiago-n1",
+   "moment": "bday-jimin",
+   "url": "https://x.com/PamelaVilches8/status/2110911834534617466",
+   "credit": "@PamelaVilches8 on X · Save Me + birthday",
+   "found": "2026-12-04",
+   "check": true
+  },
+  {
+   "show": "2026-0560-bangkok-n1",
+   "moment": "bday-jin",
+   "url": "https://www.youtube.com/shorts/PfLP8LSfpos",
+   "credit": "@btssweemeow on YouTube · Butter, Jin's birthday",
+   "found": "2026-12-04",
+   "check": true
+  },
+  {
+   "show": "2026-0560-bangkok-n1",
+   "moment": "butter-trio",
+   "url": "https://www.youtube.com/shorts/PfLP8LSfpos",
+   "credit": "@btssweemeow on YouTube · Butter",
+   "found": "2026-12-04",
+   "check": true
+  },
+  {
+   "show": "2026-0540-kaohsiung-n2",
+   "moment": "first-sea",
+   "url": "https://www.youtube.com/shorts/rclyx05X0To",
+   "credit": "YouTube fancam · Sea",
+   "found": "2026-12-04",
+   "check": true
+  },
+  {
+   "show": "2026-0540-kaohsiung-n2",
+   "moment": "who-says-dj-spin-that",
+   "url": "https://www.youtube.com/shorts/rclyx05X0To",
+   "credit": "YouTube fancam · Surprise song: Sea",
+   "found": "2026-12-04",
+   "check": true
+  },
+  {
+   "show": "2026-0550-kaohsiung-n3",
+   "moment": "first-embarrassed",
+   "url": "https://www.youtube.com/watch?v=fiT-hOxr_38",
+   "credit": "YouTube fancam · Embarrassed + Boy With Luv",
+   "found": "2026-12-04",
+   "check": true
+  },
+  {
+   "show": "2026-0550-kaohsiung-n3",
+   "moment": "dynamite-dance-break",
+   "url": "https://www.youtube.com/watch?v=tJ2dWUkc810",
+   "credit": "YouTube fancam · Dynamite (4K)",
+   "found": "2026-12-04",
+   "check": true
+  },
+  {
+   "show": "2026-0550-kaohsiung-n3",
+   "moment": "into-the-sun-adlibs",
+   "url": "https://www.youtube.com/watch?v=Tg8L6G03GBo",
+   "credit": "YouTube fancam · Into the Sun (4K)",
+   "found": "2026-12-04",
+   "check": true
+  },
+  {
+   "show": "2026-0380-los-angeles-n4",
+   "moment": "who-says-dj-spin-that",
+   "url": "https://www.youtube.com/watch?v=zep_asK1h6s",
+   "credit": "YouTube fancam · Surprise song: Whalien 52",
+   "found": "2026-12-04",
+   "check": true
   }
  ],
  "featured": [],
- "about_featured": "Moment of the Week. Newest first: {\"week\":\"Nov 23\",\"moment\":\"a moment id\",\"show\":\"a show id from shows.json\",\"url\":\"link to the fan's own post\",\"credit\":\"@their_handle\",\"note\":\"optional\"}. Only with the filmer's OK."
+ "about_featured": "Moment of the Week. Newest first: {\"week\":\"Nov 23\",\"moment\":\"a moment id\",\"show\":\"a show id from shows.json\",\"url\":\"link to the fan's own post\",\"credit\":\"@their_handle\",\"note\":\"optional\"}. Only with the filmer's OK.",
+ "about_specials": "One-night-only moments: member birthdays and firsts. kind = birthday or first; emoji shows on the card; clips use the special's id as their moment.",
+ "specials": [
+  {
+   "id": "bday-jungkook",
+   "show": "2026-0350-los-angeles-n1",
+   "kind": "birthday",
+   "emoji": "🐰🎂",
+   "label": "Jung Kook's birthday",
+   "note": "On his real birthday (Sep 1): a crown on stage, the whole stadium singing Happy Birthday, and RM slipping a birthday line into MIC Drop",
+   "q": "Jungkook birthday"
+  },
+  {
+   "id": "bday-rm",
+   "show": "2026-0380-los-angeles-n4",
+   "kind": "birthday",
+   "emoji": "🐨🎂",
+   "label": "RM's early birthday",
+   "note": "His birthday is Sep 12, so the last LA show became his party: sash, cake and balloons, and ARMY lit the stadium indigo",
+   "q": "RM birthday"
+  },
+  {
+   "id": "bday-jimin",
+   "show": "2026-0440-santiago-n1",
+   "kind": "birthday",
+   "emoji": "🐥🎂",
+   "label": "Jimin's birthday",
+   "note": "The day after his birthday (Oct 13): crowned on stage, then happy tears during Save Me",
+   "q": "Jimin birthday"
+  },
+  {
+   "id": "bday-jin",
+   "show": "2026-0560-bangkok-n1",
+   "kind": "birthday",
+   "emoji": "🐹🎂",
+   "label": "Jin's birthday",
+   "note": "The night before his birthday (Dec 4): 60,000 ARMY sang Happy Birthday, plus a tiara and a birthday scrapbook during Butter",
+   "q": "Jin birthday"
+  },
+  {
+   "id": "first-sea",
+   "show": "2026-0540-kaohsiung-n2",
+   "kind": "first",
+   "emoji": "✨",
+   "label": "Sea, live for the first time ever",
+   "note": "The hidden track from Love Yourself: Her (2017) had never been performed before",
+   "q": "Sea"
+  },
+  {
+   "id": "first-embarrassed",
+   "show": "2026-0550-kaohsiung-n3",
+   "kind": "first",
+   "emoji": "✨",
+   "label": "Embarrassed (Blanket Kick)",
+   "note": "First time on the ARIRANG tour, and first live since 2016",
+   "q": "Embarrassed"
+  },
+  {
+   "id": "first-outro-lino",
+   "show": "2026-0560-bangkok-n1",
+   "kind": "first",
+   "emoji": "✨",
+   "label": "Outro: Love Is Not Over, full length",
+   "note": "The Full Length Edition, first live since 2016, right after Happy Birthday for Jin",
+   "q": "Love Is Not Over"
+  }
+ ],
+ "about_searched": "fancamSearched: show id -> date the daily fancam finder last searched that show. Shows not listed still need a backfill search.",
+ "fancamSearched": {
+  "2026-0350-los-angeles-n1": "2026-12-04",
+  "2026-0380-los-angeles-n4": "2026-12-04",
+  "2026-0440-santiago-n1": "2026-12-04",
+  "2026-0540-kaohsiung-n2": "2026-12-04",
+  "2026-0550-kaohsiung-n3": "2026-12-04",
+  "2026-0560-bangkok-n1": "2026-12-04"
+ }
 }
