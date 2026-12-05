@@ -1802,6 +1802,22 @@
    "credit": "YouTube fancam · Surprise song: Whalien 52",
    "found": "2026-12-04",
    "check": true
+  },
+  {
+   "show": "2026-0550-kaohsiung-n3",
+   "moment": "butter-trio",
+   "url": "https://www.youtube.com/watch?v=Kun9DV3C00s",
+   "credit": "YouTube fancam · Butter (4K)",
+   "found": "2026-12-04",
+   "check": true
+  },
+  {
+   "show": "2026-0530-kaohsiung-n1",
+   "moment": "swim-wave",
+   "url": "https://www.youtube.com/watch?v=-X7aGjmePCE",
+   "credit": "YouTube fancam · SWIM (in a 5-song clip)",
+   "found": "2026-12-04",
+   "check": true
   }
  ],
  "featured": [],
@@ -1874,6 +1890,9 @@
  ],
  "about_searched": "fancamSearched: show id -> date the daily fancam finder last searched that show. Shows not listed still need a backfill search.",
  "fancamSearched": {
-  "2026-0560-bangkok-n1": "2026-12-04"
+  "2026-0560-bangkok-n1": "2026-12-04",
+  "2026-0550-kaohsiung-n3": "2026-12-04",
+  "2026-0540-kaohsiung-n2": "2026-12-04",
+  "2026-0530-kaohsiung-n1": "2026-12-04"
  }
 }
