@@ -92,10 +92,10 @@ ${s.disputed?'<p class="warn">Reported live by ARMY at the show. We mark it conf
 <section><h3>More from the tour</h3><div class="row"><a class="btn" href="/remix.html">Remix the ARIRANG set</a><a class="btn" href="/#spin">Spin a surprise song</a><a class="btn" href="/moments.html">Scrapbook</a></div></section>
 <nav class="pn" aria-label="Other nights">${prev?`<a href="/s/${prev._slug}.html">← ${esc(prev.city)} ${esc(nightLabel(prev))}</a>`:'<span></span>'}<a href="/s/">All nights</a>${next?`<a href="/s/${next._slug}.html">${esc(next.city)} ${esc(nightLabel(next))} →</a>`:'<span></span>'}</nav>
 ${FOOT}
-<script src="/share-card.js?v=2"></script>
+<script src="/share-card.js?v=3"></script>
 <script>(function(){var u=${JSON.stringify(url)},t=${JSON.stringify(`${s.city} ${night}: ${pair} 🎧`)};
 document.getElementById('share').addEventListener('click',function(){if(navigator.share)navigator.share({title:'DJ Spin That',text:t,url:u}).catch(function(){});else if(navigator.clipboard)navigator.clipboard.writeText(u).then(function(){document.getElementById('share').textContent='Link copied'});});
-document.getElementById('card').addEventListener('click',function(e){if(!window.DJCard)return;DJCard.share({kicker:${JSON.stringify('BTS ARIRANG Tour · '+fmt(s.date))},headline:${JSON.stringify('I was at '+s.city+'\n'+night)},sub:${JSON.stringify(s.venue||'')},label:'The DJ spun',lines:${JSON.stringify(titles)},cta:'What did YOUR night get? 👇',url:${JSON.stringify('djspinthat.net/s/'+slug)},file:${JSON.stringify('dj-spin-that-'+slug)},text:t+' '+u,track:${JSON.stringify('show/'+slug)}},e.currentTarget)});})();</script>
+document.getElementById('card').addEventListener('click',function(e){if(!window.DJCard)return;DJCard.share({allowPhoto:true,kicker:${JSON.stringify('BTS ARIRANG Tour · '+fmt(s.date))},headline:${JSON.stringify('I was at '+s.city+'\n'+night)},sub:${JSON.stringify(s.venue||'')},label:'The DJ spun',lines:${JSON.stringify(titles)},cta:'What did YOUR night get? 👇',url:${JSON.stringify('djspinthat.net/s/'+slug)},file:${JSON.stringify('dj-spin-that-'+slug)},text:t+' '+u,track:${JSON.stringify('show/'+slug)}},e.currentTarget)});})();</script>
 </body></html>
 `;
   fs.writeFileSync(path.join(OUT,slug+'.html'),html)}
