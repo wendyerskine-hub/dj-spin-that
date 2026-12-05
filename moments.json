@@ -1828,6 +1828,38 @@
    "url": "https://x.com/nookkerclashh/status/2129218499604320572",
    "credit": "@nookkerclashh on X · Pied Piper",
    "found": "2026-12-05"
+  },
+  {
+   "show": "2026-0480-buenos-aires-n2",
+   "moment": "hobi-mic-drop-intro",
+   "url": "https://www.youtube.com/shorts/03E_vhbju9Q",
+   "credit": "YouTube fancam · MIC Drop",
+   "found": "2026-12-05",
+   "check": true
+  },
+  {
+   "show": "2026-0480-buenos-aires-n2",
+   "moment": "who-says-dj-spin-that",
+   "url": "https://www.youtube.com/watch?v=fVZUhu4t5_o",
+   "credit": "YouTube fancam · Surprise song: Epilogue: Young Forever",
+   "found": "2026-12-05",
+   "check": true
+  },
+  {
+   "show": "2026-0470-buenos-aires-n1",
+   "moment": "dynamite-dance-break",
+   "url": "https://www.youtube.com/watch?v=UijQ_w9m4Wg",
+   "credit": "YouTube fancam · Dynamite dance break",
+   "found": "2026-12-05",
+   "check": true
+  },
+  {
+   "show": "2026-0460-santiago-n3",
+   "moment": "butter-trio",
+   "url": "https://www.youtube.com/shorts/rox7Ma_ifbA",
+   "credit": "YouTube fancam · Butter",
+   "found": "2026-12-05",
+   "check": true
   }
  ],
  "featured": [],
@@ -1916,7 +1948,11 @@
   "2026-0520-sao-paulo-n3": "2026-12-04",
   "2026-0510-sao-paulo-n2": "2026-12-04",
   "2026-0500-sao-paulo-n1": "2026-12-04",
-  "2026-0490-buenos-aires-n3": "2026-12-04"
+  "2026-0490-buenos-aires-n3": "2026-12-04",
+  "2026-0570-bangkok-n2": "2026-12-05",
+  "2026-0480-buenos-aires-n2": "2026-12-05",
+  "2026-0470-buenos-aires-n1": "2026-12-05",
+  "2026-0460-santiago-n3": "2026-12-05"
  },
  "about_rejected": "rejected: clips the owner reviewed and removed. Never add these again (same show + moment + url).",
  "rejected": [
