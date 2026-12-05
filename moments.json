@@ -1736,112 +1736,70 @@
    "moment": "bday-jungkook",
    "url": "https://www.youtube.com/watch?v=J4uX-6i1LHk",
    "credit": "YouTube fancam · Happy Birthday Jung Kook",
-   "found": "2026-12-04",
-   "check": true
+   "found": "2026-12-04"
   },
   {
    "show": "2026-0440-santiago-n1",
    "moment": "bday-jimin",
    "url": "https://x.com/PamelaVilches8/status/2110911834534617466",
    "credit": "@PamelaVilches8 on X · Save Me + birthday",
-   "found": "2026-12-04",
-   "check": true
-  },
-  {
-   "show": "2026-0560-bangkok-n1",
-   "moment": "bday-jin",
-   "url": "https://www.youtube.com/shorts/PfLP8LSfpos",
-   "credit": "@btssweemeow on YouTube · Butter, Jin's birthday",
-   "found": "2026-12-04",
-   "check": true
+   "found": "2026-12-04"
   },
   {
    "show": "2026-0560-bangkok-n1",
    "moment": "butter-trio",
    "url": "https://www.youtube.com/shorts/PfLP8LSfpos",
    "credit": "@btssweemeow on YouTube · Butter",
-   "found": "2026-12-04",
-   "check": true
+   "found": "2026-12-04"
   },
   {
    "show": "2026-0540-kaohsiung-n2",
    "moment": "first-sea",
    "url": "https://www.youtube.com/shorts/rclyx05X0To",
    "credit": "YouTube fancam · Sea",
-   "found": "2026-12-04",
-   "check": true
+   "found": "2026-12-04"
   },
   {
    "show": "2026-0540-kaohsiung-n2",
    "moment": "who-says-dj-spin-that",
    "url": "https://www.youtube.com/shorts/rclyx05X0To",
    "credit": "YouTube fancam · Surprise song: Sea",
-   "found": "2026-12-04",
-   "check": true
-  },
-  {
-   "show": "2026-0550-kaohsiung-n3",
-   "moment": "first-embarrassed",
-   "url": "https://www.youtube.com/watch?v=fiT-hOxr_38",
-   "credit": "YouTube fancam · Embarrassed + Boy With Luv",
-   "found": "2026-12-04",
-   "check": true
+   "found": "2026-12-04"
   },
   {
    "show": "2026-0550-kaohsiung-n3",
    "moment": "dynamite-dance-break",
    "url": "https://www.youtube.com/watch?v=tJ2dWUkc810",
    "credit": "YouTube fancam · Dynamite (4K)",
-   "found": "2026-12-04",
-   "check": true
+   "found": "2026-12-04"
   },
   {
    "show": "2026-0550-kaohsiung-n3",
    "moment": "into-the-sun-adlibs",
    "url": "https://www.youtube.com/watch?v=Tg8L6G03GBo",
    "credit": "YouTube fancam · Into the Sun (4K)",
-   "found": "2026-12-04",
-   "check": true
+   "found": "2026-12-04"
   },
   {
    "show": "2026-0380-los-angeles-n4",
    "moment": "who-says-dj-spin-that",
    "url": "https://www.youtube.com/watch?v=zep_asK1h6s",
    "credit": "YouTube fancam · Surprise song: Whalien 52",
-   "found": "2026-12-04",
-   "check": true
+   "found": "2026-12-04"
   },
   {
    "show": "2026-0550-kaohsiung-n3",
    "moment": "butter-trio",
    "url": "https://www.youtube.com/watch?v=Kun9DV3C00s",
    "credit": "YouTube fancam · Butter (4K)",
-   "found": "2026-12-04",
-   "check": true
-  },
-  {
-   "show": "2026-0530-kaohsiung-n1",
-   "moment": "swim-wave",
-   "url": "https://www.youtube.com/watch?v=-X7aGjmePCE",
-   "credit": "YouTube fancam · SWIM (in a 5-song clip)",
-   "found": "2026-12-04",
-   "check": true
-  },
-  {
-   "show": "2026-0500-sao-paulo-n1",
-   "moment": "into-the-sun-adlibs",
-   "url": "https://www.youtube.com/watch?v=Z9xj6FC81nM",
-   "credit": "YouTube fancam · Please / Into the Sun",
-   "found": "2026-12-04",
-   "check": true
+   "found": "2026-12-04"
   },
   {
    "show": "2026-0490-buenos-aires-n3",
    "moment": "dynamite-dance-break",
    "url": "https://www.youtube.com/watch?v=SbPq0JWClbo",
    "credit": "YouTube fancam · Dynamite & Body to Body",
-   "found": "2026-12-04",
-   "check": true
+   "found": "2026-12-04"
   },
   {
    "show": "2026-0560-bangkok-n1",
@@ -1959,5 +1917,28 @@
   "2026-0510-sao-paulo-n2": "2026-12-04",
   "2026-0500-sao-paulo-n1": "2026-12-04",
   "2026-0490-buenos-aires-n3": "2026-12-04"
- }
+ },
+ "about_rejected": "rejected: clips the owner reviewed and removed. Never add these again (same show + moment + url).",
+ "rejected": [
+  {
+   "show": "2026-0560-bangkok-n1",
+   "moment": "bday-jin",
+   "url": "https://www.youtube.com/shorts/PfLP8LSfpos"
+  },
+  {
+   "show": "2026-0550-kaohsiung-n3",
+   "moment": "first-embarrassed",
+   "url": "https://www.youtube.com/watch?v=fiT-hOxr_38"
+  },
+  {
+   "show": "2026-0530-kaohsiung-n1",
+   "moment": "swim-wave",
+   "url": "https://www.youtube.com/watch?v=-X7aGjmePCE"
+  },
+  {
+   "show": "2026-0500-sao-paulo-n1",
+   "moment": "into-the-sun-adlibs",
+   "url": "https://www.youtube.com/watch?v=Z9xj6FC81nM"
+  }
+ ]
 }
