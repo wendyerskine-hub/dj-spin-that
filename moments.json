@@ -19,6 +19,14 @@
    "act": "Act 1"
   },
   {
+   "id": "run-bts-choreo",
+   "label": "Run BTS choreo",
+   "song": "Run BTS (remix)",
+   "note": "The classic Run BTS dance, all seven together",
+   "q": "Run BTS",
+   "act": "Act 1"
+  },
+  {
    "id": "swim-wave",
    "label": "The SWIM wave",
    "song": "SWIM into Merry Go Round",
@@ -1840,6 +1848,13 @@
    "moment": "fireworks-finale",
    "url": "https://www.instagram.com/reel/DgjrmcCzE8q/",
    "credit": "Instagram fancam · Fireworks",
+   "found": "2026-12-05"
+  },
+  {
+   "show": "2026-0570-bangkok-n2",
+   "moment": "run-bts-choreo",
+   "url": "https://www.threads.com/@kookssquatleader/post/DgkeggOlXHm",
+   "credit": "@kookssquatleader on Threads · Run BTS",
    "found": "2026-12-05"
   }
  ],
