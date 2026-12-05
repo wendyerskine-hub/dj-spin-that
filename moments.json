@@ -1818,6 +1818,22 @@
    "credit": "YouTube fancam · SWIM (in a 5-song clip)",
    "found": "2026-12-04",
    "check": true
+  },
+  {
+   "show": "2026-0500-sao-paulo-n1",
+   "moment": "into-the-sun-adlibs",
+   "url": "https://www.youtube.com/watch?v=Z9xj6FC81nM",
+   "credit": "YouTube fancam · Please / Into the Sun",
+   "found": "2026-12-04",
+   "check": true
+  },
+  {
+   "show": "2026-0490-buenos-aires-n3",
+   "moment": "dynamite-dance-break",
+   "url": "https://www.youtube.com/watch?v=SbPq0JWClbo",
+   "credit": "YouTube fancam · Dynamite & Body to Body",
+   "found": "2026-12-04",
+   "check": true
   }
  ],
  "featured": [],
@@ -1893,6 +1909,10 @@
   "2026-0560-bangkok-n1": "2026-12-04",
   "2026-0550-kaohsiung-n3": "2026-12-04",
   "2026-0540-kaohsiung-n2": "2026-12-04",
-  "2026-0530-kaohsiung-n1": "2026-12-04"
+  "2026-0530-kaohsiung-n1": "2026-12-04",
+  "2026-0520-sao-paulo-n3": "2026-12-04",
+  "2026-0510-sao-paulo-n2": "2026-12-04",
+  "2026-0500-sao-paulo-n1": "2026-12-04",
+  "2026-0490-buenos-aires-n3": "2026-12-04"
  }
 }
