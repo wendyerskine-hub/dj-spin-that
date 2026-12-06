@@ -1849,9 +1849,30 @@
    "date": "2026-12-06",
    "disputed": false,
    "night": "Night 3",
+   "notes": {
+    "24/7=Heaven": "Its first appearance as a surprise song on the ARIRANG tour, on the closing night in Bangkok.",
+    "So What": "Its fourth play on the ARIRANG tour, after Mexico City Night 1, Paris Night 2 and Bogotá Night 1."
+   },
    "order": 580,
-   "songs": [],
-   "status": "upcoming",
+   "songs": [
+    {
+     "album": "Dark & Wild",
+     "title": "24/7=Heaven",
+     "unit": "OT7",
+     "year": 2014
+    },
+    {
+     "album": "Love Yourself: Answer",
+     "title": "So What",
+     "unit": "OT7",
+     "year": 2018
+    }
+   ],
+   "sources": [
+    "Reported by the site owner (Dec 6, 2026)",
+    "Fan tracker report on social media"
+   ],
+   "status": "played",
    "tentative": false,
    "venue": "Rajamangala National Stadium",
    "id": "2026-0580-bangkok-n3"
