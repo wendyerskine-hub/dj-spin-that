@@ -1860,6 +1860,38 @@
    "credit": "YouTube fancam · Butter",
    "found": "2026-12-05",
    "check": true
+  },
+  {
+   "show": "2026-0560-bangkok-n1",
+   "moment": "bday-jin",
+   "url": "https://www.youtube.com/shorts/K9dDUohoGMc",
+   "credit": "YouTube fancam · Jin's birthday celebration",
+   "found": "2026-12-05",
+   "check": true
+  },
+  {
+   "show": "2026-0450-santiago-n2",
+   "moment": "dynamite-dance-break",
+   "url": "https://www.youtube.com/watch?v=DZgD6GBepck",
+   "credit": "YouTube fancam · Dynamite",
+   "found": "2026-12-05",
+   "check": true
+  },
+  {
+   "show": "2026-0450-santiago-n2",
+   "moment": "first-heartbeat",
+   "url": "https://www.youtube.com/watch?v=mZkeQZo5xOI",
+   "credit": "YouTube fancam · Heartbeat live debut",
+   "found": "2026-12-05",
+   "check": true
+  },
+  {
+   "show": "2026-0440-santiago-n1",
+   "moment": "bday-jimin",
+   "url": "https://www.youtube.com/watch?v=fvd6UoO1kVw",
+   "credit": "YouTube fancam · Jimin's birthday celebration",
+   "found": "2026-12-05",
+   "check": true
   }
  ],
  "featured": [],
@@ -1937,11 +1969,20 @@
    "label": "Tech issues → bonus 3rd surprise song",
    "note": "The big screens kept cutting out, so Jimin kept ARMY entertained while the crew worked on it. Then Yoongi told everyone that since the screens weren't working well, BTS would give them three surprise songs: Pied Piper (with Yoongi's cute wave), Whalien 52 and Anpanman",
    "q": "Anpanman Bangkok"
+  },
+  {
+   "id": "first-heartbeat",
+   "show": "2026-0450-santiago-n2",
+   "kind": "first",
+   "emoji": "✨",
+   "label": "Heartbeat live debut",
+   "note": "First time BTS ever performed Heartbeat (BTS World OST) live, as a surprise song",
+   "q": "Heartbeat"
   }
  ],
  "about_searched": "fancamSearched: show id -> date the daily fancam finder last searched that show. Shows not listed still need a backfill search.",
  "fancamSearched": {
-  "2026-0560-bangkok-n1": "2026-12-04",
+  "2026-0560-bangkok-n1": "2026-12-05",
   "2026-0550-kaohsiung-n3": "2026-12-04",
   "2026-0540-kaohsiung-n2": "2026-12-04",
   "2026-0530-kaohsiung-n1": "2026-12-04",
@@ -1952,7 +1993,9 @@
   "2026-0570-bangkok-n2": "2026-12-05",
   "2026-0480-buenos-aires-n2": "2026-12-05",
   "2026-0470-buenos-aires-n1": "2026-12-05",
-  "2026-0460-santiago-n3": "2026-12-05"
+  "2026-0460-santiago-n3": "2026-12-05",
+  "2026-0450-santiago-n2": "2026-12-05",
+  "2026-0440-santiago-n1": "2026-12-05"
  },
  "about_rejected": "rejected: clips the owner reviewed and removed. Never add these again (same show + moment + url).",
  "rejected": [
