@@ -34,7 +34,7 @@ header{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-be
 @media(max-width:800px){.stage{grid-template-columns:minmax(0,1fr)}}
 .phone{position:relative;aspect-ratio:3/4;width:100%;max-height:74vh;margin:0 auto;border-radius:26px;overflow:hidden;background:#000;border:6px solid #241935;box-shadow:0 30px 80px rgba(0,0,0,.55),0 0 0 1px var(--line)}
 @media(max-width:800px){
-  .info{display:contents}
+  .stage .info{display:contents}
   .stage h1{order:1}.stage .lead{order:2}.stage .phone{order:3;width:min(100%,calc(46vh*3/4));max-height:none}
   .stage .controls{order:4}.stage .bar{order:5}.stage .status{order:6}.stage .words{order:7}.stage .cta{order:8}.stage .credits{order:9}
   .stage{gap:14px}
