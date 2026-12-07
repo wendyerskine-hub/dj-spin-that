@@ -15,6 +15,7 @@
 /* Kid-friendly card maker for an iPad: huge buttons, three steps, card flips, friend scans a QR to keep it. */
 :root{--bg:#120a20;--ink:#fff;--muted:#d6c8f5;--violet:#a855f7;--red:#ff2a4b;--line:rgba(255,255,255,.18);color-scheme:dark}
 *{box-sizing:border-box}
+[hidden]{display:none!important} /* main{display:grid} would otherwise keep hidden sections on screen */
 body{margin:0;min-height:100vh;background:radial-gradient(70% 50% at 0% 0%,rgba(255,42,75,.30),transparent 70%),radial-gradient(70% 50% at 100% 100%,rgba(168,85,247,.35),transparent 70%),var(--bg);color:var(--ink);font-family:Outfit,system-ui,sans-serif}
 main{max-width:980px;margin:0 auto;padding-block:24px 60px;padding-left:max(18px,env(safe-area-inset-left,0px));padding-right:max(18px,env(safe-area-inset-right,0px));display:grid;gap:22px}
 h1{margin:0;font-family:'Barlow Condensed',sans-serif;font-weight:900;font-size:clamp(40px,7vw,64px);line-height:.95;text-transform:uppercase}
