@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-05",
+ "updated": "2026-12-07",
  "about": "Moments to watch for at every ARIRANG show, in concert order (live moments and all-night ones last). Moments with top: true show on every show; the rest sit under More moments. Moments with special: true (fireworks) only show in a show's Only at this show card, when that show has a clip for them. Add a clip to clips: show = the show id from shows.json, moment = a moment id below, url = link to the fan's own post, credit = their handle, first = true if it happened for the first time at that show. check = true marks a new find the owner hasn't looked at yet.",
  "moments": [
   {
@@ -1892,6 +1892,62 @@
    "credit": "YouTube fancam · Jimin's birthday celebration",
    "found": "2026-12-05",
    "check": true
+  },
+  {
+   "show": "2026-0570-bangkok-n2",
+   "moment": "who-says-dj-spin-that",
+   "url": "https://www.youtube.com/watch?v=aiFvZ12mG80",
+   "credit": "YouTube fancam · Surprise song: Pied Piper (4K)",
+   "found": "2026-12-07",
+   "check": true
+  },
+  {
+   "show": "2026-0570-bangkok-n2",
+   "moment": "bonus-anpanman",
+   "url": "https://www.youtube.com/shorts/WOU_E4SM-1M",
+   "credit": "YouTube Shorts fancam · Jungkook apologizes for the screen error",
+   "found": "2026-12-07",
+   "check": true
+  },
+  {
+   "show": "2026-0430-lima-n3",
+   "moment": "first-house-of-cards",
+   "url": "https://www.youtube.com/watch?v=TFzNpi31W2g",
+   "credit": "YouTube fancam · House of Cards (+ UGH!)",
+   "found": "2026-12-07",
+   "check": true
+  },
+  {
+   "show": "2026-0430-lima-n3",
+   "moment": "dynamite-dance-break",
+   "url": "https://www.youtube.com/watch?v=VUsnhDV8HSY",
+   "credit": "YouTube fancam · Dynamite",
+   "found": "2026-12-07",
+   "check": true
+  },
+  {
+   "show": "2026-0430-lima-n3",
+   "moment": "butter-trio",
+   "url": "https://www.youtube.com/watch?v=MMPIi8zHrys",
+   "credit": "YouTube fancam · Butter + Dynamite",
+   "found": "2026-12-07",
+   "check": true
+  },
+  {
+   "show": "2026-0420-lima-n2",
+   "moment": "who-says-dj-spin-that",
+   "url": "https://www.youtube.com/watch?v=lFklIKdEF4E",
+   "credit": "YouTube fancam · Surprise songs: Paldogangsan + We Are Bulletproof: The Eternal",
+   "found": "2026-12-07",
+   "check": true
+  },
+  {
+   "show": "2026-0420-lima-n2",
+   "moment": "butter-trio",
+   "url": "https://www.youtube.com/watch?v=nSJxKZf3fRQ",
+   "credit": "YouTube fancam · Butter",
+   "found": "2026-12-07",
+   "check": true
   }
  ],
  "featured": [],
@@ -1978,6 +2034,24 @@
    "label": "Heartbeat live debut",
    "note": "First time BTS ever performed Heartbeat (BTS World OST) live, as a surprise song",
    "q": "Heartbeat"
+  },
+  {
+   "id": "first-house-of-cards",
+   "show": "2026-0430-lima-n3",
+   "kind": "first",
+   "emoji": "✨",
+   "label": "House of Cards returns",
+   "note": "Vocal line surprise song, its first performance since 2016",
+   "q": "House of Cards"
+  },
+  {
+   "id": "first-247-heaven",
+   "show": "2026-0580-bangkok-n3",
+   "kind": "first",
+   "emoji": "✨",
+   "label": "24/7=Heaven tour debut",
+   "note": "First time on the ARIRANG tour, as a surprise song on the closing night in Bangkok",
+   "q": "24/7=Heaven"
   }
  ],
  "about_searched": "fancamSearched: show id -> date the daily fancam finder last searched that show. Shows not listed still need a backfill search.",
@@ -1990,12 +2064,15 @@
   "2026-0510-sao-paulo-n2": "2026-12-04",
   "2026-0500-sao-paulo-n1": "2026-12-04",
   "2026-0490-buenos-aires-n3": "2026-12-04",
-  "2026-0570-bangkok-n2": "2026-12-05",
+  "2026-0570-bangkok-n2": "2026-12-07",
   "2026-0480-buenos-aires-n2": "2026-12-05",
   "2026-0470-buenos-aires-n1": "2026-12-05",
   "2026-0460-santiago-n3": "2026-12-05",
   "2026-0450-santiago-n2": "2026-12-05",
-  "2026-0440-santiago-n1": "2026-12-05"
+  "2026-0440-santiago-n1": "2026-12-05",
+  "2026-0580-bangkok-n3": "2026-12-07",
+  "2026-0430-lima-n3": "2026-12-07",
+  "2026-0420-lima-n2": "2026-12-07"
  },
  "about_rejected": "rejected: clips the owner reviewed and removed. Never add these again (same show + moment + url).",
  "rejected": [
