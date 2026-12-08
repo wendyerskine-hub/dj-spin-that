@@ -1834,120 +1834,77 @@
    "moment": "hobi-mic-drop-intro",
    "url": "https://www.youtube.com/shorts/03E_vhbju9Q",
    "credit": "YouTube fancam · MIC Drop",
-   "found": "2026-12-05",
-   "check": true
-  },
-  {
-   "show": "2026-0480-buenos-aires-n2",
-   "moment": "who-says-dj-spin-that",
-   "url": "https://www.youtube.com/watch?v=fVZUhu4t5_o",
-   "credit": "YouTube fancam · Surprise song: Epilogue: Young Forever",
-   "found": "2026-12-05",
-   "check": true
+   "found": "2026-12-05"
   },
   {
    "show": "2026-0470-buenos-aires-n1",
    "moment": "dynamite-dance-break",
    "url": "https://www.youtube.com/watch?v=UijQ_w9m4Wg",
    "credit": "YouTube fancam · Dynamite dance break",
-   "found": "2026-12-05",
-   "check": true
+   "found": "2026-12-05"
   },
   {
    "show": "2026-0460-santiago-n3",
    "moment": "butter-trio",
    "url": "https://www.youtube.com/shorts/rox7Ma_ifbA",
    "credit": "YouTube fancam · Butter",
-   "found": "2026-12-05",
-   "check": true
+   "found": "2026-12-05"
   },
   {
    "show": "2026-0560-bangkok-n1",
    "moment": "bday-jin",
    "url": "https://www.youtube.com/shorts/K9dDUohoGMc",
    "credit": "YouTube fancam · Jin's birthday celebration",
-   "found": "2026-12-05",
-   "check": true
+   "found": "2026-12-05"
   },
   {
    "show": "2026-0450-santiago-n2",
    "moment": "dynamite-dance-break",
    "url": "https://www.youtube.com/watch?v=DZgD6GBepck",
    "credit": "YouTube fancam · Dynamite",
-   "found": "2026-12-05",
-   "check": true
-  },
-  {
-   "show": "2026-0450-santiago-n2",
-   "moment": "first-heartbeat",
-   "url": "https://www.youtube.com/watch?v=mZkeQZo5xOI",
-   "credit": "YouTube fancam · Heartbeat live debut",
-   "found": "2026-12-05",
-   "check": true
+   "found": "2026-12-05"
   },
   {
    "show": "2026-0440-santiago-n1",
    "moment": "bday-jimin",
    "url": "https://www.youtube.com/watch?v=fvd6UoO1kVw",
    "credit": "YouTube fancam · Jimin's birthday celebration",
-   "found": "2026-12-05",
-   "check": true
+   "found": "2026-12-05"
   },
   {
    "show": "2026-0570-bangkok-n2",
    "moment": "who-says-dj-spin-that",
    "url": "https://www.youtube.com/watch?v=aiFvZ12mG80",
    "credit": "YouTube fancam · Surprise song: Pied Piper (4K)",
-   "found": "2026-12-07",
-   "check": true
+   "found": "2026-12-07"
   },
   {
    "show": "2026-0570-bangkok-n2",
    "moment": "bonus-anpanman",
    "url": "https://www.youtube.com/shorts/WOU_E4SM-1M",
    "credit": "YouTube Shorts fancam · Jungkook apologizes for the screen error",
-   "found": "2026-12-07",
-   "check": true
+   "found": "2026-12-07"
   },
   {
    "show": "2026-0430-lima-n3",
    "moment": "first-house-of-cards",
    "url": "https://www.youtube.com/watch?v=TFzNpi31W2g",
    "credit": "YouTube fancam · House of Cards (+ UGH!)",
-   "found": "2026-12-07",
-   "check": true
+   "found": "2026-12-07"
   },
   {
    "show": "2026-0430-lima-n3",
    "moment": "dynamite-dance-break",
    "url": "https://www.youtube.com/watch?v=VUsnhDV8HSY",
    "credit": "YouTube fancam · Dynamite",
-   "found": "2026-12-07",
-   "check": true
-  },
-  {
-   "show": "2026-0430-lima-n3",
-   "moment": "butter-trio",
-   "url": "https://www.youtube.com/watch?v=MMPIi8zHrys",
-   "credit": "YouTube fancam · Butter + Dynamite",
-   "found": "2026-12-07",
-   "check": true
-  },
-  {
-   "show": "2026-0420-lima-n2",
-   "moment": "who-says-dj-spin-that",
-   "url": "https://www.youtube.com/watch?v=lFklIKdEF4E",
-   "credit": "YouTube fancam · Surprise songs: Paldogangsan + We Are Bulletproof: The Eternal",
-   "found": "2026-12-07",
-   "check": true
+   "found": "2026-12-07"
   },
   {
    "show": "2026-0420-lima-n2",
    "moment": "butter-trio",
    "url": "https://www.youtube.com/watch?v=nSJxKZf3fRQ",
    "credit": "YouTube fancam · Butter",
-   "found": "2026-12-07",
-   "check": true
+   "found": "2026-12-07"
   }
  ],
  "featured": [],
@@ -2095,6 +2052,26 @@
    "show": "2026-0500-sao-paulo-n1",
    "moment": "into-the-sun-adlibs",
    "url": "https://www.youtube.com/watch?v=Z9xj6FC81nM"
+  },
+  {
+   "show": "2026-0480-buenos-aires-n2",
+   "moment": "who-says-dj-spin-that",
+   "url": "https://www.youtube.com/watch?v=fVZUhu4t5_o"
+  },
+  {
+   "show": "2026-0450-santiago-n2",
+   "moment": "first-heartbeat",
+   "url": "https://www.youtube.com/watch?v=mZkeQZo5xOI"
+  },
+  {
+   "show": "2026-0430-lima-n3",
+   "moment": "butter-trio",
+   "url": "https://www.youtube.com/watch?v=MMPIi8zHrys"
+  },
+  {
+   "show": "2026-0420-lima-n2",
+   "moment": "who-says-dj-spin-that",
+   "url": "https://www.youtube.com/watch?v=lFklIKdEF4E"
   }
  ]
 }
