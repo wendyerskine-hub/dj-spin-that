@@ -2208,7 +2208,7 @@ html[data-bday] .v2xf{background:linear-gradient(90deg,#ff2a4b,var(--bd) 50%,#a8
 </main>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
-<script src="share-card.js?v=1"></script>
+<script src="share-card.js?v=3"></script>
 <script>
 /* ---------- Tour data: loaded live from the shared database ("shows" collection) ---------- */
 let SONGS={}, SHOWS=[], UPCOMING=[], ALL=[];
@@ -2471,7 +2471,7 @@ function renderCity(){
   $("#cityResult").innerHTML=head+cards.map(c=>c.html).join("")+fancamBox(show)+`<div class="share-row"><button class="btn card-btn" type="button" id="cardShow">📸 I was there: save my card</button><button class="btn ghost" type="button" id="shareShow">Share this show</button><span class="msg" aria-live="polite"></span></div>`;
   $("#shareShow").addEventListener("click",e=>shareShow(show,e.currentTarget));
   $("#cardShow").addEventListener("click",e=>{if(!window.DJCard)return;const n=show.night.replace(" (FESTA)",""),sl=showSlug(show);
-    DJCard.share({kicker:"BTS ARIRANG Tour · "+showDate(show),headline:"I was at "+show.city+"\n"+n,sub:show.venue||"",label:"The DJ spun",lines:show.songTitles,
+    DJCard.share({allowPhoto:true,kicker:"BTS ARIRANG Tour · "+showDate(show),headline:"I was at "+show.city+"\n"+n,sub:show.venue||"",label:"The DJ spun",lines:show.songTitles,
       cta:"What did YOUR night get? 👇",url:"djspinthat.net/#"+sl,file:"dj-spin-that-"+sl,text:`${show.city} ${n}: ${show.songTitles.join(" × ")} 🎧 ${showShareUrl(show)}`,track:"show/"+sl},e.currentTarget)});
   cards.forEach(c=>drawQR(document.getElementById(c.id),c.url,96));
 }

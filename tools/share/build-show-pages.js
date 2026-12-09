@@ -49,7 +49,7 @@ const HEAD=(title,desc,url,img,extra='')=>`<!doctype html><html lang="en"><head>
 <meta property="og:image" content="${img}"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="${esc(title)}"><meta name="twitter:description" content="${esc(desc)}"><meta name="twitter:image" content="${img}">
 <link rel="icon" href="/og-card.png">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;800&family=JetBrains+Mono:wght@600&family=Geist:wght@400;600;700&family=Black+Han+Sans&display=swap">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;800&family=JetBrains+Mono:wght@600&family=Geist:wght@400;600;700;800&family=Geist+Mono:wght@600&family=Black+Han+Sans&display=swap">
 <script data-goatcounter="https://djspinthat.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 <style>${CSS}.brand{font-family:"Black Han Sans","Geist",sans-serif!important;font-weight:400!important;display:inline-flex;flex-direction:column;gap:4px;line-height:1}.brand::after{content:"";display:block;height:3px;border-radius:2px;background:linear-gradient(90deg,#ff2a4b,#ff63a9 50%,#a855f7)}body{font-family:"Geist",system-ui,sans-serif!important;font-size:17px}h1{font-family:"Black Han Sans","Geist",sans-serif!important;font-weight:400!important}.song h2{font-family:"Black Han Sans","Geist",sans-serif!important;font-weight:400!important}.song,.list a,.list span.up{border-radius:14px}.btn{border-radius:10px!important}.btn.main{background:#ff5c7f!important;color:#1a0b14!important}</style>${extra}</head><body><main>
 <a class="brand" href="/"><span class="r">DJ Spin</span> <span class="p">That</span></a>`;
@@ -92,10 +92,10 @@ ${s.disputed?'<p class="warn">Reported live by ARMY at the show. We mark it conf
 <section><h3>More from the tour</h3><div class="row"><a class="btn" href="/remix.html">Remix the ARIRANG set</a><a class="btn" href="/#spin">Spin a surprise song</a><a class="btn" href="/moments.html">Scrapbook</a></div></section>
 <nav class="pn" aria-label="Other nights">${prev?`<a href="/s/${prev._slug}.html">← ${esc(prev.city)} ${esc(nightLabel(prev))}</a>`:'<span></span>'}<a href="/s/">All nights</a>${next?`<a href="/s/${next._slug}.html">${esc(next.city)} ${esc(nightLabel(next))} →</a>`:'<span></span>'}</nav>
 ${FOOT}
-<script src="/share-card.js?v=2"></script>
+<script src="/share-card.js?v=3"></script>
 <script>(function(){var u=${JSON.stringify(url)},t=${JSON.stringify(`${s.city} ${night}: ${pair} 🎧`)};
 document.getElementById('share').addEventListener('click',function(){if(navigator.share)navigator.share({title:'DJ Spin That',text:t,url:u}).catch(function(){});else if(navigator.clipboard)navigator.clipboard.writeText(u).then(function(){document.getElementById('share').textContent='Link copied'});});
-document.getElementById('card').addEventListener('click',function(e){if(!window.DJCard)return;DJCard.share({kicker:${JSON.stringify('BTS ARIRANG Tour · '+fmt(s.date))},headline:${JSON.stringify('I was at '+s.city+'\n'+night)},sub:${JSON.stringify(s.venue||'')},label:'The DJ spun',lines:${JSON.stringify(titles)},cta:'What did YOUR night get? 👇',url:${JSON.stringify('djspinthat.net/s/'+slug)},file:${JSON.stringify('dj-spin-that-'+slug)},text:t+' '+u,track:${JSON.stringify('show/'+slug)}},e.currentTarget)});})();</script>
+document.getElementById('card').addEventListener('click',function(e){if(!window.DJCard)return;DJCard.share({allowPhoto:true,kicker:${JSON.stringify('BTS ARIRANG Tour · '+fmt(s.date))},headline:${JSON.stringify('I was at '+s.city+'\n'+night)},sub:${JSON.stringify(s.venue||'')},label:'The DJ spun',lines:${JSON.stringify(titles)},cta:'What did YOUR night get? 👇',url:${JSON.stringify('djspinthat.net/s/'+slug)},file:${JSON.stringify('dj-spin-that-'+slug)},text:t+' '+u,track:${JSON.stringify('show/'+slug)}},e.currentTarget)});})();</script>
 </body></html>
 `;
   fs.writeFileSync(path.join(OUT,slug+'.html'),html)}
