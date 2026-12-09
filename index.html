@@ -1883,10 +1883,10 @@ html[data-bday] .v2xf{background:linear-gradient(90deg,#ff2a4b,var(--bd) 50%,#a8
       <p class="pc-hint" id="pcShareHint" aria-live="polite"></p>
       <div class="pc-move" id="pcMove">
         <h4>Make it move</h4>
-        <p class="help">Turn your card into a flip GIF or a short video to post. The front flips over to the back. Put your own photo, GIF or video on the back, or keep the back you see above.</p>
+        <p class="help">Turn your card into a flip GIF or video to post. The front flips over to <b>your own</b> photo, GIF or short video on the back.</p>
         <div class="pc-photo">
-          <label class="btn ghost" id="pcClipPick" for="pcClip">＋ Add your own photo, GIF or video for the back</label><input id="pcClip" type="file" accept="image/*,video/*" hidden>
-          <span class="pc-photo-note">Optional. It stays on your device: nothing is uploaded to this site. Short clips work best (2 to 5 seconds play).</span>
+          <label class="btn ghost" id="pcClipPick" for="pcClip">＋ Add your photo, GIF or video (under 10 seconds)</label><input id="pcClip" type="file" accept="image/*,video/*" hidden>
+          <span class="pc-photo-note">A photo of you and your friends, a GIF, or a video clip under 10 seconds. It stays on your phone: nothing is uploaded or kept on this site.</span>
           <button type="button" class="btn ghost" id="pcClipRemove" hidden>Remove it</button>
         </div>
         <video id="pcClipVid" muted playsinline hidden></video>
@@ -2944,7 +2944,7 @@ function gifAdd(out, ctx, W, H, delayCs) {
 return {Bytes,gifStart,gifAdd}})();
 let pcClip=null; // {kind:"video",el,dur} | {kind:"frames",frames:[{bm,d}],dur} | {kind:"img",el,dur}
 const PCF={front:2,flip:.6};
-const pcBackDur=()=>pcClip?Math.max(2,Math.min(5,pcClip.dur||3)):2;
+const pcBackDur=()=>pcClip?Math.max(2,Math.min(10,pcClip.dur||3)):2;
 const pcShareText=()=>pcPlain()?"My BTS ARIRANG photocard 💜":"My BTS ARIRANG photocard 💜 Make yours at https://djspinthat.net/#freebies";
 function pcClipFrame(t){if(!pcClip)return null;if(pcClip.kind!=="frames")return pcClip.el;
   const fr=pcClip.frames;let x=(t*1000)%(pcClip.dur*1000);for(const f of fr){if(x<f.d)return f.bm;x-=f.d}return fr[fr.length-1].bm}
@@ -3027,18 +3027,18 @@ async function pcLoadClip(f){$("#pcStatus").textContent="Loading…";pcClip=null
     if(f.type.startsWith("video/")){const v=$("#pcClipVid");v.src=URL.createObjectURL(f);v.muted=true;v.playsInline=true;
       await new Promise((ok,no)=>{v.onloadeddata=ok;v.onerror=no;v.load()});pcClip={kind:"video",el:v,dur:v.duration||3}}
     else if(f.type==="image/gif"&&window.ImageDecoder){const dec=new ImageDecoder({data:f.stream(),type:"image/gif"});await dec.tracks.ready;
-      const n=Math.min(dec.tracks.selectedTrack.frameCount,80),frames=[];let dur=0;
+      const n=Math.min(dec.tracks.selectedTrack.frameCount,150),frames=[];let dur=0;
       for(let i=0;i<n;i++){const {image}=await dec.decode({frameIndex:i});const d=Math.max(20,(image.duration||100000)/1000);
         const c=document.createElement("canvas");c.width=image.displayWidth;c.height=image.displayHeight;c.getContext("2d").drawImage(image,0,0);image.close();frames.push({bm:c,d});dur+=d}
       pcClip={kind:"frames",frames,dur:Math.max(.5,dur/1000)}}
     else{const im=new Image();im.src=URL.createObjectURL(f);await im.decode();pcClip={kind:"img",el:im,dur:3}}
     $("#pcClipPick").textContent="Change the back";$("#pcClipRemove").hidden=false;
     const bc=$("#pcBack").getContext("2d");drawClipBack(bc,pcClipFrame(0),pcTheme());
-    $("#pcStatus").innerHTML=f.type==="image/gif"&&!window.ImageDecoder?"Added. On this browser a GIF may not move on the card. A short video always does.":'<span class="ok">Added ✓</span> Now tap Make flip GIF or Make flip video.';
+    const long=pcClip.dur>10.05;$("#pcStatus").innerHTML=long?'<span class="ok">Added ✓</span> It\'s longer than 10 seconds, so the card plays the first 10.':f.type==="image/gif"&&!window.ImageDecoder?"Added. On this browser a GIF may not move on the card. A short video always does.":'<span class="ok">Added ✓</span> Now tap Make flip GIF or Make flip video.';
     track("freebies/photocard-back-"+pcClip.kind)}
   catch(e){pcClip=null;$("#pcStatus").textContent="That file couldn't be opened. Try a photo, a GIF or a short MP4 / MOV video."}}
 $("#pcClip").addEventListener("change",e=>{const f=e.target.files&&e.target.files[0];if(f)pcLoadClip(f);e.target.value=""});
-$("#pcClipRemove").addEventListener("click",()=>{pcClip=null;$("#pcClipRemove").hidden=true;$("#pcClipPick").textContent="＋ Add your own photo, GIF or video for the back";$("#pcStatus").textContent="";drawPc()});
+$("#pcClipRemove").addEventListener("click",()=>{pcClip=null;$("#pcClipRemove").hidden=true;$("#pcClipPick").textContent="＋ Add your photo, GIF or video (under 10 seconds)";$("#pcStatus").textContent="";drawPc()});
 // keep the back preview showing their clip after other changes
 const _drawPc=drawPc;drawPc=async function(){await _drawPc();if(pcClip)drawClipBack($("#pcBack").getContext("2d"),pcClipFrame(0),pcTheme())};
 // share the still card (front + back)
