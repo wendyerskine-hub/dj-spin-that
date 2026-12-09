@@ -1931,7 +1931,7 @@ html[data-bday] .v2xf{background:linear-gradient(90deg,#ff2a4b,var(--bd) 50%,#a8
                 <span class="pc-photo-note">For the back. Skip it to flip to the back you see on the card. It stays on your device: nothing is uploaded or kept on this site.</span>
                 <button type="button" class="btn ghost" id="pcClipRemove" hidden>Remove it</button>
               </div>
-              <video id="pcClipVid" muted playsinline hidden></video>
+              <video id="pcClipVid" muted playsinline preload="auto" aria-hidden="true" style="position:fixed;left:-9999px;top:0;width:2px;height:2px;opacity:0;pointer-events:none"></video>
               <div class="dn-btns">
                 <button class="btn" type="button" id="pcMakeGif">🎞 Make my flip GIF</button>
                 <button class="btn ghost" type="button" id="pcMakeVid">🎬 Make my flip video</button>
@@ -2934,8 +2934,13 @@ $("#pcRemove").addEventListener("click",()=>{pcImg=null;$("#pcAdjust").hidden=tr
   document.querySelectorAll("[data-nudge]").forEach(b=>b.addEventListener("click",()=>{const d=b.dataset.nudge,st=40;
     if(d==="c"){pcPan={x:0,y:0};drawPc();return}nudge(d==="l"?-st:d==="r"?st:0,d==="u"?-st:d==="d"?st:0)}))})();
 $("#pcShow").addEventListener("change",drawPc);$("#pcTheme").addEventListener("change",drawPc);$("#pcStyle").addEventListener("change",()=>{drawPc();track("freebies/photocard-style/"+$("#pcStyle").value)});
-$("#pcDlFront").addEventListener("click",()=>{const sh=pcShow();if(!sh)return;saveCanvas(roundedCopy($("#pcFront")),pcName(sh,"front"));track("freebies/photocard-front/"+showSlug(sh))});
-$("#pcDlBack").addEventListener("click",()=>{const sh=pcShow();if(!sh)return;saveCanvas(roundedCopy($("#pcBack")),pcName(sh,"back"));track("freebies/photocard-back/"+showSlug(sh))});
+// phones: "Save" opens the share sheet with only the picture, so Save Image / Save Video puts it in Photos (a download would land in Files)
+const pcTouch=()=>matchMedia("(hover:none) and (pointer:coarse)").matches;
+function pcCanPhotos(file){try{return!!(pcTouch()&&file&&navigator.canShare&&navigator.canShare({files:[file]}))}catch(e){return false}}
+async function pcSharePhotos(file,hint){try{await navigator.share({files:[file]});if(hint)hint.innerHTML='<span class="ok">Done ✓</span> If you tapped Save Image or Save Video, it\'s in your Photos.';return true}catch(e){if(e&&e.name==="AbortError")return true;return false}}
+async function pcPhotos(canvas,name){const blob=await new Promise(r=>roundedCopy(canvas).toBlob(r,"image/png"));const f=pcFile(blob,name,"image/png");if(!pcCanPhotos(f))return false;const ok=await pcSharePhotos(f,$("#pcShareHint"));if(ok)track("freebies/photocard-photos");return ok}
+$("#pcDlFront").addEventListener("click",async()=>{const sh=pcShow();if(!sh)return;if(await pcPhotos($("#pcFront"),pcName(sh,"front")))return;saveCanvas(roundedCopy($("#pcFront")),pcName(sh,"front"));track("freebies/photocard-front/"+showSlug(sh))});
+$("#pcDlBack").addEventListener("click",async()=>{const sh=pcShow();if(!sh)return;if(await pcPhotos($("#pcBack"),pcName(sh,"back")))return;saveCanvas(roundedCopy($("#pcBack")),pcName(sh,"back"));track("freebies/photocard-back/"+showSlug(sh))});
 $("#pcDlSheet").addEventListener("click",()=>{const sh=pcShow();if(!sh)return;saveCanvas(sheet($("#pcFront")),pcName(sh,"print-fronts"));setTimeout(()=>saveCanvas(sheet($("#pcBack")),pcName(sh,"print-backs")),700);track("freebies/photocard-sheet/"+showSlug(sh))});
 /* ---------- Freebies: make it move (flip GIF / video, share) ---------- */
 const PCGIF=(()=>{
@@ -3053,10 +3058,11 @@ function pcSaveBlob(blob,name){const a=document.createElement("a");a.href=URL.cr
 function pcResult(blob,name,kind){const url=URL.createObjectURL(blob),fig=document.createElement("figure");fig.className="pc-res";
   const type=kind==="gif"?"image/gif":(blob.type||"video/mp4"),file=pcFile(blob,name,type),can=pcCanShare([file]);
   fig.innerHTML=(kind==="gif"?`<img src="${url}" alt="Your flip photocard GIF">`:`<video src="${url}" muted loop playsinline autoplay controls></video>`)+
-   `<figcaption>${kind==="gif"?"DJ Flip It GIF":"DJ Flip It video"} · ${pcSize(blob.size)}</figcaption><div class="dn-btns">${can?'<button type="button" class="btn" data-a="share">📤 Share</button>':""}<button type="button" class="btn ${can?"ghost":""}" data-a="save">⬇ Save</button></div><p class="pc-hint" aria-live="polite"></p>`;
+   `<figcaption>${kind==="gif"?"DJ Flip It GIF":"DJ Flip It video"} · ${pcSize(blob.size)}</figcaption><div class="dn-btns">${can?'<button type="button" class="btn" data-a="share">📤 Share</button>':""}<button type="button" class="btn ${can?"ghost":""}" data-a="save">${pcCanPhotos(file)?"📷 Save to Photos":"⬇ Save"}</button></div><p class="pc-hint" aria-live="polite"></p>`;
   const hint=fig.querySelector(".pc-hint");
   const sh=fig.querySelector('[data-a="share"]');if(sh)sh.onclick=()=>pcShare([file],hint);
-  fig.querySelector('[data-a="save"]').onclick=()=>{pcSaveBlob(blob,name);hint.innerHTML='<span class="ok">Saved ✓</span> Check your Downloads (on iPhone: Files → Downloads).';track("freebies/photocard-save-"+kind)};
+  fig.querySelector('[data-a="save"]').onclick=async()=>{if(pcCanPhotos(file)&&await pcSharePhotos(file,hint)){track("freebies/photocard-photos-"+kind);return}
+    pcSaveBlob(blob,name);hint.innerHTML='<span class="ok">Saved ✓</span> It\'s in your Downloads.';track("freebies/photocard-save-"+kind)};
   const box=$("#pcResults");box.prepend(fig);while(box.children.length>2)box.lastChild.remove()}
 const pcFileName=ext=>{const sh=pcShow();return `${pcPlain()?"":"djspinthat-"}flip-it-${sh?showSlug(sh):"card"}.${ext}`};
 $("#pcMakeGif").addEventListener("click",async()=>{if(pcBusy||!pcShow())return;await drawPc();pcSetBusy(true);
@@ -3131,14 +3137,11 @@ function pcDecodeGif(buf,maxFrames){const b=new Uint8Array(buf);let p=0;const u1
   if(!frames.length)throw new Error("no frames");return frames}
 async function pcLoadClip(f){$("#pcStatus").textContent="Loading…";pcClip=null;
   try{
-    if(f.type.startsWith("video/")){const v=$("#pcClipVid");v.src=URL.createObjectURL(f);v.muted=true;v.playsInline=true;
-      await new Promise((ok,no)=>{v.onloadeddata=ok;v.onerror=no;v.load()});pcClip={kind:"video",el:v,dur:v.duration||3}}
-    else if(f.type==="image/gif"&&window.ImageDecoder){const dec=new ImageDecoder({data:f.stream(),type:"image/gif"});await dec.tracks.ready;
-      const n=Math.min(dec.tracks.selectedTrack.frameCount,150),frames=[];let dur=0;
-      for(let i=0;i<n;i++){const {image}=await dec.decode({frameIndex:i});const d=Math.max(20,(image.duration||100000)/1000);
-        const c=document.createElement("canvas");c.width=image.displayWidth;c.height=image.displayHeight;c.getContext("2d").drawImage(image,0,0);image.close();frames.push({bm:c,d});dur+=d}
-      pcClip={kind:"frames",frames,dur:Math.max(.5,dur/1000)}}
-    else if(f.type==="image/gif"){const frames=pcDecodeGif(await f.arrayBuffer(),150);let dur=0;frames.forEach(x=>dur+=x.d);pcClip=frames.length>1?{kind:"frames",frames,dur:Math.max(.5,dur/1000)}:{kind:"img",el:frames[0].bm,dur:3}}
+    if(f.type.startsWith("video/")||/\.(mov|mp4|m4v|webm)$/i.test(f.name)){const v=$("#pcClipVid");v.muted=true;v.playsInline=true;v.setAttribute("playsinline","");v.preload="auto";v.src=URL.createObjectURL(f);
+      // iPhone/iPad only load a video's pictures once it plays, so play it for a moment (muted), then pause
+      await new Promise((ok,no)=>{let done=false;const fin=()=>{if(!done){done=true;ok()}};v.onloadeddata=fin;v.oncanplay=fin;v.onerror=()=>no(new Error("video"));setTimeout(()=>done||no(new Error("timeout")),15000);v.load();const pp=v.play();if(pp&&pp.catch)pp.catch(()=>{})});
+      v.pause();await pcSeek(v,0);pcClip={kind:"video",el:v,dur:isFinite(v.duration)&&v.duration>0?v.duration:3}}
+    else if(f.type==="image/gif"||/\.gif$/i.test(f.name)){const frames=pcDecodeGif(await f.arrayBuffer(),150);let dur=0;frames.forEach(x=>dur+=x.d);pcClip=frames.length>1?{kind:"frames",frames,dur:Math.max(.5,dur/1000)}:{kind:"img",el:frames[0].bm,dur:3}}
     else{const im=new Image();im.src=URL.createObjectURL(f);await im.decode();pcClip={kind:"img",el:im,dur:3}}
     $("#pcClipPick").textContent="Change the back (photo, GIF or video)";$("#pcClipRemove").hidden=false;
     const bc=$("#pcBack").getContext("2d");drawClipBack(bc,pcClipFrame(0),pcTheme());
@@ -3158,6 +3161,7 @@ $("#pcShareMaker").addEventListener("click",async()=>{const url="https://djspint
   if(navigator.share){try{await navigator.share({title:"DJ Flip It · DJ Spin That",text,url});track("freebies/share-maker");return}catch(e){if(e&&e.name==="AbortError")return}}
   try{await navigator.clipboard.writeText(text+" "+url);hint.innerHTML='<span class="ok">Link copied ✓</span> Paste it in a post or a message.'}catch(e){hint.textContent="Copy this link: "+url}});
 
+if(pcTouch()&&navigator.canShare&&window.File){$("#pcDlFront").textContent="📷 Save front to Photos";$("#pcDlBack").textContent="📷 Save back to Photos"}
 // step 3: still card or flip card
 (()=>{const st=$("#pcKindStill"),fl=$("#pcKindFlip");if(!st)return;
   const pick=flip=>{st.setAttribute("aria-selected",!flip);fl.setAttribute("aria-selected",flip);$("#pcStill").hidden=flip;$("#pcMove").hidden=!flip;track("freebies/kind/"+(flip?"flip":"still"))};
