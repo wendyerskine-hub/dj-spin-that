@@ -456,7 +456,8 @@ button.btn{cursor:pointer;font:inherit}
 .pc-status,.pc-hint{font-size:17px;margin:0;min-height:1em}.pc-status .ok,.pc-hint .ok{color:#7ee2a8;font-weight:700}
 .pc-results{display:grid;gap:16px}.pc-res{margin:0;display:grid;gap:10px;justify-items:start}.pc-res img,.pc-res video{width:min(320px,100%);border-radius:18px}
 .pc-res figcaption{font-size:16px;color:var(--muted)}
-#pcMove .btn,#pcShare,.pc-pick{font-size:17px;min-height:48px;text-transform:none;letter-spacing:normal;font-family:Geist,system-ui,sans-serif;font-weight:700}
+#pcMaker .btn,#pcMaker label.btn{font-size:17px!important;min-height:48px;text-transform:none!important;letter-spacing:normal!important;font-family:Geist,system-ui,sans-serif!important;font-weight:700}
+#pcMaker .help{font-size:17px}#pcMaker .pc-photo-note,#pcMaker .v-note{font-size:16px}
 .pc-photo{display:grid;gap:8px;justify-items:start}
 .pc-pick,.pc-adjust label{cursor:pointer;font-family:var(--f-body);text-transform:none;letter-spacing:0;font-size:15px;font-weight:600}
 .pc-photo-note{font-size:13px;color:var(--muted)}
@@ -1329,6 +1330,7 @@ details.v2filt:not([open])>:not(summary),details.v2fold:not([open])>:not(summary
 .ln-note{font-size:14px;color:var(--v2muted);margin:0}
 @media (max-width:600px){.ln-pick{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}.ln-pick button{justify-content:center;padding:8px 6px;font-size:15px;text-align:center;line-height:1.15}.ln-disc{width:56px;height:56px;font-size:22px}}
 @media (max-width:760px){#disco.station.fit{max-height:none;overflow:visible;overscroll-behavior:auto}}
+#freebies.station.fit{max-height:none;overflow:visible;overscroll-behavior:auto}
 #disco .dc-jump{justify-self:start;width:auto!important;padding:10px 18px;min-height:48px;font-size:16px;text-decoration:none}
 section#stream{grid-column:1/-1;scroll-margin-top:110px}
 @media (max-width:760px){section#stream{scroll-margin-top:96px}}
@@ -1882,8 +1884,8 @@ html[data-bday] .v2xf{background:linear-gradient(90deg,#ff2a4b,var(--bd) 50%,#a8
       </div>
       <p class="pc-hint" id="pcShareHint" aria-live="polite"></p>
       <div class="pc-move" id="pcMove">
-        <h4>Make it move</h4>
-        <p class="help">Turn your card into a flip GIF or video to post. The front flips over to <b>your own</b> photo, GIF or short video on the back.</p>
+        <h4>DJ Flip It 🔄</h4>
+        <p class="help">Make your card flip! The front flips over to <b>your own</b> photo, GIF or short video on the back. Then share it as a GIF or video.</p>
         <div class="pc-photo">
           <label class="btn ghost" id="pcClipPick" for="pcClip">＋ Add your photo, GIF or video (under 10 seconds)</label><input id="pcClip" type="file" accept="image/*,video/*" hidden>
           <span class="pc-photo-note">A photo of you and your friends, a GIF, or a video clip under 10 seconds. It stays on your phone: nothing is uploaded or kept on this site.</span>
@@ -1891,12 +1893,14 @@ html[data-bday] .v2xf{background:linear-gradient(90deg,#ff2a4b,var(--bd) 50%,#a8
         </div>
         <video id="pcClipVid" muted playsinline hidden></video>
         <div class="dn-btns">
-          <button class="btn" type="button" id="pcMakeGif">🎞 Make flip GIF</button>
-          <button class="btn ghost" type="button" id="pcMakeVid">🎬 Make flip video</button>
+          <button class="btn" type="button" id="pcMakeGif">🎞 Flip it: make a GIF</button>
+          <button class="btn ghost" type="button" id="pcMakeVid">🎬 Flip it: make a video</button>
         </div>
         <div class="pc-bar" id="pcBar" hidden><i></i></div>
         <p class="pc-status" id="pcStatus" aria-live="polite"></p>
         <div class="pc-results" id="pcResults"></div>
+        <div class="dn-btns"><button class="btn ghost" type="button" id="pcShareMaker">🔗 Share DJ Flip It with a friend</button></div>
+        <p class="pc-hint" id="pcShareMakerHint" aria-live="polite"></p>
       </div>
       <p class="v-note">Use photos you took yourself or have permission to use, and keep cards free: never sell cards made with official photos. Print sheets are US Letter at 300 dpi: one page of fronts and one page of backs. Print both at 100% size ("Actual size"), not "Fit to page". Want different photos on each card, or to order them printed? See the Canva steps below.</p>
     </div>
@@ -2945,7 +2949,7 @@ return {Bytes,gifStart,gifAdd}})();
 let pcClip=null; // {kind:"video",el,dur} | {kind:"frames",frames:[{bm,d}],dur} | {kind:"img",el,dur}
 const PCF={front:2,flip:.6};
 const pcBackDur=()=>pcClip?Math.max(2,Math.min(10,pcClip.dur||3)):2;
-const pcShareText=()=>pcPlain()?"My BTS ARIRANG photocard 💜":"My BTS ARIRANG photocard 💜 Make yours at https://djspinthat.net/#freebies";
+const pcShareText=()=>pcPlain()?"My BTS ARIRANG photocard 💜":"My BTS ARIRANG photocard 💜 Made with DJ Flip It at https://djspinthat.net/#freebies";
 function pcClipFrame(t){if(!pcClip)return null;if(pcClip.kind!=="frames")return pcClip.el;
   const fr=pcClip.frames;let x=(t*1000)%(pcClip.dur*1000);for(const f of fr){if(x<f.d)return f.bm;x-=f.d}return fr[fr.length-1].bm}
 function drawClipBack(ctx,src,th){pcBg(ctx,th.c);if(!src)return;
@@ -2981,12 +2985,12 @@ function pcSaveBlob(blob,name){const a=document.createElement("a");a.href=URL.cr
 function pcResult(blob,name,kind){const url=URL.createObjectURL(blob),fig=document.createElement("figure");fig.className="pc-res";
   const type=kind==="gif"?"image/gif":(blob.type||"video/mp4"),file=pcFile(blob,name,type),can=pcCanShare([file]);
   fig.innerHTML=(kind==="gif"?`<img src="${url}" alt="Your flip photocard GIF">`:`<video src="${url}" muted loop playsinline autoplay controls></video>`)+
-   `<figcaption>${kind==="gif"?"Flip GIF":"Flip video"} · ${pcSize(blob.size)}</figcaption><div class="dn-btns">${can?'<button type="button" class="btn" data-a="share">📤 Share</button>':""}<button type="button" class="btn ${can?"ghost":""}" data-a="save">⬇ Save</button></div><p class="pc-hint" aria-live="polite"></p>`;
+   `<figcaption>${kind==="gif"?"DJ Flip It GIF":"DJ Flip It video"} · ${pcSize(blob.size)}</figcaption><div class="dn-btns">${can?'<button type="button" class="btn" data-a="share">📤 Share</button>':""}<button type="button" class="btn ${can?"ghost":""}" data-a="save">⬇ Save</button></div><p class="pc-hint" aria-live="polite"></p>`;
   const hint=fig.querySelector(".pc-hint");
   const sh=fig.querySelector('[data-a="share"]');if(sh)sh.onclick=()=>pcShare([file],hint);
   fig.querySelector('[data-a="save"]').onclick=()=>{pcSaveBlob(blob,name);hint.innerHTML='<span class="ok">Saved ✓</span> Check your Downloads (on iPhone: Files → Downloads).';track("freebies/photocard-save-"+kind)};
   const box=$("#pcResults");box.prepend(fig);while(box.children.length>2)box.lastChild.remove()}
-const pcFileName=ext=>{const sh=pcShow();return `${pcPlain()?"":"djspinthat-"}flip-photocard-${sh?showSlug(sh):"card"}.${ext}`};
+const pcFileName=ext=>{const sh=pcShow();return `${pcPlain()?"":"djspinthat-"}flip-it-${sh?showSlug(sh):"card"}.${ext}`};
 $("#pcMakeGif").addEventListener("click",async()=>{if(pcBusy||!pcShow())return;await drawPc();pcSetBusy(true);
   const W=400,H=Math.round(PC_H*400/PC_W),cv=document.createElement("canvas");cv.width=W;cv.height=H;const ctx=cv.getContext("2d",{willReadFrequently:true});
   const backCv=document.createElement("canvas");backCv.width=PC_W;backCv.height=PC_H;
@@ -3003,12 +3007,12 @@ $("#pcMakeGif").addEventListener("click",async()=>{if(pcBusy||!pcShow())return;a
       pcDrawAt(ctx,W,H,f.t,tl,backCv);PCGIF.gifAdd(out,ctx,W,H,f.cs);pcProg((i+1)/frames.length);
       $("#pcStatus").textContent=`Making your GIF… ${Math.round((i+1)/frames.length*100)}%`;if(i%2===0)await new Promise(r=>setTimeout(r,0))}
     out.byte(0x3B);const blob=new Blob([out.out()],{type:"image/gif"});pcResult(blob,pcFileName("gif"),"gif");
-    $("#pcStatus").innerHTML='<span class="ok">Your flip GIF is ready ↓</span>';track("freebies/photocard-gif")}
+    $("#pcStatus").innerHTML='<span class="ok">Your DJ Flip It GIF is ready ↓</span>';track("freebies/photocard-gif")}
   catch(err){$("#pcStatus").textContent="Something went wrong making the GIF. Try a shorter clip."}
   finally{pcSetBusy(false);if(vid){vid.currentTime=0}}});
 function pcMime(){const o=["video/mp4;codecs=avc1.42E01E","video/mp4;codecs=avc1","video/mp4","video/webm;codecs=vp9","video/webm"];return window.MediaRecorder&&MediaRecorder.isTypeSupported?o.find(m=>MediaRecorder.isTypeSupported(m)):null}
 $("#pcMakeVid").addEventListener("click",async()=>{if(pcBusy||!pcShow())return;const mime=pcMime();
-  if(!mime){$("#pcStatus").textContent="This browser can't make videos. Tap Make flip GIF instead.";return}
+  if(!mime){$("#pcStatus").textContent="This browser can't make videos. Tap Flip it: make a GIF instead.";return}
   await drawPc();pcSetBusy(true);const W=PC_W,H=PC_H,cv=document.createElement("canvas");cv.width=W;cv.height=H;const ctx=cv.getContext("2d");
   const backCv=document.createElement("canvas");backCv.width=PC_W;backCv.height=PC_H;const tl=pcTimeline(),total=tl.total+.2;
   const vid=pcClip&&pcClip.kind==="video"?pcClip.el:null;if(vid){vid.pause();await pcSeek(vid,0)}
@@ -3021,7 +3025,42 @@ $("#pcMakeVid").addEventListener("click",async()=>{if(pcBusy||!pcShow())return;c
     pcDrawAt(ctx,W,H,tt,tl,backCv);pcProg(Math.min(1,t/total));if(t>=total)return done();setTimeout(tick,1000/30)};tick()});
   rec.stop();await stopped;const ext=mime.includes("mp4")?"mp4":"webm",blob=new Blob(chunks,{type:mime.split(";")[0]});
   pcResult(blob,pcFileName(ext),"video");pcSetBusy(false);if(vid){vid.pause();vid.currentTime=0}
-  $("#pcStatus").innerHTML='<span class="ok">Your flip video is ready ↓</span>'+(ext==="webm"?" This browser made a WebM, which iPhones can't play. The GIF works everywhere.":"");track("freebies/photocard-video")});
+  $("#pcStatus").innerHTML='<span class="ok">Your DJ Flip It video is ready ↓</span>'+(ext==="webm"?" This browser made a WebM, which iPhones can't play. The GIF works everywhere.":"");track("freebies/photocard-video")});
+// small GIF decoder for browsers without ImageDecoder (iPhone/iPad Safari)
+function pcDecodeGif(buf,maxFrames){const b=new Uint8Array(buf);let p=0;const u16=()=>{const v=b[p]|b[p+1]<<8;p+=2;return v};
+  if(String.fromCharCode(b[0],b[1],b[2])!=="GIF")throw new Error("not a gif");p=6;
+  const W=u16(),H=u16(),f=b[p++];p+=2;let gct=null;if(f&128){const n=3*(1<<((f&7)+1));gct=b.subarray(p,p+n);p+=n}
+  const cv=document.createElement("canvas");cv.width=W;cv.height=H;const cx=cv.getContext("2d");let img=cx.createImageData(W,H);
+  const frames=[];let delay=100,trans=-1,disp=0,prev=null;
+  while(p<b.length&&frames.length<maxFrames){const t=b[p++];
+    if(t===0x3B)break;
+    if(t===0x21){const l=b[p++];if(l===0xF9){p++;const pk=b[p++];disp=pk>>2&7;delay=Math.max(20,u16()*10);const ti=b[p++];trans=pk&1?ti:-1;p++}
+      else while(p<b.length){const n=b[p++];if(!n)break;p+=n}continue}
+    if(t!==0x2C)break;
+    const x=u16(),y=u16(),w=u16(),h=u16(),lf=b[p++];let ct=gct;if(lf&128){const n=3*(1<<((lf&7)+1));ct=b.subarray(p,p+n);p+=n}
+    const inter=lf&64,mcs=b[p++];const data=[];while(p<b.length){const n=b[p++];if(!n)break;data.push(b.subarray(p,p+n));p+=n}
+    let len=0;data.forEach(d=>len+=d.length);const d=new Uint8Array(len);let o=0;data.forEach(s=>{d.set(s,o);o+=s.length});
+    // LZW
+    const out=new Uint8Array(w*h),clear=1<<mcs,eoi=clear+1;let size=mcs+1,mask=(1<<size)-1,next=eoi+1,old=-1,bits=0,acc=0,op=0,ip=0;
+    const pre=new Int16Array(4096),suf=new Uint8Array(4096),stack=new Uint8Array(4097);for(let i=0;i<clear;i++){pre[i]=-1;suf[i]=i}
+    let first=0;
+    while(op<out.length){while(bits<size&&ip<d.length){acc|=d[ip++]<<bits;bits+=8}if(bits<size)break;
+      let code=acc&mask;acc>>>=size;bits-=size;
+      if(code===clear){size=mcs+1;mask=(1<<size)-1;next=eoi+1;old=-1;continue}if(code===eoi)break;
+      let c=code,sp=0;if(old===-1){out[op++]=suf[code];old=code;first=code;continue}
+      if(code>=next){stack[sp++]=first;c=old}
+      while(c>=clear){stack[sp++]=suf[c];c=pre[c]}stack[sp++]=c;first=c;
+      while(sp&&op<out.length)out[op++]=stack[--sp];
+      if(next<4096){pre[next]=old;suf[next]=first;next++;if(next>mask&&size<12){size++;mask=(1<<size)-1}}
+      old=code}
+    if(disp===3)prev=new Uint8ClampedArray(img.data);
+    const px=img.data;const rows=[];if(inter){[[0,8],[4,8],[2,4],[1,2]].forEach(([s,st])=>{for(let r=s;r<h;r+=st)rows.push(r)})}else for(let r=0;r<h;r++)rows.push(r);
+    for(let i=0;i<h;i++){const r=rows[i];for(let k=0;k<w;k++){const ci=out[i*w+k];if(ci===trans||!ct)continue;const X=x+k,Y=y+r;if(X>=W||Y>=H)continue;const q=(Y*W+X)*4;px[q]=ct[ci*3];px[q+1]=ct[ci*3+1];px[q+2]=ct[ci*3+2];px[q+3]=255}}
+    cx.putImageData(img,0,0);const fc=document.createElement("canvas");fc.width=W;fc.height=H;fc.getContext("2d").drawImage(cv,0,0);frames.push({bm:fc,d:delay});
+    if(disp===2){for(let r=y;r<y+h&&r<H;r++)for(let k=x;k<x+w&&k<W;k++){const q=(r*W+k)*4;px[q+3]=0}}
+    else if(disp===3&&prev){img.data.set(prev)}
+    delay=100;trans=-1;disp=0}
+  if(!frames.length)throw new Error("no frames");return frames}
 async function pcLoadClip(f){$("#pcStatus").textContent="Loading…";pcClip=null;
   try{
     if(f.type.startsWith("video/")){const v=$("#pcClipVid");v.src=URL.createObjectURL(f);v.muted=true;v.playsInline=true;
@@ -3031,16 +3070,21 @@ async function pcLoadClip(f){$("#pcStatus").textContent="Loading…";pcClip=null
       for(let i=0;i<n;i++){const {image}=await dec.decode({frameIndex:i});const d=Math.max(20,(image.duration||100000)/1000);
         const c=document.createElement("canvas");c.width=image.displayWidth;c.height=image.displayHeight;c.getContext("2d").drawImage(image,0,0);image.close();frames.push({bm:c,d});dur+=d}
       pcClip={kind:"frames",frames,dur:Math.max(.5,dur/1000)}}
+    else if(f.type==="image/gif"){const frames=pcDecodeGif(await f.arrayBuffer(),150);let dur=0;frames.forEach(x=>dur+=x.d);pcClip=frames.length>1?{kind:"frames",frames,dur:Math.max(.5,dur/1000)}:{kind:"img",el:frames[0].bm,dur:3}}
     else{const im=new Image();im.src=URL.createObjectURL(f);await im.decode();pcClip={kind:"img",el:im,dur:3}}
     $("#pcClipPick").textContent="Change the back";$("#pcClipRemove").hidden=false;
     const bc=$("#pcBack").getContext("2d");drawClipBack(bc,pcClipFrame(0),pcTheme());
-    const long=pcClip.dur>10.05;$("#pcStatus").innerHTML=long?'<span class="ok">Added ✓</span> It\'s longer than 10 seconds, so the card plays the first 10.':f.type==="image/gif"&&!window.ImageDecoder?"Added. On this browser a GIF may not move on the card. A short video always does.":'<span class="ok">Added ✓</span> Now tap Make flip GIF or Make flip video.';
+    const long=pcClip.dur>10.05;$("#pcStatus").innerHTML=long?'<span class="ok">Added ✓</span> It\'s longer than 10 seconds, so the card plays the first 10.':'<span class="ok">Added ✓</span> Now tap Flip it: make a GIF, or Flip it: make a video.';
     track("freebies/photocard-back-"+pcClip.kind)}
   catch(e){pcClip=null;$("#pcStatus").textContent="That file couldn't be opened. Try a photo, a GIF or a short MP4 / MOV video."}}
 $("#pcClip").addEventListener("change",e=>{const f=e.target.files&&e.target.files[0];if(f)pcLoadClip(f);e.target.value=""});
 $("#pcClipRemove").addEventListener("click",()=>{pcClip=null;$("#pcClipRemove").hidden=true;$("#pcClipPick").textContent="＋ Add your photo, GIF or video (under 10 seconds)";$("#pcStatus").textContent="";drawPc()});
 // keep the back preview showing their clip after other changes
 const _drawPc=drawPc;drawPc=async function(){await _drawPc();if(pcClip)drawClipBack($("#pcBack").getContext("2d"),pcClipFrame(0),pcTheme())};
+
+$("#pcShareMaker").addEventListener("click",async()=>{const url="https://djspinthat.net/#freebies",text="DJ Flip It 🔄 Make your own BTS ARIRANG photocard 💜 Add your photo or a short clip and it flips!",hint=$("#pcShareMakerHint");
+  if(navigator.share){try{await navigator.share({title:"DJ Flip It · DJ Spin That",text,url});track("freebies/share-maker");return}catch(e){if(e&&e.name==="AbortError")return}}
+  try{await navigator.clipboard.writeText(text+" "+url);hint.innerHTML='<span class="ok">Link copied ✓</span> Paste it in a post or a message.'}catch(e){hint.textContent="Copy this link: "+url}});
 // share the still card (front + back)
 (()=>{const b=$("#pcShare");if(!b)return;
   if(!(navigator.canShare&&window.File)){b.hidden=true;return}
@@ -3287,7 +3331,7 @@ const TAB_SHARE={spin:["DJ Spin That","Spin a random BTS surprise song from the 
  freebies:["Freebies","Make a free photocard for your ARIRANG night, plus freebie ideas and trading tips 💜","freebies"],
  tour:["Tour & My Show","Look up the BTS surprise songs from your ARIRANG show, and every moment from the tour 💜","tour"],
  music:["Music & Vault","Which BTS songs have been played on the ARIRANG tour, who wrote them, every subunit song, and why each city got its songs 💜","music"],
- army:["ARMY Zone","Make a photocard, be the DJ and grab GIFs 💜","army"],
+ army:["ARMY Zone","DJ Flip It photocards, Be the DJ and GIFs 💜","army"],
  tv:["DJ Spin TV","Dance practices, choreo, BTS shows, behind the scenes and reaction videos 💜","tv"]};
 function toast(msg){let t=document.querySelector(".toast");if(!t){t=document.createElement("div");t.className="toast";t.setAttribute("role","status");document.body.appendChild(t)}
   t.textContent=msg;t.classList.add("on");clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove("on"),2200)}
@@ -3454,7 +3498,7 @@ const STN=[["home2","spin","DJ Spin That","Spin two surprise songs from BTS's AR
  ["home2b","spin","DJ Spin That","Spin a surprise song from BTS's ARIRANG tour 💜"],
  ["city","city","Find your show","Pick your city and night to see the surprise songs 🎤"],["sched","schedule","BTS schedule","The next BTS concerts and member birthdays 💜"],["bdays","birthdays","Bangtan birthdays","BTS birthday moments on the ARIRANG tour 🎂"],["tourLinks","moments","Tour scrapbook","Every ARIRANG show, every moment, with fancams 📸"],["watch","watch","Watch it again","Concert clips from the ARIRANG tour"],
  ["disco","checklist","BTS song checklist","Which BTS songs have been played on the ARIRANG tour, and which are still in the vault?"],["stream","stream","Keep it spinning","Help ARMY hit the stream goals for Jung Kook's Love is Blind and SUGA's Haegeum 💜"],["credits","credits","Liner notes","Who wrote and produced each BTS song"],["units","units","Subunit songs","BTS subunit songs played on the tour"],["vault","vault","Look up a song","Look up any BTS surprise song"],["fix","fix","Report a correction","Spot a mistake on DJ Spin That? Tell us"],
- ["armyLinks","be-the-dj","Be the DJ","Remix the ARIRANG setlist 🎧"],["chantsSt","fan-chants","Be the crowd","Learn the fan chants for the ARIRANG tour 📣"],["freebies","freebies","Photocards & freebies","Make a free photocard for your ARIRANG night 💜"],["gifs","gifs","GIFs to share","BTS GIFs for your posts and group chats"],["burrow","dance","DJ Spin TV","Dance practices, BTS shows, behind the scenes and reactions 📺"]];
+ ["armyLinks","be-the-dj","Be the DJ","Remix the ARIRANG setlist 🎧"],["chantsSt","fan-chants","Be the crowd","Learn the fan chants for the ARIRANG tour 📣"],["freebies","freebies","DJ Flip It: make your own BTS photocard","Make a free ARIRANG photocard with your own photo, then flip it into a GIF or video 💜"],["gifs","gifs","GIFs to share","BTS GIFs for your posts and group chats"],["burrow","dance","DJ Spin TV","Dance practices, BTS shows, behind the scenes and reactions 📺"]];
 let lastTouch=null;document.addEventListener("pointerdown",e=>{const s=STN.find(x=>{const el=document.getElementById(x[0]);return el&&el.contains(e.target)&&x[0]!=="home2"&&x[0]!=="home2b"});if(s)lastTouch={s,t:Date.now()}},true);
 function stationNow(){const vis=STN.filter(s=>{const el=document.getElementById(s[0]);return el&&el.offsetParent});
   const rect=s=>document.getElementById(s[0]).getBoundingClientRect();
