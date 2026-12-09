@@ -1401,6 +1401,15 @@ section#stream{grid-column:1/-1;scroll-margin-top:110px}
 .st-fold>summary::-webkit-details-marker{display:none}.st-fold>summary b{font:500 14px var(--v2mono);color:var(--v2muted)}
 .st-fold[open]>summary b{visibility:hidden}
 .st-tips{margin:0 0 14px;padding-left:22px;display:grid;gap:8px;font-size:17px;line-height:1.4}
+.st-yay{display:flex;gap:12px;align-items:center;padding:14px 16px;border-radius:14px;background:linear-gradient(135deg,rgba(242,193,78,.18),rgba(255,99,169,.14));border:1px solid rgba(242,193,78,.5);font-size:17px;line-height:1.4}
+.st-yay b{display:block;font-size:19px;color:#fff1b8}.st-yay .em{font-size:34px;line-height:1}
+.a3{display:grid;gap:10px;padding:16px;border-radius:14px;border:1px solid rgba(180,140,255,.45);background:rgba(168,85,247,.10)}
+.a3 h3{margin:0;font:700 20px var(--v2sans)!important;color:#fff}.a3 h3 small{display:block;font:600 14px var(--v2mono);letter-spacing:.06em;color:#d9c6ff;margin-bottom:4px}
+.a3-big{font:700 clamp(34px,7vw,46px)/1 var(--v2mono);color:#fff}.a3-big small{font:500 17px var(--v2sans);color:var(--v2muted);margin-left:8px}
+.a3 p{margin:0;font-size:17px;line-height:1.45}
+.a3-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 12px;align-items:center;padding:12px;border-radius:12px;background:rgba(0,0,0,.28)}
+.a3-row h4{margin:0;font:700 18px var(--v2sans);color:#fff}.a3-row .n{font:700 17px var(--v2mono);text-align:right}
+.a3-row .st-goal,.a3-row .svc-btns{grid-column:1/-1}.a3-row .st-goal{font-size:16px}
 .mg-list{display:grid;gap:10px;padding-bottom:14px}
 .mg{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 12px;align-items:center;padding:12px;border-radius:12px;background:rgba(0,0,0,.25)}
 .mg h3{margin:0;font:700 17px var(--v2sans)!important;color:#fff}.mg h3 span{font-weight:500;color:var(--v2muted);font-size:15px}
@@ -1789,8 +1798,10 @@ html[data-bday] .v2xf{background:linear-gradient(90deg,#ff2a4b,var(--bd) 50%,#a8
     <section class="station stream" id="stream" aria-labelledby="streamH">
       <h2 id="streamH"><small>On rotation · ARMY stream goals</small>Keep it spinning</h2>
       <p class="help">Pick a tape to load it into the deck, then hit play 💜 The reels fill up as ARMY gets closer to the goal.</p>
+      <div class="st-yay" id="stYay" hidden></div>
       <div class="tp-deck" id="tpDeck" role="group" aria-label="Stream goal tapes"><p class="sc-wait">Loading the tapes…</p></div>
       <div class="tp-now" id="tpNow" aria-live="polite"></div>
+      <div class="a3" id="a300" hidden></div>
       <details class="st-fold" id="stMore"><summary><span>📼 More goals on rotation</span><b>Open ▾</b></summary><div class="mg-list" id="mgList"></div></details>
       <div class="st-go">
         <a class="sc-btn pri" href="https://b-cd.app" target="_blank" rel="noopener" data-track="stream/bcd">BCD challenges →</a>
@@ -3517,7 +3528,7 @@ function icons(title,artist){artist=artist||"BTS";const a=esc(artist),t=esc(titl
 const STN=[["home2","spin","DJ Spin That","Spin two surprise songs from BTS's ARIRANG tour 💜"],["h2bias","bias","Pick your bias","Pick your bias and get one of their songs 💜"],["h2remix","remix-the-set","Remix the ARIRANG set","Keep the setlist, add one BTS song. Make your remix 💿"],
  ["home2b","spin","DJ Spin That","Spin a surprise song from BTS's ARIRANG tour 💜"],
  ["city","city","Find your show","Pick your city and night to see the surprise songs 🎤"],["sched","schedule","BTS schedule","The next BTS concerts and member birthdays 💜"],["bdays","birthdays","Bangtan birthdays","BTS birthday moments on the ARIRANG tour 🎂"],["tourLinks","moments","Tour scrapbook","Every ARIRANG show, every moment, with fancams 📸"],["watch","watch","Watch it again","Concert clips from the ARIRANG tour"],
- ["disco","checklist","BTS song checklist","Which BTS songs have been played on the ARIRANG tour, and which are still in the vault?"],["stream","stream","Keep it spinning","Help ARMY hit the stream goals for Jung Kook's Love is Blind and SUGA's Haegeum 💜"],["credits","credits","Liner notes","Who wrote and produced each BTS song"],["units","units","Subunit songs","BTS subunit songs played on the tour"],["vault","vault","Look up a song","Look up any BTS surprise song"],["fix","fix","Report a correction","Spot a mistake on DJ Spin That? Tell us"],
+ ["disco","checklist","BTS song checklist","Which BTS songs have been played on the ARIRANG tour, and which are still in the vault?"],["stream","stream","Keep it spinning","Help ARMY hit the stream goals: SUGA's Haegeum and every ARIRANG song past 300M 💜"],["credits","credits","Liner notes","Who wrote and produced each BTS song"],["units","units","Subunit songs","BTS subunit songs played on the tour"],["vault","vault","Look up a song","Look up any BTS surprise song"],["fix","fix","Report a correction","Spot a mistake on DJ Spin That? Tell us"],
  ["armyLinks","be-the-dj","Be the DJ","Remix the ARIRANG setlist 🎧"],["chantsSt","fan-chants","Be the crowd","Learn the fan chants for the ARIRANG tour 📣"],["freebies","freebies","DJ Flip It: make your own BTS photocard","Make a free ARIRANG photocard with your own photo, then flip it into a GIF or video 💜"],["burrow","dance","DJ Spin TV","Dance practices, BTS shows, behind the scenes and reactions 📺"]];
 let lastTouch=null;document.addEventListener("pointerdown",e=>{const s=STN.find(x=>{const el=document.getElementById(x[0]);return el&&el.contains(e.target)&&x[0]!=="home2"&&x[0]!=="home2b"});if(s)lastTouch={s,t:Date.now()}},true);
 function stationNow(){const vis=STN.filter(s=>{const el=document.getElementById(s[0]);return el&&el.offsetParent});
@@ -3959,6 +3970,17 @@ function albumRow(a){const p=Math.min(100,a.streams/a.goal*100),q=encodeURICompo
   return `<div class="mg"><h3>💜 ARIRANG <span>· the album · OT7</span></h3><div class="mg-n">${big(a.streams)}${a.plus?"+":""}</div>
 <div class="st-bar" aria-hidden="true"><i style="width:${p.toFixed(2)}%"></i></div><div class="st-goal"><span><b>${E(a.push)}</b></span><span>as of ${day(a.asOf)} (BIGHIT MUSIC)</span></div>
 <div class="svc-btns"><a class="svc sp" href="https://open.spotify.com/search/${q}/albums" target="_blank" rel="noopener"><span class="dot" aria-hidden="true"></span>Play the album on Spotify</a><a class="svc am" href="https://music.apple.com/us/search?term=${q}" target="_blank" rel="noopener"><span class="dot" aria-hidden="true"></span>Apple Music</a></div></div>`}
+function yay(L){const el=document.getElementById("stYay");if(!el||!L.length)return;
+  el.innerHTML=L.map(x=>`<span class="em" aria-hidden="true">🎉</span><span><b>Goal reached: ${E(x.short||x.title)}</b>${E(x.who||x.artist)} · ${E(x.reachedNote||"ARMY did it!")}. Thank you, ARMY 💜</span>`).join("");el.hidden=false}
+function a300(A){const el=document.getElementById("a300");if(!el||!A)return;
+  const L=songs.filter(x=>x.a300),done=(A.passed||0)+L.filter(x=>(est(x)||0)>=x.goal).length,total=A.total||13;
+  const dayN=Math.floor((Date.now()-Date.parse(A.released+"T00:00:00Z"))/864e5)+1,rec=A.record||{};
+  const rows=L.map(x=>{const n=est(x)||0,left=Math.max(0,x.goal-n);
+    return `<div class="a3-row" data-id="${E(x.id)}"><h4>${E(x.title)}</h4><div class="n">${left?big(n):"300M ✓"}</div>
+<div class="st-goal"><span><b>${left?big(left)+" to go":"Made it 🎉"}</b></span><span>${left?E(eta(x,n)):""}</span></div>${svc(x)}</div>`}).join("");
+  el.innerHTML=`<h3><small>💜 HELP ARIRANG SET THE RECORD</small>Every ARIRANG song past 300M</h3>
+<div class="a3-big">${done} of ${total} ✓<small>songs past 300M</small></div>
+<p>ARIRANG is on day ${dayN}. The fastest album to get every song past 300M on Spotify is ${E(rec.album||"Midnights")}, at ${rec.days||748} days. ${total-done>0?`Just ${total-done} to go:`:"ARIRANG did it! 🎉"}</p>${rows}`;el.hidden=false}
 function drawDeck(){deck.innerHTML=focus.map(tape).join("")}
 function tick(){songs.forEach(x=>{const n=est(x);if(n==null)return;const p=pct(x,n);
   deck.querySelectorAll(`[data-tn="${x.id}"]`).forEach(e=>e.textContent=big(n));
@@ -3975,8 +3997,9 @@ document.getElementById("stShare").addEventListener("click",()=>{
   try{track("share-page/stream")}catch(_){}
   doShare("Keep it spinning · DJ Spin That",`Help ARMY hit the stream goals! ${bits.join(" · ")} 🎧💜`,"https://djspinthat.net/#stream")});
 fetch("streams.json?v="+Date.now().toString(36).slice(0,-4),{cache:"no-cache"}).then(r=>r.json()).then(d=>{
-  songs=d.songs||[];focus=songs.filter(x=>x.focus).slice(0,2);if(!focus.length)focus=songs.slice(0,2);
-  drawDeck();panel();more.innerHTML=songs.filter(x=>!focus.includes(x)).map(moreRow).join("")+(d.album?albumRow(d.album):"");
+  songs=d.songs||[];const live=songs.filter(x=>!x.reached);focus=live.filter(x=>x.focus).slice(0,2);if(!focus.length)focus=live.slice(0,2);
+  yay(songs.filter(x=>x.reached));a300(d.arirang300);
+  drawDeck();panel();more.innerHTML=live.filter(x=>!focus.includes(x)&&!x.a300).map(moreRow).join("")+(d.album?albumRow(d.album):"");
   if(d.updated)document.getElementById("stNote").insertAdjacentText("afterbegin",`Updated ${day(d.updated)}. `);
   setInterval(()=>{if(!document.hidden)tick()},reduce?60000:1000);
 }).catch(()=>{deck.innerHTML='<p class="sc-wait">The stream counts didn\'t load. Pull down to refresh.</p>'});

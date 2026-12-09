@@ -1,30 +1,7 @@
 {
  "updated": "2026-12-08",
- "note": "Spotify counts from kworb.net (artist 'Spotify Top Songs' pages). 'asOf' = the kworb 'Last updated' date. 'daily' = kworb's daily streams, used only to estimate the count between updates. Update by hand or with a scheduled task; never edit index.html for this.",
+ "note": "Spotify counts from kworb.net (artist 'Spotify Top Songs' pages). 'asOf' = the kworb 'Last updated' date. 'daily' = kworb's daily streams, used only to estimate the count between updates. Update by hand or with a scheduled task; never edit index.html for this. Songs with a300:true are the last ARIRANG songs still under 300M; update their streams/daily/asOf like the others. 'reached':true shows a goal-reached card instead of a tape.",
  "songs": [
-  {
-   "id": "loveisblind",
-   "title": "Love is Blind (Feat. Jung Kook of BTS)",
-   "short": "Love is Blind",
-   "artist": "CODE KUNST",
-   "who": "Jung Kook",
-   "emoji": "🐰",
-   "color": "#f2c14e",
-   "isNew": true,
-   "released": "2026-12-03",
-   "streams": 11279759,
-   "daily": null,
-   "asOf": "2026-12-06",
-   "goal": 8000000,
-   "push": "First-week goal: 8M",
-   "deadline": "2026-12-10T09:00:00Z",
-   "spotify": "https://open.spotify.com/track/6DBSLZM0XwIeRtlb5RaFw7",
-   "src": "https://kworb.net/spotify/track/6DBSLZM0XwIeRtlb5RaFw7.html",
-   "focus": true,
-   "mic": "gold",
-   "label": "linear-gradient(135deg,#fff1b8 0%,#f2c14e 45%,#c9952a 100%)",
-   "srcNote": "Spotify Global chart, Dec 3–Dec 6 (week 1 so far)"
-  },
   {
    "id": "haegeum",
    "title": "Haegeum",
@@ -32,15 +9,48 @@
    "who": "SUGA",
    "emoji": "🐱",
    "color": "#c9ced6",
-   "streams": 890713588,
-   "daily": 445726,
-   "asOf": "2026-12-04",
+   "streams": 892495395,
+   "daily": 445451,
+   "asOf": "2026-12-08",
    "goal": 1000000000,
    "push": "Road to 1 billion",
    "src": "https://kworb.net/spotify/artist/5RmQ8k4l3HZ8JoPb4mNsML_songs.html",
    "focus": true,
    "mic": "silver",
    "label": "linear-gradient(135deg,#ffffff 0%,#d4d9e1 45%,#9aa3b0 100%)"
+  },
+  {
+   "id": "please",
+   "title": "Please",
+   "artist": "BTS",
+   "who": "OT7",
+   "emoji": "💜",
+   "color": "#f2c14e",
+   "streams": 291055979,
+   "daily": 668446,
+   "asOf": "2026-12-08",
+   "goal": 300000000,
+   "push": "Next stop 300M",
+   "src": "https://kworb.net/spotify/artist/3Nrfpe0tUJi4K4DXYWgMUX_songs.html",
+   "focus": true,
+   "mic": "gold",
+   "label": "linear-gradient(135deg,#fff1b8 0%,#f2c14e 45%,#c9952a 100%)",
+   "a300": true
+  },
+  {
+   "id": "comeover",
+   "title": "Come Over",
+   "artist": "BTS",
+   "who": "OT7",
+   "emoji": "💜",
+   "color": "#b48cff",
+   "streams": 214877432,
+   "daily": 690163,
+   "asOf": "2026-12-08",
+   "goal": 300000000,
+   "push": "Next stop 300M",
+   "src": "https://kworb.net/spotify/artist/3Nrfpe0tUJi4K4DXYWgMUX_songs.html",
+   "a300": true
   },
   {
    "id": "kig",
@@ -71,6 +81,30 @@
    "goal": 500000000,
    "push": "Next stop 500M",
    "src": "https://kworb.net/spotify/artist/2auC28zjQyVTsiZKNgPRGs_songs.html"
+  },
+  {
+   "id": "loveisblind",
+   "title": "Love is Blind (Feat. Jung Kook of BTS)",
+   "short": "Love is Blind",
+   "artist": "CODE KUNST",
+   "who": "Jung Kook",
+   "emoji": "🐰",
+   "color": "#f2c14e",
+   "isNew": true,
+   "released": "2026-12-03",
+   "streams": 11279759,
+   "daily": null,
+   "asOf": "2026-12-06",
+   "goal": 8000000,
+   "push": "First-week goal: 8M",
+   "deadline": "2026-12-10T09:00:00Z",
+   "spotify": "https://open.spotify.com/track/6DBSLZM0XwIeRtlb5RaFw7",
+   "src": "https://kworb.net/spotify/track/6DBSLZM0XwIeRtlb5RaFw7.html",
+   "focus": false,
+   "label": "linear-gradient(135deg,#fff1b8 0%,#f2c14e 45%,#c9952a 100%)",
+   "srcNote": "Spotify Global chart, Dec 3–Dec 6 (week 1 so far)",
+   "reached": true,
+   "reachedNote": "First-week goal of 8M smashed: 11.2M+ by Dec 6"
   }
  ],
  "album": {
@@ -85,5 +119,16 @@
   "push": "Next stop 6B",
   "fact": "SWIM passed 1 billion on its own in October.",
   "src": "https://www.musicbusinessworldwide.com/btss-arirang-passes-5-billion-spotify-streams-around-2-billion-more-than-any-other-album-released-in-2026-says-bighit-music/"
+ },
+ "arirang300": {
+  "released": "2026-03-20",
+  "passed": 11,
+  "total": 13,
+  "asOf": "2026-12-08",
+  "record": {
+   "album": "Midnights",
+   "days": 748
+  },
+  "about": "ARIRANG songs past 300M on Spotify, not counting the No. 29 bell track. 'passed' = songs already past 300M that are NOT in the songs list. Songs still under 300M are in songs with a300:true; when one passes, it counts itself. Others for the record: hmhas 797 days, SOUR 976, uvst 1,268 (fan count, @sleepinginsilk on X)."
  }
 }
