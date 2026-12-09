@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-05",
+ "updated": "2026-12-08",
  "note": "Spotify counts from kworb.net (artist 'Spotify Top Songs' pages). 'asOf' = the kworb 'Last updated' date. 'daily' = kworb's daily streams, used only to estimate the count between updates. Update by hand or with a scheduled task; never edit index.html for this.",
  "songs": [
   {
@@ -12,9 +12,9 @@
    "color": "#f2c14e",
    "isNew": true,
    "released": "2026-12-03",
-   "streams": 6904844,
+   "streams": 11279759,
    "daily": null,
-   "asOf": "2026-12-04",
+   "asOf": "2026-12-06",
    "goal": 8000000,
    "push": "First-week goal: 8M",
    "deadline": "2026-12-10T09:00:00Z",
@@ -23,7 +23,7 @@
    "focus": true,
    "mic": "gold",
    "label": "linear-gradient(135deg,#fff1b8 0%,#f2c14e 45%,#c9952a 100%)",
-   "srcNote": "Spotify Global chart, Dec 3–Dec 4 (week 1 so far)"
+   "srcNote": "Spotify Global chart, Dec 3–Dec 6 (week 1 so far)"
   },
   {
    "id": "haegeum",
@@ -50,9 +50,9 @@
    "who": "j-hope",
    "emoji": "🐿️",
    "color": "#ff8ec4",
-   "streams": 378320218,
-   "daily": 446738,
-   "asOf": "2026-12-02",
+   "streams": 379963492,
+   "daily": 410818,
+   "asOf": "2026-12-06",
    "goal": 400000000,
    "push": "Next stop 400M",
    "src": "https://kworb.net/spotify/artist/0b1sIQumIAsNbqAoIClSpy_songs.html"
@@ -65,9 +65,9 @@
    "who": "RM",
    "emoji": "🐨",
    "color": "#b48cff",
-   "streams": 470675495,
-   "daily": 445749,
-   "asOf": "2026-11-30",
+   "streams": 473498683,
+   "daily": 403312,
+   "asOf": "2026-12-07",
    "goal": 500000000,
    "push": "Next stop 500M",
    "src": "https://kworb.net/spotify/artist/2auC28zjQyVTsiZKNgPRGs_songs.html"
