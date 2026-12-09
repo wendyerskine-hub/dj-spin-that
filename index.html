@@ -450,6 +450,31 @@ button.btn{cursor:pointer;font:inherit}
 .tabbar .tl,.tabbar .ts{font-weight:inherit}
 .tabbar .ts{display:none}
 @media (max-width:1100px){.tabbar .tl{display:none}.tabbar .ts{display:inline}}
+/* DJ Flip It photocards: 3 steps, card preview beside them on computers */
+.pc-layout{display:grid;gap:22px}
+@media (min-width:900px){.pc-layout{grid-template-columns:minmax(0,1fr) minmax(300px,420px);align-items:start}.pc-look{position:sticky;top:90px}}
+.pc-steps{display:grid;gap:16px;min-width:0}
+.pc-step{border:1px solid rgba(255,255,255,.12);border-radius:18px;padding:16px 18px;display:grid;gap:12px;background:rgba(255,255,255,.03)}
+.pc-step h4{margin:0;display:flex;align-items:center;gap:12px;font:400 24px/1.2 'Black Han Sans',sans-serif;color:#fff}
+.pc-step h4 small{font:500 16px Geist,system-ui,sans-serif;color:var(--muted)}
+.pc-num{flex:none;width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,#FF2A4B,#A855F7);color:#fff;font:400 20px 'Black Han Sans',sans-serif}
+.pc-kind{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.pc-kind button{display:grid;gap:4px;text-align:left;padding:14px 16px;border-radius:14px;border:2px solid rgba(255,255,255,.18);background:rgba(255,255,255,.04);color:#fff;cursor:pointer;min-height:64px;font:inherit}
+.pc-kind button b{font:700 19px Geist,system-ui,sans-serif}.pc-kind button span{font:400 15px/1.35 Geist,system-ui,sans-serif;color:var(--muted)}
+.pc-kind button[aria-selected=true]{border-color:#c77dff;background:rgba(168,85,247,.2)}
+.pc-kind button:focus-visible{outline:3px solid #fff;outline-offset:2px}
+@media (max-width:420px){.pc-kind{grid-template-columns:1fr}}
+.pc-panel{display:grid;gap:12px}
+.pc-look{display:grid;gap:10px;justify-items:center}
+.pc-look .pc-preview{justify-content:center}
+@media (min-width:900px){.pc-look .pc-preview canvas{width:min(48%,200px)}}
+.pc-look-note{text-align:center}
+.pc-intro{max-width:70ch}
+.pc-using{display:flex;gap:14px;align-items:center;padding:12px;border-radius:14px;background:rgba(168,85,247,.12);border:1px solid rgba(199,125,255,.35)}
+.pc-using canvas{flex:none;width:72px;height:auto;aspect-ratio:650/1004;border-radius:8px}
+.pc-using p{margin:0;font-size:17px;line-height:1.4;color:#fff}.pc-using .pc-using-t{font-size:15px;color:var(--muted)}
+.pc-using .btn{margin-top:8px;min-height:44px!important;font-size:16px!important}
+@media (max-width:899px){.pc-layout{display:flex;flex-direction:column;gap:16px}.pc-steps{display:contents}.pc-steps>*{order:3}.pc-steps>.pc-step:nth-child(1),.pc-steps>.pc-step:nth-child(2){order:1}.pc-look{order:2}}
 .pc-move{margin-top:22px;padding-top:18px;border-top:1px solid rgba(255,255,255,.12);display:grid;gap:12px}
 .pc-move h4{margin:0;font:400 24px/1.2 'Black Han Sans',sans-serif;color:#fff}
 .pc-bar{height:12px;border-radius:99px;background:rgba(255,255,255,.12);overflow:hidden}.pc-bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#FF2A4B,#FF63A9,#A855F7)}
@@ -1858,51 +1883,72 @@ html[data-bday] .v2xf{background:linear-gradient(90deg,#ff2a4b,var(--bd) 50%,#a8
     <h2><small>Station 12 · Freebies, for ARMY by ARMY</small>Photocards, freebies and trading</h2>
     <p class="help">Make a photocard for your night, learn to design and print your own, and find freebie ideas and trading groups. Everything here is free and fan-made.</p>
 
-    <div class="bgroup" id="pcMaker"><div class="bhead"><h3>Digital photocards</h3><span>Your night, as a DJ Spin That photocard</span></div>
-      <p class="help">Pick a show, a color and a style. You get a front and a back at standard photocard size (55 × 85 mm), ready to save, share or print.</p>
-      <div class="pc-controls">
-        <div class="field"><label for="pcShow">Show</label><select id="pcShow"><option>Loading shows…</option></select></div>
-        <div class="field"><label for="pcTheme">Color</label><select id="pcTheme"><option value="">Borahae purple</option></select></div>
-        <div class="field"><label for="pcStyle">Style</label><select id="pcStyle"><option value="brand">DJ Spin That</option><option value="plain">Plain (no logo or website)</option></select></div>
-      </div>
-      <div class="pc-photo">
-        <label class="btn ghost pc-pick" for="pcFile">＋ Add your own photo to the front</label><input id="pcFile" type="file" accept="image/*" hidden>
-        <span class="pc-photo-note">Optional. Your photo stays on your device: it's never uploaded to this site.</span>
-        <div class="pc-adjust" id="pcAdjust" hidden>
-          <label>Zoom <input type="range" id="pcZoom" min="1" max="3" step="0.01" value="1"></label>
-          <span class="pc-photo-note">Drag the photo on the front to move it.</span>
-          <button type="button" class="btn ghost" id="pcRemove">Remove photo</button>
+    <div class="bgroup" id="pcMaker"><div class="bhead"><h3>DJ Flip It photocards 🔄</h3><span>Your night, as a photocard. Free.</span></div>
+      <p class="help pc-intro">Make a photocard for the show you went to in <b>3 steps</b>. Keep it as a <b>still card</b> to save or print, or make it a <b>flip card</b>: a GIF or video where the card flips over to your own photo or clip.</p>
+      <div class="pc-layout">
+        <div class="pc-steps">
+          <section class="pc-step" aria-labelledby="pcS1"><h4 id="pcS1"><span class="pc-num">1</span>Pick your show</h4>
+            <div class="pc-controls">
+              <div class="field"><label for="pcShow">Show</label><select id="pcShow"><option>Loading shows…</option></select></div>
+              <div class="field"><label for="pcTheme">Color</label><select id="pcTheme"><option value="">Borahae purple</option></select></div>
+              <div class="field"><label for="pcStyle">Style</label><select id="pcStyle"><option value="brand">DJ Spin That</option><option value="plain">Plain (no logo or website)</option></select></div>
+            </div>
+          </section>
+          <section class="pc-step" aria-labelledby="pcS2"><h4 id="pcS2"><span class="pc-num">2</span>Add your photo <small>(optional)</small></h4>
+            <div class="pc-photo">
+              <label class="btn ghost pc-pick" for="pcFile">＋ Add your own photo to the front</label><input id="pcFile" type="file" accept="image/*" hidden>
+              <span class="pc-photo-note">A photo of you and your friends at the show. It stays on your device: it's never uploaded to this site.</span>
+              <div class="pc-adjust" id="pcAdjust" hidden>
+                <label>Zoom <input type="range" id="pcZoom" min="1" max="3" step="0.01" value="1"></label>
+                <span class="pc-photo-note">Drag the photo on the card to move it.</span>
+                <button type="button" class="btn ghost" id="pcRemove">Remove photo</button>
+              </div>
+            </div>
+          </section>
+          <section class="pc-step" aria-labelledby="pcS3"><h4 id="pcS3"><span class="pc-num">3</span>Choose your card</h4>
+            <div class="pc-using" aria-live="polite"><canvas id="pcThumb" width="130" height="201" aria-hidden="true"></canvas>
+              <div><p class="pc-using-t">Your card uses what you picked above:</p><p id="pcUsing">…</p><button type="button" class="btn ghost" id="pcEdit">↑ Change show, color or photo</button></div></div>
+            <div class="pc-kind" role="tablist" aria-label="Kind of card">
+              <button type="button" role="tab" id="pcKindStill" aria-selected="true" aria-controls="pcStill"><b>🖼 Still card</b><span>A picture to save, share or print</span></button>
+              <button type="button" role="tab" id="pcKindFlip" aria-selected="false" aria-controls="pcMove"><b>🔄 Flip card</b><span>A GIF or video that flips over</span></button>
+            </div>
+            <div class="pc-panel" id="pcStill" role="tabpanel" aria-labelledby="pcKindStill">
+              <div class="dn-btns">
+                <button class="btn" type="button" id="pcShare">📤 Share card</button>
+                <button class="btn ghost" type="button" id="pcDlFront">Save front</button>
+                <button class="btn ghost" type="button" id="pcDlBack">Save back</button>
+                <button class="btn ghost" type="button" id="pcDlSheet">Print sheets (9 per page) ↓</button>
+              </div>
+              <p class="pc-hint" id="pcShareHint" aria-live="polite"></p>
+              <p class="pc-photo-note">Print sheets: one page of fronts and one page of backs (US Letter). Print at 100% ("Actual size"), not "Fit to page", then cut on the marks.</p>
+            </div>
+            <div class="pc-panel" id="pcMove" role="tabpanel" aria-labelledby="pcKindFlip" hidden>
+              <p class="help">Your card shows the front, flips over, plays what you add for the back, then flips back.</p>
+              <div class="pc-photo">
+                <label class="btn ghost" id="pcClipPick" for="pcClip">＋ Add your photo, GIF or video (under 10 seconds)</label><input id="pcClip" type="file" accept="image/*,video/*" hidden>
+                <span class="pc-photo-note">For the back. Skip it to flip to the back you see on the card. It stays on your device: nothing is uploaded or kept on this site.</span>
+                <button type="button" class="btn ghost" id="pcClipRemove" hidden>Remove it</button>
+              </div>
+              <video id="pcClipVid" muted playsinline hidden></video>
+              <div class="dn-btns">
+                <button class="btn" type="button" id="pcMakeGif">🎞 Make my flip GIF</button>
+                <button class="btn ghost" type="button" id="pcMakeVid">🎬 Make my flip video</button>
+              </div>
+              <div class="pc-bar" id="pcBar" hidden><i></i></div>
+              <p class="pc-status" id="pcStatus" aria-live="polite"></p>
+              <div class="pc-results" id="pcResults"></div>
+            </div>
+          </section>
+          <div class="dn-btns"><button class="btn ghost" type="button" id="pcShareMaker">🔗 Share DJ Flip It with a friend</button></div>
+          <p class="pc-hint" id="pcShareMakerHint" aria-live="polite"></p>
+        </div>
+        <div class="pc-look">
+          <div class="seg pc-side" role="group" aria-label="Show side"><button type="button" data-side="front" aria-pressed="true">Front</button><button type="button" data-side="back" aria-pressed="false">Back</button></div>
+          <div class="pc-preview"><canvas id="pcFront" width="650" height="1004" aria-label="Photocard front"></canvas><canvas id="pcBack" width="650" height="1004" aria-label="Photocard back"></canvas></div>
+          <p class="pc-photo-note pc-look-note">Your card: front and back</p>
         </div>
       </div>
-      <div class="seg pc-side" role="group" aria-label="Show side"><button type="button" data-side="front" aria-pressed="true">Front</button><button type="button" data-side="back" aria-pressed="false">Back</button></div>
-      <div class="pc-preview"><canvas id="pcFront" width="650" height="1004" aria-label="Photocard front"></canvas><canvas id="pcBack" width="650" height="1004" aria-label="Photocard back"></canvas></div>
-      <div class="dn-btns">
-        <button class="btn" type="button" id="pcDlFront">Save front</button>
-        <button class="btn ghost" type="button" id="pcDlBack">Save back</button>
-        <button class="btn" type="button" id="pcShare">📤 Share card</button>
-        <button class="btn ghost" type="button" id="pcDlSheet">Print sheets (9 per page) ↓</button>
-      </div>
-      <p class="pc-hint" id="pcShareHint" aria-live="polite"></p>
-      <div class="pc-move" id="pcMove">
-        <h4>DJ Flip It 🔄</h4>
-        <p class="help">Make your card flip! The front flips over to <b>your own</b> photo, GIF or short video on the back. Then share it as a GIF or video.</p>
-        <div class="pc-photo">
-          <label class="btn ghost" id="pcClipPick" for="pcClip">＋ Add your photo, GIF or video (under 10 seconds)</label><input id="pcClip" type="file" accept="image/*,video/*" hidden>
-          <span class="pc-photo-note">A photo of you and your friends, a GIF, or a video clip under 10 seconds. It stays on your phone: nothing is uploaded or kept on this site.</span>
-          <button type="button" class="btn ghost" id="pcClipRemove" hidden>Remove it</button>
-        </div>
-        <video id="pcClipVid" muted playsinline hidden></video>
-        <div class="dn-btns">
-          <button class="btn" type="button" id="pcMakeGif">🎞 Flip it: make a GIF</button>
-          <button class="btn ghost" type="button" id="pcMakeVid">🎬 Flip it: make a video</button>
-        </div>
-        <div class="pc-bar" id="pcBar" hidden><i></i></div>
-        <p class="pc-status" id="pcStatus" aria-live="polite"></p>
-        <div class="pc-results" id="pcResults"></div>
-        <div class="dn-btns"><button class="btn ghost" type="button" id="pcShareMaker">🔗 Share DJ Flip It with a friend</button></div>
-        <p class="pc-hint" id="pcShareMakerHint" aria-live="polite"></p>
-      </div>
-      <p class="v-note">Use photos you took yourself or have permission to use, and keep cards free: never sell cards made with official photos. Print sheets are US Letter at 300 dpi: one page of fronts and one page of backs. Print both at 100% size ("Actual size"), not "Fit to page". Want different photos on each card, or to order them printed? See the Canva steps below.</p>
+      <p class="v-note">Use photos you took yourself or have permission to use, and keep cards free: never sell cards made with official photos. Want different photos on each card, or to order them printed? See the Canva steps below.</p>
     </div>
 
     <div class="bgroup"><div class="bhead"><h3>From ARMY creators</h3><span>Freebies and photocard designs other ARMY made</span></div>
@@ -2244,6 +2290,7 @@ const MEMBERS = [
 
 /* ---------- Helpers ---------- */
 const $=s=>document.querySelector(s);
+const PC_START_HASH=location.hash;
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const pick=a=>a[Math.floor(Math.random()*a.length)];
 let svc="spotify";
@@ -3012,7 +3059,7 @@ $("#pcMakeGif").addEventListener("click",async()=>{if(pcBusy||!pcShow())return;a
   finally{pcSetBusy(false);if(vid){vid.currentTime=0}}});
 function pcMime(){const o=["video/mp4;codecs=avc1.42E01E","video/mp4;codecs=avc1","video/mp4","video/webm;codecs=vp9","video/webm"];return window.MediaRecorder&&MediaRecorder.isTypeSupported?o.find(m=>MediaRecorder.isTypeSupported(m)):null}
 $("#pcMakeVid").addEventListener("click",async()=>{if(pcBusy||!pcShow())return;const mime=pcMime();
-  if(!mime){$("#pcStatus").textContent="This browser can't make videos. Tap Flip it: make a GIF instead.";return}
+  if(!mime){$("#pcStatus").textContent="This browser can't make videos. Tap Make my flip GIF instead.";return}
   await drawPc();pcSetBusy(true);const W=PC_W,H=PC_H,cv=document.createElement("canvas");cv.width=W;cv.height=H;const ctx=cv.getContext("2d");
   const backCv=document.createElement("canvas");backCv.width=PC_W;backCv.height=PC_H;const tl=pcTimeline(),total=tl.total+.2;
   const vid=pcClip&&pcClip.kind==="video"?pcClip.el:null;if(vid){vid.pause();await pcSeek(vid,0)}
@@ -3072,19 +3119,29 @@ async function pcLoadClip(f){$("#pcStatus").textContent="Loading…";pcClip=null
       pcClip={kind:"frames",frames,dur:Math.max(.5,dur/1000)}}
     else if(f.type==="image/gif"){const frames=pcDecodeGif(await f.arrayBuffer(),150);let dur=0;frames.forEach(x=>dur+=x.d);pcClip=frames.length>1?{kind:"frames",frames,dur:Math.max(.5,dur/1000)}:{kind:"img",el:frames[0].bm,dur:3}}
     else{const im=new Image();im.src=URL.createObjectURL(f);await im.decode();pcClip={kind:"img",el:im,dur:3}}
-    $("#pcClipPick").textContent="Change the back";$("#pcClipRemove").hidden=false;
+    $("#pcClipPick").textContent="Change the back (photo, GIF or video)";$("#pcClipRemove").hidden=false;
     const bc=$("#pcBack").getContext("2d");drawClipBack(bc,pcClipFrame(0),pcTheme());
-    const long=pcClip.dur>10.05;$("#pcStatus").innerHTML=long?'<span class="ok">Added ✓</span> It\'s longer than 10 seconds, so the card plays the first 10.':'<span class="ok">Added ✓</span> Now tap Flip it: make a GIF, or Flip it: make a video.';
-    track("freebies/photocard-back-"+pcClip.kind)}
+    const long=pcClip.dur>10.05;$("#pcStatus").innerHTML=long?'<span class="ok">Added ✓</span> It\'s longer than 10 seconds, so the card plays the first 10.':'<span class="ok">Added ✓</span> Now tap Make my flip GIF or Make my flip video.';
+    track("freebies/photocard-back-"+pcClip.kind);pcUsing()}
   catch(e){pcClip=null;$("#pcStatus").textContent="That file couldn't be opened. Try a photo, a GIF or a short MP4 / MOV video."}}
 $("#pcClip").addEventListener("change",e=>{const f=e.target.files&&e.target.files[0];if(f)pcLoadClip(f);e.target.value=""});
 $("#pcClipRemove").addEventListener("click",()=>{pcClip=null;$("#pcClipRemove").hidden=true;$("#pcClipPick").textContent="＋ Add your photo, GIF or video (under 10 seconds)";$("#pcStatus").textContent="";drawPc()});
 // keep the back preview showing their clip after other changes
-const _drawPc=drawPc;drawPc=async function(){await _drawPc();if(pcClip)drawClipBack($("#pcBack").getContext("2d"),pcClipFrame(0),pcTheme())};
+function pcUsing(){const sh=pcShow(),t=$("#pcThumb");if(!sh||!t)return;const x=t.getContext("2d");x.clearRect(0,0,t.width,t.height);x.drawImage($("#pcFront"),0,0,t.width,t.height);
+  const opt=s=>{const e=$(s);return e&&e.selectedOptions[0]?e.selectedOptions[0].textContent:""};
+  $("#pcUsing").innerHTML=`<b>${esc(sh.city)} · ${esc(sh.night.replace(" (FESTA)",""))}</b><br>${esc(opt("#pcTheme"))} · ${esc(opt("#pcStyle"))} · ${pcImg?"your photo on the front ✓":"no photo on the front"}`+(pcClip?" · your back added ✓":"")}
+const _drawPc=drawPc;drawPc=async function(){await _drawPc();if(pcClip)drawClipBack($("#pcBack").getContext("2d"),pcClipFrame(0),pcTheme());pcUsing()};
+$("#pcEdit").addEventListener("click",()=>{const el=$("#pcS1");if(el)el.scrollIntoView({behavior:"smooth",block:"start"});setTimeout(()=>$("#pcShow").focus({preventScroll:true}),500)});
 
 $("#pcShareMaker").addEventListener("click",async()=>{const url="https://djspinthat.net/#flip-it",text="DJ Flip It 🔄 Make your own BTS ARIRANG photocard 💜 Add your photo or a short clip and it flips!",hint=$("#pcShareMakerHint");
   if(navigator.share){try{await navigator.share({title:"DJ Flip It · DJ Spin That",text,url});track("freebies/share-maker");return}catch(e){if(e&&e.name==="AbortError")return}}
   try{await navigator.clipboard.writeText(text+" "+url);hint.innerHTML='<span class="ok">Link copied ✓</span> Paste it in a post or a message.'}catch(e){hint.textContent="Copy this link: "+url}});
+
+// step 3: still card or flip card
+(()=>{const st=$("#pcKindStill"),fl=$("#pcKindFlip");if(!st)return;
+  const pick=flip=>{st.setAttribute("aria-selected",!flip);fl.setAttribute("aria-selected",flip);$("#pcStill").hidden=flip;$("#pcMove").hidden=!flip;track("freebies/kind/"+(flip?"flip":"still"))};
+  st.addEventListener("click",()=>pick(false));fl.addEventListener("click",()=>pick(true));
+  if(/flip/.test(PC_START_HASH+location.hash))pick(true);window.addEventListener("hashchange",()=>{if(/flip/.test(location.hash))pick(true)})})();
 // share the still card (front + back)
 (()=>{const b=$("#pcShare");if(!b)return;
   if(!(navigator.canShare&&window.File)){b.hidden=true;return}
