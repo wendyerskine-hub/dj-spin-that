@@ -450,6 +450,13 @@ button.btn{cursor:pointer;font:inherit}
 .tabbar .tl,.tabbar .ts{font-weight:inherit}
 .tabbar .ts{display:none}
 @media (max-width:1100px){.tabbar .tl{display:none}.tabbar .ts{display:inline}}
+.pc-move{margin-top:22px;padding-top:18px;border-top:1px solid rgba(255,255,255,.12);display:grid;gap:12px}
+.pc-move h4{margin:0;font:400 24px/1.2 'Black Han Sans',sans-serif;color:#fff}
+.pc-bar{height:12px;border-radius:99px;background:rgba(255,255,255,.12);overflow:hidden}.pc-bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#FF2A4B,#FF63A9,#A855F7)}
+.pc-status,.pc-hint{font-size:17px;margin:0;min-height:1em}.pc-status .ok,.pc-hint .ok{color:#7ee2a8;font-weight:700}
+.pc-results{display:grid;gap:16px}.pc-res{margin:0;display:grid;gap:10px;justify-items:start}.pc-res img,.pc-res video{width:min(320px,100%);border-radius:18px}
+.pc-res figcaption{font-size:16px;color:var(--muted)}
+#pcMove .btn,#pcShare,.pc-pick{font-size:17px;min-height:48px;text-transform:none;letter-spacing:normal;font-family:Geist,system-ui,sans-serif;font-weight:700}
 .pc-photo{display:grid;gap:8px;justify-items:start}
 .pc-pick,.pc-adjust label{cursor:pointer;font-family:var(--f-body);text-transform:none;letter-spacing:0;font-size:15px;font-weight:600}
 .pc-photo-note{font-size:13px;color:var(--muted)}
@@ -1845,8 +1852,135 @@ html[data-bday] .v2xf{background:linear-gradient(90deg,#ff2a4b,var(--bd) 50%,#a8
     <div id="vaultResult" aria-live="polite"></div>
   </section>
 
+  <section class="station freebies" id="freebies">
+    <h2><small>Station 12 · Freebies, for ARMY by ARMY</small>Photocards, freebies and trading</h2>
+    <p class="help">Make a photocard for your night, learn to design and print your own, and find freebie ideas and trading groups. Everything here is free and fan-made.</p>
+
+    <div class="bgroup" id="pcMaker"><div class="bhead"><h3>Digital photocards</h3><span>Your night, as a DJ Spin That photocard</span></div>
+      <p class="help">Pick a show, a color and a style. You get a front and a back at standard photocard size (55 × 85 mm), ready to save, share or print.</p>
+      <div class="pc-controls">
+        <div class="field"><label for="pcShow">Show</label><select id="pcShow"><option>Loading shows…</option></select></div>
+        <div class="field"><label for="pcTheme">Color</label><select id="pcTheme"><option value="">Borahae purple</option></select></div>
+        <div class="field"><label for="pcStyle">Style</label><select id="pcStyle"><option value="brand">DJ Spin That</option><option value="plain">Plain (no logo or website)</option></select></div>
+      </div>
+      <div class="pc-photo">
+        <label class="btn ghost pc-pick" for="pcFile">＋ Add your own photo to the front</label><input id="pcFile" type="file" accept="image/*" hidden>
+        <span class="pc-photo-note">Optional. Your photo stays on your device: it's never uploaded to this site.</span>
+        <div class="pc-adjust" id="pcAdjust" hidden>
+          <label>Zoom <input type="range" id="pcZoom" min="1" max="3" step="0.01" value="1"></label>
+          <span class="pc-photo-note">Drag the photo on the front to move it.</span>
+          <button type="button" class="btn ghost" id="pcRemove">Remove photo</button>
+        </div>
+      </div>
+      <div class="seg pc-side" role="group" aria-label="Show side"><button type="button" data-side="front" aria-pressed="true">Front</button><button type="button" data-side="back" aria-pressed="false">Back</button></div>
+      <div class="pc-preview"><canvas id="pcFront" width="650" height="1004" aria-label="Photocard front"></canvas><canvas id="pcBack" width="650" height="1004" aria-label="Photocard back"></canvas></div>
+      <div class="dn-btns">
+        <button class="btn" type="button" id="pcDlFront">Save front</button>
+        <button class="btn ghost" type="button" id="pcDlBack">Save back</button>
+        <button class="btn" type="button" id="pcShare">📤 Share card</button>
+        <button class="btn ghost" type="button" id="pcDlSheet">Print sheets (9 per page) ↓</button>
+      </div>
+      <p class="pc-hint" id="pcShareHint" aria-live="polite"></p>
+      <div class="pc-move" id="pcMove">
+        <h4>Make it move</h4>
+        <p class="help">Turn your card into a flip GIF or a short video to post. The front flips over to the back. Put your own photo, GIF or video on the back, or keep the back you see above.</p>
+        <div class="pc-photo">
+          <label class="btn ghost" id="pcClipPick" for="pcClip">＋ Add your own photo, GIF or video for the back</label><input id="pcClip" type="file" accept="image/*,video/*" hidden>
+          <span class="pc-photo-note">Optional. It stays on your device: nothing is uploaded to this site. Short clips work best (2 to 5 seconds play).</span>
+          <button type="button" class="btn ghost" id="pcClipRemove" hidden>Remove it</button>
+        </div>
+        <video id="pcClipVid" muted playsinline hidden></video>
+        <div class="dn-btns">
+          <button class="btn" type="button" id="pcMakeGif">🎞 Make flip GIF</button>
+          <button class="btn ghost" type="button" id="pcMakeVid">🎬 Make flip video</button>
+        </div>
+        <div class="pc-bar" id="pcBar" hidden><i></i></div>
+        <p class="pc-status" id="pcStatus" aria-live="polite"></p>
+        <div class="pc-results" id="pcResults"></div>
+      </div>
+      <p class="v-note">Use photos you took yourself or have permission to use, and keep cards free: never sell cards made with official photos. Print sheets are US Letter at 300 dpi: one page of fronts and one page of backs. Print both at 100% size ("Actual size"), not "Fit to page". Want different photos on each card, or to order them printed? See the Canva steps below.</p>
+    </div>
+
+    <div class="bgroup"><div class="bhead"><h3>From ARMY creators</h3><span>Freebies and photocard designs other ARMY made</span></div>
+      <div class="pc-empty">Coming soon. We'll feature ARMY freebie makers here, with links to their own posts. Know a creator who should be here? <a href="#fix" data-goto="music">Tell us in Music ↓</a></div>
+    </div>
+
+    <div class="bgroup"><div class="bhead"><h3>Make your own with Canva</h3><span>Design one card, then print 9 on a page or order them</span></div>
+      <p class="pc-fast"><b>Fastest way:</b> skip Canva. Use the photocard maker above with “Your own photo”, then tap <b>Print sheets (9 per page)</b>. You get a page of 9 fronts and a page of 9 backs with cut marks, ready to print. Use Canva when you want your own layout or different photos on each card.</p>
+
+      <h4 class="pc-sub">1 · Design one card</h4>
+      <ol class="steps">
+        <li><b>Start a design.</b> In <a href="https://www.canva.com/" target="_blank" rel="noopener">Canva</a>, tap Create a design, then Custom size. Pick <b>mm</b> and enter <b>55 × 85</b> (standard K-pop photocard size).</li>
+        <li><b>Turn on print bleed</b> (File, then Rulers and margins, then Show print bleed) and stretch your photo past the edges so nothing white shows after cutting.</li>
+        <li><b>Add your photo and text.</b> Use your own concert photos, or upload a front you made above. Keep names and words at least 3 mm in from the edge.</li>
+        <li><b>Make the back</b> on page 2: your handle, the date and city, or a little message.</li>
+        <li><b>Save each side as a picture:</b> Share, then Download, File type <b>PNG</b>, all pages. You get one image for the front and one for the back. You'll use these in step 2.</li>
+      </ol>
+
+      <h4 class="pc-sub">2 · Print 9 cards on one page at home</h4>
+      <ol class="steps">
+        <li><b>Make a page-size design.</b> Create a design, Custom size, mm: <b>215.9 × 279.4</b> for US Letter, or <b>210 × 297</b> for A4.</li>
+        <li><b>Add your front.</b> Uploads, then upload the front PNG from step 1 and tap it to put it on the page.</li>
+        <li><b>Set its exact size.</b> With the card selected, tap <b>Position</b> in the top bar. Under <b>Advanced</b>, type width <b>55</b> and height <b>85</b> (turn the lock off if it changes the other number).</li>
+        <li><b>Make 9 and line them up.</b> Duplicate the card (Ctrl+D on a computer, or the duplicate button on a phone) until you have 9. Give each one these X and Y numbers in the same Advanced box. Cards sit edge to edge, so one cut separates two cards.
+          <div class="pc-grid" role="table" aria-label="Card positions in millimetres">
+            <div role="row"><span role="columnheader">Card</span><span role="columnheader">US Letter</span><span role="columnheader">A4</span></div>
+            <div role="row"><span role="rowheader">Left column</span><span role="cell">X 25.45</span><span role="cell">X 22.5</span></div>
+            <div role="row"><span role="rowheader">Middle column</span><span role="cell">X 80.45</span><span role="cell">X 77.5</span></div>
+            <div role="row"><span role="rowheader">Right column</span><span role="cell">X 135.45</span><span role="cell">X 132.5</span></div>
+            <div role="row"><span role="rowheader">Top row</span><span role="cell">Y 12.2</span><span role="cell">Y 21</span></div>
+            <div role="row"><span role="rowheader">Middle row</span><span role="cell">Y 97.2</span><span role="cell">Y 106</span></div>
+            <div role="row"><span role="rowheader">Bottom row</span><span role="cell">Y 182.2</span><span role="cell">Y 191</span></div>
+          </div>
+        </li>
+        <li><b>Make the backs.</b> Add a second page and repeat with the back PNG, using the same numbers. If every back is the same, you're done. If the backs are different, swap the left and right columns, because the page flips over.</li>
+        <li><b>Download:</b> Share, Download, <b>PDF Print</b>. No crop marks needed for this layout.</li>
+        <li><b>Print the fronts</b> (page 1) on 250–300 gsm cardstock or photo paper. In the print box choose <b>Actual size / 100%</b>, not “Fit to page”, and the best quality setting.</li>
+        <li><b>Print the backs.</b> Put the printed sheet back in the tray flipped over the <b>long edge</b> and print page 2. Try it on plain paper first and hold it up to a light to check the backs line up. Printing two sheets and gluing them back to back works too.</li>
+        <li><b>Cut and finish:</b> cut along the card edges with a paper trimmer (4 cuts each way), round the corners with a 3–4 mm corner punch, and sleeve or laminate them to make them last.</li>
+      </ol>
+
+      <h4 class="pc-sub">3 · Or have them printed</h4>
+      <ol class="steps">
+        <li><b>At a print shop</b> (Staples, FedEx Office or a local shop): bring or upload the 9-per-page PDF from section 2 (or the print sheets from the maker above). Ask for <b>double-sided on 100 lb cover cardstock</b> (about 270 gsm), <b>printed at actual size</b>, and ask them to cut the cards for you. Most shops can do it the same day for a small cutting fee.</li>
+        <li><b>From an online card printer:</b> they usually want one card per file. In your 55 × 85 mm Canva design, Download, <b>PDF Print</b>, and tick <b>Crop marks and bleed</b>. Upload the front and back where the site asks for them.</li>
+        <li><b>Pick the right size.</b> Choose a photocard or custom size of 55 × 85 mm (2.17 × 3.35 in). Regular business cards (3.5 × 2 in) are a different shape and will crop your design.</li>
+        <li><b>Options to ask for:</b> 300–350 gsm card, matte or gloss, and rounded corners (about 3 mm). Order a small test batch first to check the colors.</li>
+      </ol>
+      <p class="v-note">Please don't sell cards made from official BTS photos or BT21 characters. Those belong to HYBE and LINE FRIENDS. Free sharing and trading between ARMY is the spirit here.</p>
+      <div class="dn-btns">
+        <a class="btn ghost" data-pc="tut-yt" href="https://www.youtube.com/results?search_query=how+to+make+kpop+photocards+canva+print" target="_blank" rel="noopener">Watch Canva tutorials on YouTube ↗</a>
+        <a class="btn ghost" data-pc="tut-tt" href="https://www.tiktok.com/search?q=how%20to%20make%20photocards%20canva" target="_blank" rel="noopener">Photocard tips on TikTok ↗</a>
+      </div>
+    </div>
+
+    <div class="bgroup"><div class="bhead"><h3>Trading groups</h3><span>Swap freebies and photocards with other ARMY</span></div>
+      <div class="pc-empty">Coming soon: trusted ARMY trading groups.</div>
+      <ul class="tips">
+        <li><b>Trade by mail?</b> Use tracked shipping, and send to a P.O. box or pickup point if you can.</li>
+        <li><b>Never post your home address,</b> phone number or full name in a public group.</li>
+        <li><b>Trading in person</b> works best at the venue or in a busy public place, with a friend.</li>
+        <li><b>Under 18?</b> Ask a parent or guardian before trading with someone you don't know.</li>
+        <li><b>Check reviews or proof</b> of past trades before sending first.</li>
+      </ul>
+    </div>
+
+    <div class="bgroup kofi-card"><div class="bhead"><h3>Keep the freebies free</h3><span>Totally optional 💜</span></div>
+      <p class="help">The photocards, GIFs, loops and setlists here are free for every ARMY, with no ads. If DJ Spin That made your tour a little more fun, you can help cover hosting and design costs with a Ko-fi tip.</p>
+      <div class="dn-btns"><a class="btn kofi-btn" data-kofi="freebies" href="https://ko-fi.com/djspinthat0613" target="_blank" rel="noopener">☕ Love the tracker? Send a spin to keep it free &amp; updating 💜</a></div>
+      <p class="v-note">Tips go to running this fan site. They don't go to BTS, HYBE or BIGHIT MUSIC.</p>
+    </div>
+
+    <div class="bgroup"><div class="bhead"><h3>Find freebies</h3><span>BTS and BT21 freebie ideas on TikTok and YouTube</span></div><div class="bcards">
+        <a class="acard" href="https://www.tiktok.com/search?q=BTS%20freebies%20concert" target="_blank" rel="noopener" data-acct="freebies/tt-bts"><span class="aname">BTS freebies</span><span class="ahandle">TikTok</span><span class="adesc">Ideas ARMY hand out at concerts: photocards, stickers, bracelets and more.</span><span class="ago">Search TikTok ↗</span></a>
+        <a class="acard" href="https://www.tiktok.com/search?q=BT21%20freebies" target="_blank" rel="noopener" data-acct="freebies/tt-bt21"><span class="aname">BT21 freebies</span><span class="ahandle">TikTok</span><span class="adesc">Cute BT21-themed freebie ideas and hauls.</span><span class="ago">Search TikTok ↗</span></a>
+        <a class="acard" href="https://www.youtube.com/results?search_query=BTS+freebies+DIY+tutorial" target="_blank" rel="noopener" data-acct="freebies/yt-diy"><span class="aname">DIY freebie tutorials</span><span class="ahandle">YouTube</span><span class="adesc">Step-by-step videos for making stickers, photocards, keychains and bracelets.</span><span class="ago">Search YouTube ↗</span></a>
+        <a class="acard" href="https://www.youtube.com/results?search_query=BTS+concert+freebies+haul" target="_blank" rel="noopener" data-acct="freebies/yt-haul"><span class="aname">Freebie hauls</span><span class="ahandle">YouTube</span><span class="adesc">See what ARMY traded and collected at shows, for inspiration.</span><span class="ago">Search YouTube ↗</span></a>
+    </div></div>
+  </section>
+
   <section class="station golinks" id="armyLinks" aria-labelledby="armyLinksH">
-    <h2 id="armyLinksH"><small>Station 12 · Your turn on the decks</small>Be the DJ</h2>
+    <h2 id="armyLinksH"><small>Station 13 · Your turn on the decks</small>Be the DJ</h2>
     <div class="gl dj2 solo">
       <div class="dj2c rmx">
         <div class="dj2v" aria-hidden="true">
@@ -1862,7 +1996,7 @@ html[data-bday] .v2xf{background:linear-gradient(90deg,#ff2a4b,var(--bd) 50%,#a8
   </section>
 
   <section class="station golinks" id="chantsSt" aria-labelledby="chantsStH">
-    <h2 id="chantsStH"><small>Station 13 · Your part of the show</small>Be the crowd</h2>
+    <h2 id="chantsStH"><small>Station 14 · Your part of the show</small>Be the crowd</h2>
     <div class="gl dj2 solo">
       <div class="dj2c chn">
         <div class="dj2v" aria-hidden="true">
@@ -2002,114 +2136,6 @@ html[data-bday] .v2xf{background:linear-gradient(90deg,#ff2a4b,var(--bd) 50%,#a8
       </div></div>
   </section>
   </div>
-
-  <section class="station freebies" id="freebies">
-    <h2><small>Station 14 · Freebies, for ARMY by ARMY</small>Photocards, freebies and trading</h2>
-    <p class="help">Make a photocard for your night, learn to design and print your own, and find freebie ideas and trading groups. Everything here is free and fan-made.</p>
-
-    <div class="bgroup" id="pcMaker"><div class="bhead"><h3>Digital photocards</h3><span>Your night, as a DJ Spin That photocard</span></div>
-      <p class="help">Pick a show, a color and a style. You get a front and a back at standard photocard size (55 × 85 mm), ready to save, share or print.</p>
-      <div class="pc-controls">
-        <div class="field"><label for="pcShow">Show</label><select id="pcShow"><option>Loading shows…</option></select></div>
-        <div class="field"><label for="pcTheme">Color</label><select id="pcTheme"><option value="">Borahae purple</option></select></div>
-        <div class="field"><label for="pcStyle">Style</label><select id="pcStyle"><option value="brand">DJ Spin That</option><option value="plain">Plain (no logo or website)</option></select></div>
-      </div>
-      <div class="pc-photo">
-        <label class="btn ghost pc-pick" for="pcFile">＋ Add your photo</label><input id="pcFile" type="file" accept="image/*" hidden>
-        <span class="pc-photo-note">Optional. Your photo stays on your device: it's never uploaded to this site.</span>
-        <div class="pc-adjust" id="pcAdjust" hidden>
-          <label>Zoom <input type="range" id="pcZoom" min="1" max="3" step="0.01" value="1"></label>
-          <span class="pc-photo-note">Drag the photo on the front to move it.</span>
-          <button type="button" class="btn ghost" id="pcRemove">Remove photo</button>
-        </div>
-      </div>
-      <div class="seg pc-side" role="group" aria-label="Show side"><button type="button" data-side="front" aria-pressed="true">Front</button><button type="button" data-side="back" aria-pressed="false">Back</button></div>
-      <div class="pc-preview"><canvas id="pcFront" width="650" height="1004" aria-label="Photocard front"></canvas><canvas id="pcBack" width="650" height="1004" aria-label="Photocard back"></canvas></div>
-      <div class="dn-btns">
-        <button class="btn" type="button" id="pcDlFront">Save front</button>
-        <button class="btn ghost" type="button" id="pcDlBack">Save back</button>
-        <button class="btn ghost" type="button" id="pcDlSheet">Print sheets (9 per page) ↓</button>
-      </div>
-      <p class="v-note">Use photos you took yourself or have permission to use, and keep cards free: never sell cards made with official photos. Print sheets are US Letter at 300 dpi: one page of fronts and one page of backs. Print both at 100% size ("Actual size"), not "Fit to page". Want different photos on each card, or to order them printed? See the Canva steps below.</p>
-    </div>
-
-    <div class="bgroup"><div class="bhead"><h3>From ARMY creators</h3><span>Freebies and photocard designs other ARMY made</span></div>
-      <div class="pc-empty">Coming soon. We'll feature ARMY freebie makers here, with links to their own posts. Know a creator who should be here? <a href="#fix" data-goto="music">Tell us in Music ↓</a></div>
-    </div>
-
-    <div class="bgroup"><div class="bhead"><h3>Make your own with Canva</h3><span>Design one card, then print 9 on a page or order them</span></div>
-      <p class="pc-fast"><b>Fastest way:</b> skip Canva. Use the photocard maker above with “Your own photo”, then tap <b>Print sheets (9 per page)</b>. You get a page of 9 fronts and a page of 9 backs with cut marks, ready to print. Use Canva when you want your own layout or different photos on each card.</p>
-
-      <h4 class="pc-sub">1 · Design one card</h4>
-      <ol class="steps">
-        <li><b>Start a design.</b> In <a href="https://www.canva.com/" target="_blank" rel="noopener">Canva</a>, tap Create a design, then Custom size. Pick <b>mm</b> and enter <b>55 × 85</b> (standard K-pop photocard size).</li>
-        <li><b>Turn on print bleed</b> (File, then Rulers and margins, then Show print bleed) and stretch your photo past the edges so nothing white shows after cutting.</li>
-        <li><b>Add your photo and text.</b> Use your own concert photos, or upload a front you made above. Keep names and words at least 3 mm in from the edge.</li>
-        <li><b>Make the back</b> on page 2: your handle, the date and city, or a little message.</li>
-        <li><b>Save each side as a picture:</b> Share, then Download, File type <b>PNG</b>, all pages. You get one image for the front and one for the back. You'll use these in step 2.</li>
-      </ol>
-
-      <h4 class="pc-sub">2 · Print 9 cards on one page at home</h4>
-      <ol class="steps">
-        <li><b>Make a page-size design.</b> Create a design, Custom size, mm: <b>215.9 × 279.4</b> for US Letter, or <b>210 × 297</b> for A4.</li>
-        <li><b>Add your front.</b> Uploads, then upload the front PNG from step 1 and tap it to put it on the page.</li>
-        <li><b>Set its exact size.</b> With the card selected, tap <b>Position</b> in the top bar. Under <b>Advanced</b>, type width <b>55</b> and height <b>85</b> (turn the lock off if it changes the other number).</li>
-        <li><b>Make 9 and line them up.</b> Duplicate the card (Ctrl+D on a computer, or the duplicate button on a phone) until you have 9. Give each one these X and Y numbers in the same Advanced box. Cards sit edge to edge, so one cut separates two cards.
-          <div class="pc-grid" role="table" aria-label="Card positions in millimetres">
-            <div role="row"><span role="columnheader">Card</span><span role="columnheader">US Letter</span><span role="columnheader">A4</span></div>
-            <div role="row"><span role="rowheader">Left column</span><span role="cell">X 25.45</span><span role="cell">X 22.5</span></div>
-            <div role="row"><span role="rowheader">Middle column</span><span role="cell">X 80.45</span><span role="cell">X 77.5</span></div>
-            <div role="row"><span role="rowheader">Right column</span><span role="cell">X 135.45</span><span role="cell">X 132.5</span></div>
-            <div role="row"><span role="rowheader">Top row</span><span role="cell">Y 12.2</span><span role="cell">Y 21</span></div>
-            <div role="row"><span role="rowheader">Middle row</span><span role="cell">Y 97.2</span><span role="cell">Y 106</span></div>
-            <div role="row"><span role="rowheader">Bottom row</span><span role="cell">Y 182.2</span><span role="cell">Y 191</span></div>
-          </div>
-        </li>
-        <li><b>Make the backs.</b> Add a second page and repeat with the back PNG, using the same numbers. If every back is the same, you're done. If the backs are different, swap the left and right columns, because the page flips over.</li>
-        <li><b>Download:</b> Share, Download, <b>PDF Print</b>. No crop marks needed for this layout.</li>
-        <li><b>Print the fronts</b> (page 1) on 250–300 gsm cardstock or photo paper. In the print box choose <b>Actual size / 100%</b>, not “Fit to page”, and the best quality setting.</li>
-        <li><b>Print the backs.</b> Put the printed sheet back in the tray flipped over the <b>long edge</b> and print page 2. Try it on plain paper first and hold it up to a light to check the backs line up. Printing two sheets and gluing them back to back works too.</li>
-        <li><b>Cut and finish:</b> cut along the card edges with a paper trimmer (4 cuts each way), round the corners with a 3–4 mm corner punch, and sleeve or laminate them to make them last.</li>
-      </ol>
-
-      <h4 class="pc-sub">3 · Or have them printed</h4>
-      <ol class="steps">
-        <li><b>At a print shop</b> (Staples, FedEx Office or a local shop): bring or upload the 9-per-page PDF from section 2 (or the print sheets from the maker above). Ask for <b>double-sided on 100 lb cover cardstock</b> (about 270 gsm), <b>printed at actual size</b>, and ask them to cut the cards for you. Most shops can do it the same day for a small cutting fee.</li>
-        <li><b>From an online card printer:</b> they usually want one card per file. In your 55 × 85 mm Canva design, Download, <b>PDF Print</b>, and tick <b>Crop marks and bleed</b>. Upload the front and back where the site asks for them.</li>
-        <li><b>Pick the right size.</b> Choose a photocard or custom size of 55 × 85 mm (2.17 × 3.35 in). Regular business cards (3.5 × 2 in) are a different shape and will crop your design.</li>
-        <li><b>Options to ask for:</b> 300–350 gsm card, matte or gloss, and rounded corners (about 3 mm). Order a small test batch first to check the colors.</li>
-      </ol>
-      <p class="v-note">Please don't sell cards made from official BTS photos or BT21 characters. Those belong to HYBE and LINE FRIENDS. Free sharing and trading between ARMY is the spirit here.</p>
-      <div class="dn-btns">
-        <a class="btn ghost" data-pc="tut-yt" href="https://www.youtube.com/results?search_query=how+to+make+kpop+photocards+canva+print" target="_blank" rel="noopener">Watch Canva tutorials on YouTube ↗</a>
-        <a class="btn ghost" data-pc="tut-tt" href="https://www.tiktok.com/search?q=how%20to%20make%20photocards%20canva" target="_blank" rel="noopener">Photocard tips on TikTok ↗</a>
-      </div>
-    </div>
-
-    <div class="bgroup"><div class="bhead"><h3>Trading groups</h3><span>Swap freebies and photocards with other ARMY</span></div>
-      <div class="pc-empty">Coming soon: trusted ARMY trading groups.</div>
-      <ul class="tips">
-        <li><b>Trade by mail?</b> Use tracked shipping, and send to a P.O. box or pickup point if you can.</li>
-        <li><b>Never post your home address,</b> phone number or full name in a public group.</li>
-        <li><b>Trading in person</b> works best at the venue or in a busy public place, with a friend.</li>
-        <li><b>Under 18?</b> Ask a parent or guardian before trading with someone you don't know.</li>
-        <li><b>Check reviews or proof</b> of past trades before sending first.</li>
-      </ul>
-    </div>
-
-    <div class="bgroup kofi-card"><div class="bhead"><h3>Keep the freebies free</h3><span>Totally optional 💜</span></div>
-      <p class="help">The photocards, GIFs, loops and setlists here are free for every ARMY, with no ads. If DJ Spin That made your tour a little more fun, you can help cover hosting and design costs with a Ko-fi tip.</p>
-      <div class="dn-btns"><a class="btn kofi-btn" data-kofi="freebies" href="https://ko-fi.com/djspinthat0613" target="_blank" rel="noopener">☕ Love the tracker? Send a spin to keep it free &amp; updating 💜</a></div>
-      <p class="v-note">Tips go to running this fan site. They don't go to BTS, HYBE or BIGHIT MUSIC.</p>
-    </div>
-
-    <div class="bgroup"><div class="bhead"><h3>Find freebies</h3><span>BTS and BT21 freebie ideas on TikTok and YouTube</span></div><div class="bcards">
-        <a class="acard" href="https://www.tiktok.com/search?q=BTS%20freebies%20concert" target="_blank" rel="noopener" data-acct="freebies/tt-bts"><span class="aname">BTS freebies</span><span class="ahandle">TikTok</span><span class="adesc">Ideas ARMY hand out at concerts: photocards, stickers, bracelets and more.</span><span class="ago">Search TikTok ↗</span></a>
-        <a class="acard" href="https://www.tiktok.com/search?q=BT21%20freebies" target="_blank" rel="noopener" data-acct="freebies/tt-bt21"><span class="aname">BT21 freebies</span><span class="ahandle">TikTok</span><span class="adesc">Cute BT21-themed freebie ideas and hauls.</span><span class="ago">Search TikTok ↗</span></a>
-        <a class="acard" href="https://www.youtube.com/results?search_query=BTS+freebies+DIY+tutorial" target="_blank" rel="noopener" data-acct="freebies/yt-diy"><span class="aname">DIY freebie tutorials</span><span class="ahandle">YouTube</span><span class="adesc">Step-by-step videos for making stickers, photocards, keychains and bracelets.</span><span class="ago">Search YouTube ↗</span></a>
-        <a class="acard" href="https://www.youtube.com/results?search_query=BTS+concert+freebies+haul" target="_blank" rel="noopener" data-acct="freebies/yt-haul"><span class="aname">Freebie hauls</span><span class="ahandle">YouTube</span><span class="adesc">See what ARMY traded and collected at shows, for inspiration.</span><span class="ago">Search YouTube ↗</span></a>
-    </div></div>
-  </section>
 
   <section class="station gifs" id="gifs">
     <h2><small>Station 15 · GIF corner</small>GIFs to share</h2>
@@ -2816,7 +2842,7 @@ function pcQRFor(sh){return new Promise(res=>{if(!window.QRCode){pcQR=null;retur
   const c=d.querySelector("canvas");pcQR=c||null;res()})}
 let pcFontsReady=null;
 function pcFonts(){return pcFontsReady||(pcFontsReady=Promise.all(["700 40px 'Gowun Batang'","800 40px Outfit","400 20px Outfit","600 20px 'JetBrains Mono'","500 20px 'JetBrains Mono'"].map(f=>document.fonts.load(f).catch(()=>{}))))}
-async function drawPc(){const sh=pcShow();if(!sh)return;const th=pcTheme();await pcFonts();await pcQRFor(sh);
+var drawPc=async function(){const sh=pcShow();if(!sh)return;const th=pcTheme();await pcFonts();await pcQRFor(sh);
   drawFront($("#pcFront").getContext("2d"),sh,th);drawBack($("#pcBack").getContext("2d"),sh,th)}
 function pcName(sh,side){return `${pcPlain()?"":"djspinthat-"}photocard-${showSlug(sh)}-${side}.png`}
 function saveCanvas(c,name){c.toBlob(b=>{const a=document.createElement("a");a.href=URL.createObjectURL(b);a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1500)},"image/png")}
@@ -2830,7 +2856,7 @@ $("#pcFile").addEventListener("change",e=>{const f=e.target.files&&e.target.file
   im.onload=()=>{pcImg=im;pcPan={x:0,y:0};pcZoomV=1;$("#pcZoom").value=1;$("#pcAdjust").hidden=false;$("#pcFront").classList.add("has-photo");$(".pc-pick").textContent="Change photo";drawPc();track("freebies/photocard-photo")};
   im.onerror=()=>{URL.revokeObjectURL(url);alert("That photo couldn't be opened. Try a JPG or PNG.")};im.src=url;e.target.value=""});
 $("#pcZoom").addEventListener("input",e=>{pcZoomV=+e.target.value;drawPc()});
-$("#pcRemove").addEventListener("click",()=>{pcImg=null;$("#pcAdjust").hidden=true;$("#pcFront").classList.remove("has-photo");$(".pc-pick").textContent="＋ Add your photo";drawPc()});
+$("#pcRemove").addEventListener("click",()=>{pcImg=null;$("#pcAdjust").hidden=true;$("#pcFront").classList.remove("has-photo");$(".pc-pick").textContent="＋ Add your own photo to the front";drawPc()});
 (()=>{const cv=$("#pcFront");let drag=null;
   cv.addEventListener("pointerdown",e=>{if(!pcImg)return;const r=cv.getBoundingClientRect();drag={x:e.clientX,y:e.clientY,px:pcPan.x,py:pcPan.y,k:PC_W/r.width};cv.setPointerCapture(e.pointerId)});
   cv.addEventListener("pointermove",e=>{if(!drag)return;pcPan.x=drag.px+(e.clientX-drag.x)*drag.k;pcPan.y=drag.py+(e.clientY-drag.y)*drag.k;drawPc()});
@@ -2839,6 +2865,191 @@ $("#pcShow").addEventListener("change",drawPc);$("#pcTheme").addEventListener("c
 $("#pcDlFront").addEventListener("click",()=>{const sh=pcShow();if(!sh)return;saveCanvas(roundedCopy($("#pcFront")),pcName(sh,"front"));track("freebies/photocard-front/"+showSlug(sh))});
 $("#pcDlBack").addEventListener("click",()=>{const sh=pcShow();if(!sh)return;saveCanvas(roundedCopy($("#pcBack")),pcName(sh,"back"));track("freebies/photocard-back/"+showSlug(sh))});
 $("#pcDlSheet").addEventListener("click",()=>{const sh=pcShow();if(!sh)return;saveCanvas(sheet($("#pcFront")),pcName(sh,"print-fronts"));setTimeout(()=>saveCanvas(sheet($("#pcBack")),pcName(sh,"print-backs")),700);track("freebies/photocard-sheet/"+showSlug(sh))});
+/* ---------- Freebies: make it move (flip GIF / video, share) ---------- */
+const PCGIF=(()=>{
+// ---------- GIF encoder ----------
+class Bytes {
+  constructor(n) { this.b = new Uint8Array(n); this.n = 0; }
+  grow(k) { if (this.n + k > this.b.length) { const nb = new Uint8Array(Math.max(this.b.length * 2, this.n + k)); nb.set(this.b.subarray(0, this.n)); this.b = nb; } }
+  byte(v) { this.grow(1); this.b[this.n++] = v; }
+  u16(v) { this.byte(v & 255); this.byte(v >> 8 & 255); }
+  arr(a) { this.grow(a.length); this.b.set(a, this.n); this.n += a.length; }
+  str(s) { for (let i = 0; i < s.length; i++) this.byte(s.charCodeAt(i)); }
+  out() { return this.b.subarray(0, this.n); }
+}
+function palette(px) {
+  const n = px.length >> 2, step = Math.max(1, Math.floor(n / 30000)), cols = [];
+  for (let i = 0; i < n; i += step) { const o = i << 2; cols.push((px[o] << 16) | (px[o + 1] << 8) | px[o + 2]); }
+  let boxes = [cols];
+  const chan = (c, k) => (c >> (16 - 8 * k)) & 255;
+  while (boxes.length < 256) {
+    let bi = -1, best = -1, axis = 0;
+    boxes.forEach((bx, i) => {
+      if (bx.length < 2) return;
+      for (let k = 0; k < 3; k++) {
+        let lo = 255, hi = 0; for (const c of bx) { const v = chan(c, k); if (v < lo) lo = v; if (v > hi) hi = v; }
+        const sc = (hi - lo) * Math.sqrt(bx.length); if (sc > best) { best = sc; bi = i; axis = k; }
+      }
+    });
+    if (bi < 0 || best <= 0) break;
+    const bx = boxes[bi].sort((a, b) => chan(a, axis) - chan(b, axis)), mid = bx.length >> 1;
+    boxes.splice(bi, 1, bx.slice(0, mid), bx.slice(mid));
+  }
+  const pal = new Uint8Array(768);
+  boxes.forEach((bx, j) => { let r = 0, g = 0, b = 0; for (const c of bx) { r += c >> 16 & 255; g += c >> 8 & 255; b += c & 255; } const m = bx.length || 1; pal[j * 3] = r / m; pal[j * 3 + 1] = g / m; pal[j * 3 + 2] = b / m; });
+  return { pal, size: Math.max(2, boxes.length) };
+}
+const near = new Int16Array(1 << 18);
+function mapPixels(px, P) {
+  near.fill(-1);
+  const { pal, size } = P, n = px.length >> 2, out = new Uint8Array(n);
+  for (let i = 0; i < n; i++) {
+    const o = i << 2, r = px[o], g = px[o + 1], b = px[o + 2], key = (r >> 2) << 12 | (g >> 2) << 6 | (b >> 2);
+    let c = near[key];
+    if (c < 0) { let bd = 1e9; for (let j = 0; j < size; j++) { const dr = r - pal[j * 3], dg = g - pal[j * 3 + 1], db = b - pal[j * 3 + 2], dd = 2 * dr * dr + 4 * dg * dg + 3 * db * db; if (dd < bd) { bd = dd; c = j; } } near[key] = c; }
+    out[i] = c;
+  }
+  return out;
+}
+const dict = new Int16Array(4096 * 256);
+function lzw(ind, out) {
+  out.byte(8);
+  const t = new Bytes(ind.length + 1024);
+  let size = 9, next = 258, acc = 0, bits = 0;
+  const emit = code => { acc |= code << bits; bits += size; while (bits >= 8) { t.byte(acc & 255); acc >>>= 8; bits -= 8; } };
+  dict.fill(-1); emit(256);
+  let pre = ind[0];
+  for (let i = 1; i < ind.length; i++) {
+    const k = ind[i], key = pre << 8 | k, c = dict[key];
+    if (c >= 0) { pre = c; continue; }
+    emit(pre);
+    if (next === 4096) { emit(256); next = 258; size = 9; dict.fill(-1); }
+    else { if (next >= 1 << size) size++; dict[key] = next++; }
+    pre = k;
+  }
+  emit(pre); emit(257); if (bits > 0) t.byte(acc & 255);
+  const d = t.out();
+  for (let i = 0; i < d.length; i += 255) { const m = Math.min(255, d.length - i); out.byte(m); out.arr(d.subarray(i, i + m)); }
+  out.byte(0);
+}
+function gifStart(out, W, H) { out.str("GIF89a"); out.u16(W); out.u16(H); out.byte(0x70); out.byte(0); out.byte(0); out.byte(0x21); out.byte(0xFF); out.byte(11); out.str("NETSCAPE2.0"); out.byte(3); out.byte(1); out.u16(0); out.byte(0); }
+function gifAdd(out, ctx, W, H, delayCs) {
+  const px = ctx.getImageData(0, 0, W, H).data, P = palette(px), ind = mapPixels(px, P);
+  out.byte(0x21); out.byte(0xF9); out.byte(4); out.byte(0); out.u16(delayCs); out.byte(0); out.byte(0);
+  out.byte(0x2C); out.u16(0); out.u16(0); out.u16(W); out.u16(H); out.byte(0x87); out.arr(P.pal);
+  lzw(ind, out);
+}
+
+
+return {Bytes,gifStart,gifAdd}})();
+let pcClip=null; // {kind:"video",el,dur} | {kind:"frames",frames:[{bm,d}],dur} | {kind:"img",el,dur}
+const PCF={front:2,flip:.6};
+const pcBackDur=()=>pcClip?Math.max(2,Math.min(5,pcClip.dur||3)):2;
+const pcShareText=()=>pcPlain()?"My BTS ARIRANG photocard 💜":"My BTS ARIRANG photocard 💜 Make yours at https://djspinthat.net/#freebies";
+function pcClipFrame(t){if(!pcClip)return null;if(pcClip.kind!=="frames")return pcClip.el;
+  const fr=pcClip.frames;let x=(t*1000)%(pcClip.dur*1000);for(const f of fr){if(x<f.d)return f.bm;x-=f.d}return fr[fr.length-1].bm}
+function drawClipBack(ctx,src,th){pcBg(ctx,th.c);if(!src)return;
+  const iw=src.videoWidth||src.naturalWidth||src.width,ih=src.videoHeight||src.naturalHeight||src.height;if(!iw||!ih)return;
+  const sc=Math.max(PC_W/iw,PC_H/ih),dw=iw*sc,dh=ih*sc;ctx.drawImage(src,(PC_W-dw)/2,(PC_H-dh)/2,dw,dh);
+  if(pcPlain())return;
+  const g=ctx.createLinearGradient(0,PC_H-230,0,PC_H);g.addColorStop(0,"rgba(12,6,22,0)");g.addColorStop(1,"rgba(12,6,22,.9)");ctx.fillStyle=g;ctx.fillRect(0,PC_H-230,PC_W,230);
+  ctx.textAlign="center";ctx.fillStyle="#fff";ctx.font="800 34px Outfit";ctx.fillText("DJ SPIN THAT",PC_W/2,PC_H-104);
+  ctx.fillStyle=th.t;ctx.font="700 30px 'JetBrains Mono'";ctx.fillText("▶ djspinthat.net",PC_W/2,PC_H-56)}
+function pcTimeline(){const B=pcBackDur(),F=PCF.front,L=PCF.flip;return{B,F,L,total:F+L+B+L}}
+// draw the whole animated card at time t onto ctx (W×H)
+function pcDrawAt(ctx,W,H,t,tl,backCv){const th=pcTheme();
+  ctx.fillStyle="#110A1D";ctx.fillRect(0,0,W,H);
+  let side="front",sx=1;
+  if(t<tl.F)side="front";
+  else if(t<tl.F+tl.L){const p=(t-tl.F)/tl.L;sx=Math.abs(Math.cos(Math.PI*p));side=p<.5?"front":"back"}
+  else if(t<tl.F+tl.L+tl.B)side="back";
+  else{const p=Math.min(1,(t-tl.F-tl.L-tl.B)/tl.L);sx=Math.abs(Math.cos(Math.PI*p));side=p<.5?"back":"front"}
+  let src=$("#pcFront");
+  if(side==="back"){if(pcClip){drawClipBack(backCv.getContext("2d"),pcClipFrame(Math.max(0,t-tl.F-tl.L)),th);src=backCv}else src=$("#pcBack")}
+  const s=W/PC_W;ctx.save();ctx.translate(W/2,0);ctx.scale(Math.max(.02,sx)*s,s);ctx.translate(-PC_W/2,0);rr(ctx,0,0,PC_W,PC_H,47);ctx.clip();ctx.drawImage(src,0,0);
+  if(sx<1){ctx.fillStyle="rgba(0,0,0,"+((1-sx)*.45).toFixed(3)+")";ctx.fillRect(0,0,PC_W,PC_H)}ctx.restore()}
+const pcSeek=(v,t)=>new Promise(res=>{if(Math.abs(v.currentTime-t)<1e-3&&v.readyState>=2)return res();const done=()=>{v.removeEventListener("seeked",done);clearTimeout(to);res()};const to=setTimeout(done,3000);v.addEventListener("seeked",done);v.currentTime=t});
+let pcBusy=false;
+function pcSetBusy(on){pcBusy=on;["#pcMakeGif","#pcMakeVid"].forEach(s=>$(s).disabled=on);$("#pcBar").hidden=!on;if(on)$("#pcBar i").style.width="0%"}
+const pcProg=p=>{$("#pcBar i").style.width=(p*100).toFixed(1)+"%"};
+const pcSize=b=>b<1048576?Math.round(b/1024)+" KB":(b/1048576).toFixed(1)+" MB";
+function pcFile(blob,name,type){try{return new File([blob],name,{type})}catch(e){return null}}
+function pcCanShare(files){try{return!!(files.length&&files.every(Boolean)&&navigator.canShare&&navigator.canShare({files}))}catch(e){return false}}
+async function pcShare(files,hint){try{await navigator.share({files,text:pcShareText()});hint.innerHTML='<span class="ok">Shared ✓</span>';track("freebies/photocard-share")}
+  catch(e){hint.textContent=e&&e.name==="AbortError"?"":"Sharing didn't work here. Tap Save, then post it from your Photos."}}
+function pcSaveBlob(blob,name){const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},60000)}
+function pcResult(blob,name,kind){const url=URL.createObjectURL(blob),fig=document.createElement("figure");fig.className="pc-res";
+  const type=kind==="gif"?"image/gif":(blob.type||"video/mp4"),file=pcFile(blob,name,type),can=pcCanShare([file]);
+  fig.innerHTML=(kind==="gif"?`<img src="${url}" alt="Your flip photocard GIF">`:`<video src="${url}" muted loop playsinline autoplay controls></video>`)+
+   `<figcaption>${kind==="gif"?"Flip GIF":"Flip video"} · ${pcSize(blob.size)}</figcaption><div class="dn-btns">${can?'<button type="button" class="btn" data-a="share">📤 Share</button>':""}<button type="button" class="btn ${can?"ghost":""}" data-a="save">⬇ Save</button></div><p class="pc-hint" aria-live="polite"></p>`;
+  const hint=fig.querySelector(".pc-hint");
+  const sh=fig.querySelector('[data-a="share"]');if(sh)sh.onclick=()=>pcShare([file],hint);
+  fig.querySelector('[data-a="save"]').onclick=()=>{pcSaveBlob(blob,name);hint.innerHTML='<span class="ok">Saved ✓</span> Check your Downloads (on iPhone: Files → Downloads).';track("freebies/photocard-save-"+kind)};
+  const box=$("#pcResults");box.prepend(fig);while(box.children.length>2)box.lastChild.remove()}
+const pcFileName=ext=>{const sh=pcShow();return `${pcPlain()?"":"djspinthat-"}flip-photocard-${sh?showSlug(sh):"card"}.${ext}`};
+$("#pcMakeGif").addEventListener("click",async()=>{if(pcBusy||!pcShow())return;await drawPc();pcSetBusy(true);
+  const W=400,H=Math.round(PC_H*400/PC_W),cv=document.createElement("canvas");cv.width=W;cv.height=H;const ctx=cv.getContext("2d",{willReadFrequently:true});
+  const backCv=document.createElement("canvas");backCv.width=PC_W;backCv.height=PC_H;
+  const tl=pcTimeline(),NF=8,FCS=Math.round(tl.L*100/NF),frames=[];
+  frames.push({t:0,cs:Math.round(tl.F*100)});
+  for(let i=1;i<NF;i++)frames.push({t:tl.F+tl.L*i/NF,cs:FCS});
+  if(pcClip&&pcClip.kind!=="img"){const n=Math.round(tl.B*10);for(let i=0;i<n;i++)frames.push({t:tl.F+tl.L+i/10+.001,cs:10})}
+  else frames.push({t:tl.F+tl.L+.01,cs:Math.round(tl.B*100)});
+  for(let i=1;i<NF;i++)frames.push({t:tl.F+tl.L+tl.B+tl.L*i/NF,cs:FCS});
+  const out=new PCGIF.Bytes(1<<22);PCGIF.gifStart(out,W,H);const vid=pcClip&&pcClip.kind==="video"?pcClip.el:null;
+  try{if(vid)vid.pause();
+    for(let i=0;i<frames.length;i++){const f=frames[i],bt=f.t-tl.F-tl.L;
+      if(vid&&bt>=0&&bt<=tl.B)await pcSeek(vid,Math.min(bt,vid.duration-.05));
+      pcDrawAt(ctx,W,H,f.t,tl,backCv);PCGIF.gifAdd(out,ctx,W,H,f.cs);pcProg((i+1)/frames.length);
+      $("#pcStatus").textContent=`Making your GIF… ${Math.round((i+1)/frames.length*100)}%`;if(i%2===0)await new Promise(r=>setTimeout(r,0))}
+    out.byte(0x3B);const blob=new Blob([out.out()],{type:"image/gif"});pcResult(blob,pcFileName("gif"),"gif");
+    $("#pcStatus").innerHTML='<span class="ok">Your flip GIF is ready ↓</span>';track("freebies/photocard-gif")}
+  catch(err){$("#pcStatus").textContent="Something went wrong making the GIF. Try a shorter clip."}
+  finally{pcSetBusy(false);if(vid){vid.currentTime=0}}});
+function pcMime(){const o=["video/mp4;codecs=avc1.42E01E","video/mp4;codecs=avc1","video/mp4","video/webm;codecs=vp9","video/webm"];return window.MediaRecorder&&MediaRecorder.isTypeSupported?o.find(m=>MediaRecorder.isTypeSupported(m)):null}
+$("#pcMakeVid").addEventListener("click",async()=>{if(pcBusy||!pcShow())return;const mime=pcMime();
+  if(!mime){$("#pcStatus").textContent="This browser can't make videos. Tap Make flip GIF instead.";return}
+  await drawPc();pcSetBusy(true);const W=PC_W,H=PC_H,cv=document.createElement("canvas");cv.width=W;cv.height=H;const ctx=cv.getContext("2d");
+  const backCv=document.createElement("canvas");backCv.width=PC_W;backCv.height=PC_H;const tl=pcTimeline(),total=tl.total+.2;
+  const vid=pcClip&&pcClip.kind==="video"?pcClip.el:null;if(vid){vid.pause();await pcSeek(vid,0)}
+  pcDrawAt(ctx,W,H,0,tl,backCv);
+  const rec=new MediaRecorder(cv.captureStream(30),{mimeType:mime,videoBitsPerSecond:5e6}),chunks=[];rec.ondataavailable=e=>{if(e.data&&e.data.size)chunks.push(e.data)};
+  const stopped=new Promise(r=>rec.onstop=r);rec.start(250);const t0=performance.now();
+  $("#pcStatus").textContent=`Recording your video… keep this page open (${Math.ceil(total)} seconds)`;
+  await new Promise(done=>{const tick=()=>{const t=(performance.now()-t0)/1000,tt=Math.min(t,tl.total-.001);
+    if(vid){const bt=tt-tl.F-tl.L;if(bt>=0&&bt<tl.B){if(vid.paused)vid.play().catch(()=>{})}else if(!vid.paused)vid.pause()}
+    pcDrawAt(ctx,W,H,tt,tl,backCv);pcProg(Math.min(1,t/total));if(t>=total)return done();setTimeout(tick,1000/30)};tick()});
+  rec.stop();await stopped;const ext=mime.includes("mp4")?"mp4":"webm",blob=new Blob(chunks,{type:mime.split(";")[0]});
+  pcResult(blob,pcFileName(ext),"video");pcSetBusy(false);if(vid){vid.pause();vid.currentTime=0}
+  $("#pcStatus").innerHTML='<span class="ok">Your flip video is ready ↓</span>'+(ext==="webm"?" This browser made a WebM, which iPhones can't play. The GIF works everywhere.":"");track("freebies/photocard-video")});
+async function pcLoadClip(f){$("#pcStatus").textContent="Loading…";pcClip=null;
+  try{
+    if(f.type.startsWith("video/")){const v=$("#pcClipVid");v.src=URL.createObjectURL(f);v.muted=true;v.playsInline=true;
+      await new Promise((ok,no)=>{v.onloadeddata=ok;v.onerror=no;v.load()});pcClip={kind:"video",el:v,dur:v.duration||3}}
+    else if(f.type==="image/gif"&&window.ImageDecoder){const dec=new ImageDecoder({data:f.stream(),type:"image/gif"});await dec.tracks.ready;
+      const n=Math.min(dec.tracks.selectedTrack.frameCount,80),frames=[];let dur=0;
+      for(let i=0;i<n;i++){const {image}=await dec.decode({frameIndex:i});const d=Math.max(20,(image.duration||100000)/1000);
+        const c=document.createElement("canvas");c.width=image.displayWidth;c.height=image.displayHeight;c.getContext("2d").drawImage(image,0,0);image.close();frames.push({bm:c,d});dur+=d}
+      pcClip={kind:"frames",frames,dur:Math.max(.5,dur/1000)}}
+    else{const im=new Image();im.src=URL.createObjectURL(f);await im.decode();pcClip={kind:"img",el:im,dur:3}}
+    $("#pcClipPick").textContent="Change the back";$("#pcClipRemove").hidden=false;
+    const bc=$("#pcBack").getContext("2d");drawClipBack(bc,pcClipFrame(0),pcTheme());
+    $("#pcStatus").innerHTML=f.type==="image/gif"&&!window.ImageDecoder?"Added. On this browser a GIF may not move on the card. A short video always does.":'<span class="ok">Added ✓</span> Now tap Make flip GIF or Make flip video.';
+    track("freebies/photocard-back-"+pcClip.kind)}
+  catch(e){pcClip=null;$("#pcStatus").textContent="That file couldn't be opened. Try a photo, a GIF or a short MP4 / MOV video."}}
+$("#pcClip").addEventListener("change",e=>{const f=e.target.files&&e.target.files[0];if(f)pcLoadClip(f);e.target.value=""});
+$("#pcClipRemove").addEventListener("click",()=>{pcClip=null;$("#pcClipRemove").hidden=true;$("#pcClipPick").textContent="＋ Add your own photo, GIF or video for the back";$("#pcStatus").textContent="";drawPc()});
+// keep the back preview showing their clip after other changes
+const _drawPc=drawPc;drawPc=async function(){await _drawPc();if(pcClip)drawClipBack($("#pcBack").getContext("2d"),pcClipFrame(0),pcTheme())};
+// share the still card (front + back)
+(()=>{const b=$("#pcShare");if(!b)return;
+  if(!(navigator.canShare&&window.File)){b.hidden=true;return}
+  b.addEventListener("click",async()=>{const sh=pcShow();if(!sh)return;const hint=$("#pcShareHint");
+    const blobOf=c=>new Promise(r=>roundedCopy(c).toBlob(r,"image/png"));
+    const files=[pcFile(await blobOf($("#pcFront")),pcName(sh,"front"),"image/png"),pcFile(await blobOf($("#pcBack")),pcName(sh,"back"),"image/png")];
+    if(!pcCanShare(files)){hint.textContent="Sharing isn't available here. Use Save front and Save back.";return}
+    pcShare(files,hint)})})();
+
 document.addEventListener("click",e=>{const a=e.target.closest("#freebies a[data-goto]");if(a){e.preventDefault();setTab(a.dataset.goto);setTimeout(()=>{const f=$("#fixDetails");if(f)f.open=true;const x=$("#fix");if(x)x.scrollIntoView()},50)}
   const b=e.target.closest("[data-pc]");if(b)track("freebies/"+b.dataset.pc)});
 
@@ -3008,7 +3219,7 @@ function syncFixFromCity(){ if(!fixCity.dataset.touched){fixCity.value=citySel.v
 fixCity.addEventListener("change",()=>fixCity.dataset.touched="1");
 
 /* ---------- Tabs, find your show, share links ---------- */
-const TAB_SECTIONS={spin:["home2"],tour:["city","sched","bdays","tourLinks","watch"],music:["stream","disco","credits","units","vault","fix"],army:["armyLinks","chantsSt","freebies","gifs"],tv:["burrow"]};
+const TAB_SECTIONS={spin:["home2"],tour:["city","sched","bdays","tourLinks","watch"],music:["stream","disco","credits","units","vault","fix"],army:["freebies","armyLinks","chantsSt","gifs"],tv:["burrow"]};
 // old tab links keep working: #show, #bias, #list, #burrow, #freebies go to their new home
 const TAB_ALIAS={stream:["music","stream"],streaming:["music","stream"],goals:["music","stream"],show:["tour"],list:["music"],bias:["spin","h2bias"],city:["tour","city"],disco:["music","disco"],checklist:["music","disco"],"remix-the-set":["spin","h2remix"],"be-the-dj":["army","armyLinks"],burrow:["tv","burrow"],more:["music","vault"],fix:["music","fix"],freebies:["army","freebies"],gifs:["army","gifs"],watch:["tour","watch"],schedule:["tour","sched"],sched:["tour","sched"],birthdays:["tour","bdays"],bdays:["tour","bdays"],vault:["music","vault"],credits:["music","credits"],units:["music","units"],moments:["tour","tourLinks"],remix:["army","armyLinks"]};
 const TAB_NAMES=Object.keys(TAB_SECTIONS);
@@ -3076,7 +3287,7 @@ const TAB_SHARE={spin:["DJ Spin That","Spin a random BTS surprise song from the 
  freebies:["Freebies","Make a free photocard for your ARIRANG night, plus freebie ideas and trading tips 💜","freebies"],
  tour:["Tour & My Show","Look up the BTS surprise songs from your ARIRANG show, and every moment from the tour 💜","tour"],
  music:["Music & Vault","Which BTS songs have been played on the ARIRANG tour, who wrote them, every subunit song, and why each city got its songs 💜","music"],
- army:["ARMY Zone","Be the DJ, make a photocard and grab GIFs 💜","army"],
+ army:["ARMY Zone","Make a photocard, be the DJ and grab GIFs 💜","army"],
  tv:["DJ Spin TV","Dance practices, choreo, BTS shows, behind the scenes and reaction videos 💜","tv"]};
 function toast(msg){let t=document.querySelector(".toast");if(!t){t=document.createElement("div");t.className="toast";t.setAttribute("role","status");document.body.appendChild(t)}
   t.textContent=msg;t.classList.add("on");clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove("on"),2200)}
