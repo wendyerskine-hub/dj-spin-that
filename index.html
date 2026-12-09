@@ -475,6 +475,12 @@ button.btn{cursor:pointer;font:inherit}
 .pc-using p{margin:0;font-size:17px;line-height:1.4;color:#fff}.pc-using .pc-using-t{font-size:15px;color:var(--muted)}
 .pc-using .btn{margin-top:8px;min-height:44px!important;font-size:16px!important}
 @media (max-width:899px){.pc-layout{display:flex;flex-direction:column;gap:16px}.pc-steps{display:contents}.pc-steps>*{order:3}.pc-steps>.pc-step:nth-child(1),.pc-steps>.pc-step:nth-child(2){order:1}.pc-look{order:2}}
+.pc-nudge{display:flex;flex-wrap:wrap;gap:8px}.pc-nudge .btn{min-width:56px;min-height:52px!important;font-size:22px!important;justify-content:center}.pc-nudge [data-nudge=c]{font-size:17px!important}
+#pcZoom{width:min(260px,60vw);height:32px}
+.pc-look .pc-adjust{width:100%;max-width:420px;padding:14px;border-radius:14px;border:1px solid rgba(199,125,255,.35);background:rgba(168,85,247,.1);justify-content:center}
+.pc-adjust-t{margin:0;width:100%;font:400 20px 'Black Han Sans',sans-serif;color:#fff;text-align:center}
+.pc-look .pc-adjust .pc-photo-note{text-align:center}
+@media (max-width:600px){.pc-look .pc-preview canvas{width:min(66%,260px)}.pc-look-note{display:none}.pc-nudge{justify-content:center}.pc-nudge .btn{min-width:52px;padding-left:10px;padding-right:10px}.pc-look .pc-adjust{gap:8px 12px;padding:12px}}
 .pc-move{margin-top:22px;padding-top:18px;border-top:1px solid rgba(255,255,255,.12);display:grid;gap:12px}
 .pc-move h4{margin:0;font:400 24px/1.2 'Black Han Sans',sans-serif;color:#fff}
 .pc-bar{height:12px;border-radius:99px;background:rgba(255,255,255,.12);overflow:hidden}.pc-bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#FF2A4B,#FF63A9,#A855F7)}
@@ -1898,11 +1904,6 @@ html[data-bday] .v2xf{background:linear-gradient(90deg,#ff2a4b,var(--bd) 50%,#a8
             <div class="pc-photo">
               <label class="btn ghost pc-pick" for="pcFile">＋ Add your own photo to the front</label><input id="pcFile" type="file" accept="image/*" hidden>
               <span class="pc-photo-note">A photo of you and your friends at the show. It stays on your device: it's never uploaded to this site.</span>
-              <div class="pc-adjust" id="pcAdjust" hidden>
-                <label>Zoom <input type="range" id="pcZoom" min="1" max="3" step="0.01" value="1"></label>
-                <span class="pc-photo-note">Drag the photo on the card to move it.</span>
-                <button type="button" class="btn ghost" id="pcRemove">Remove photo</button>
-              </div>
             </div>
           </section>
           <section class="pc-step" aria-labelledby="pcS3"><h4 id="pcS3"><span class="pc-num">3</span>Choose your card</h4>
@@ -1946,6 +1947,12 @@ html[data-bday] .v2xf{background:linear-gradient(90deg,#ff2a4b,var(--bd) 50%,#a8
           <div class="seg pc-side" role="group" aria-label="Show side"><button type="button" data-side="front" aria-pressed="true">Front</button><button type="button" data-side="back" aria-pressed="false">Back</button></div>
           <div class="pc-preview"><canvas id="pcFront" width="650" height="1004" aria-label="Photocard front"></canvas><canvas id="pcBack" width="650" height="1004" aria-label="Photocard back"></canvas></div>
           <p class="pc-photo-note pc-look-note">Your card: front and back</p>
+              <div class="pc-adjust" id="pcAdjust" hidden><p class="pc-adjust-t">Fit your photo</p>
+                <label>Zoom <input type="range" id="pcZoom" min="0.5" max="3" step="0.01" value="1" aria-label="Zoom the photo"></label>
+                <span class="pc-photo-note">Drag the photo on the card with your finger, or tap the arrows. Zoom out to fit the whole photo.</span>
+                <div class="pc-nudge" role="group" aria-label="Move the photo"><button type="button" class="btn ghost" data-nudge="l" aria-label="Move photo left">←</button><button type="button" class="btn ghost" data-nudge="u" aria-label="Move photo up">↑</button><button type="button" class="btn ghost" data-nudge="d" aria-label="Move photo down">↓</button><button type="button" class="btn ghost" data-nudge="r" aria-label="Move photo right">→</button><button type="button" class="btn ghost" data-nudge="c">Center</button></div>
+                <button type="button" class="btn ghost" id="pcRemove">Remove photo</button>
+              </div>
         </div>
       </div>
       <p class="v-note">Use photos you took yourself or have permission to use, and keep cards free: never sell cards made with official photos. Want different photos on each card, or to order them printed? See the Canva steps below.</p>
@@ -2826,7 +2833,7 @@ function pcBg(ctx,c){const g=ctx.createLinearGradient(0,0,0,PC_H);g.addColorStop
 let pcImg=null,pcPan={x:0,y:0},pcZoomV=1;
 const PH={x:44,y:104,w:PC_W-88,h:500};
 function drawPhoto(ctx){const iw=pcImg.naturalWidth||pcImg.width,ih=pcImg.naturalHeight||pcImg.height;const sc=Math.max(PH.w/iw,PH.h/ih)*pcZoomV;const dw=iw*sc,dh=ih*sc;
-  const maxX=(dw-PH.w)/2,maxY=(dh-PH.h)/2;pcPan.x=Math.max(-maxX,Math.min(maxX,pcPan.x));pcPan.y=Math.max(-maxY,Math.min(maxY,pcPan.y));
+  const maxX=Math.abs(dw-PH.w)/2,maxY=Math.abs(dh-PH.h)/2;pcPan.x=Math.max(-maxX,Math.min(maxX,pcPan.x));pcPan.y=Math.max(-maxY,Math.min(maxY,pcPan.y));
   ctx.save();rr(ctx,PH.x,PH.y,PH.w,PH.h,26);ctx.clip();ctx.drawImage(pcImg,PH.x+(PH.w-dw)/2+pcPan.x,PH.y+(PH.h-dh)/2+pcPan.y,dw,dh);
   const g=ctx.createLinearGradient(0,PH.y+PH.h-140,0,PH.y+PH.h);g.addColorStop(0,"rgba(12,6,22,0)");g.addColorStop(1,"rgba(12,6,22,.75)");ctx.fillStyle=g;ctx.fillRect(PH.x,PH.y+PH.h-140,PH.w,140);ctx.restore()}
 function drawFrontPhoto(ctx,sh,th){
@@ -2904,14 +2911,27 @@ function sheet(src){const c=document.createElement("canvas");c.width=2550;c.heig
   for(let r=0;r<=3;r++){const Y=oy+r*PC_H;x.beginPath();x.moveTo(ox-60,Y);x.lineTo(ox-12,Y);x.moveTo(ox+3*PC_W+12,Y);x.lineTo(ox+3*PC_W+60,Y);x.stroke()}
   x.fillStyle="#666";x.font="400 28px Outfit";x.textAlign="center";x.fillText(pcPlain()?"Print at 100% (Actual size) on Letter paper · cut on the marks":"DJ Spin That photocards · print at 100% (Actual size) on Letter paper · cut on the marks · djspinthat.net",c.width/2,c.height-50);return c}
 $("#pcFile").addEventListener("change",e=>{const f=e.target.files&&e.target.files[0];if(!f)return;const url=URL.createObjectURL(f);const im=new Image();
-  im.onload=()=>{pcImg=im;pcPan={x:0,y:0};pcZoomV=1;$("#pcZoom").value=1;$("#pcAdjust").hidden=false;$("#pcFront").classList.add("has-photo");$(".pc-pick").textContent="Change photo";drawPc();track("freebies/photocard-photo")};
+  im.onload=()=>{pcImg=im;pcPan={x:0,y:0};pcZoomV=1;$("#pcZoom").value=1;$("#pcAdjust").hidden=false;$("#pcFront").classList.add("has-photo");document.querySelector(".pc-preview").classList.remove("show-back");document.querySelectorAll(".pc-side button").forEach(x=>x.setAttribute("aria-pressed",x.dataset.side==="front"));$(".pc-pick").textContent="Change photo";drawPc();track("freebies/photocard-photo")};
   im.onerror=()=>{URL.revokeObjectURL(url);alert("That photo couldn't be opened. Try a JPG or PNG.")};im.src=url;e.target.value=""});
 $("#pcZoom").addEventListener("input",e=>{pcZoomV=+e.target.value;drawPc()});
 $("#pcRemove").addEventListener("click",()=>{pcImg=null;$("#pcAdjust").hidden=true;$("#pcFront").classList.remove("has-photo");$(".pc-pick").textContent="＋ Add your own photo to the front";drawPc()});
-(()=>{const cv=$("#pcFront");let drag=null;
-  cv.addEventListener("pointerdown",e=>{if(!pcImg)return;const r=cv.getBoundingClientRect();drag={x:e.clientX,y:e.clientY,px:pcPan.x,py:pcPan.y,k:PC_W/r.width};cv.setPointerCapture(e.pointerId)});
-  cv.addEventListener("pointermove",e=>{if(!drag)return;pcPan.x=drag.px+(e.clientX-drag.x)*drag.k;pcPan.y=drag.py+(e.clientY-drag.y)*drag.k;drawPc()});
-  ["pointerup","pointercancel"].forEach(t=>cv.addEventListener(t,()=>{drag=null}))})();
+(()=>{const cv=$("#pcFront");let drag=null,raf=0;
+  const quick=()=>{if(raf)return;raf=requestAnimationFrame(()=>{raf=0;const sh=pcShow();if(sh)drawFront(cv.getContext("2d"),sh,pcTheme())})};
+  const start=(x,y)=>{if(!pcImg)return false;const r=cv.getBoundingClientRect();drag={x,y,px:pcPan.x,py:pcPan.y,k:PC_W/r.width};return true};
+  const move=(x,y)=>{if(!drag)return;pcPan.x=drag.px+(x-drag.x)*drag.k;pcPan.y=drag.py+(y-drag.y)*drag.k;quick()};
+  const end=()=>{if(!drag)return;drag=null;drawPc()};
+  if(window.PointerEvent){
+    cv.addEventListener("pointerdown",e=>{if(start(e.clientX,e.clientY)){e.preventDefault();try{cv.setPointerCapture(e.pointerId)}catch(_){}}});
+    cv.addEventListener("pointermove",e=>{if(drag){e.preventDefault();move(e.clientX,e.clientY)}});
+    ["pointerup","pointercancel","lostpointercapture"].forEach(t=>cv.addEventListener(t,end))}
+  // iPhone/iPad: also listen to touches directly so the page doesn't scroll while you move the photo
+  cv.addEventListener("touchstart",e=>{if(pcImg&&e.touches.length===1){e.preventDefault();if(!drag)start(e.touches[0].clientX,e.touches[0].clientY)}},{passive:false});
+  cv.addEventListener("touchmove",e=>{if(drag&&e.touches.length===1){e.preventDefault();move(e.touches[0].clientX,e.touches[0].clientY)}},{passive:false});
+  cv.addEventListener("touchend",end);cv.addEventListener("touchcancel",end);
+  // big buttons to nudge the photo (easier than dragging on a small screen)
+  const nudge=(dx,dy)=>{if(!pcImg)return;pcPan.x+=dx;pcPan.y+=dy;drawPc()};
+  document.querySelectorAll("[data-nudge]").forEach(b=>b.addEventListener("click",()=>{const d=b.dataset.nudge,st=40;
+    if(d==="c"){pcPan={x:0,y:0};drawPc();return}nudge(d==="l"?-st:d==="r"?st:0,d==="u"?-st:d==="d"?st:0)}))})();
 $("#pcShow").addEventListener("change",drawPc);$("#pcTheme").addEventListener("change",drawPc);$("#pcStyle").addEventListener("change",()=>{drawPc();track("freebies/photocard-style/"+$("#pcStyle").value)});
 $("#pcDlFront").addEventListener("click",()=>{const sh=pcShow();if(!sh)return;saveCanvas(roundedCopy($("#pcFront")),pcName(sh,"front"));track("freebies/photocard-front/"+showSlug(sh))});
 $("#pcDlBack").addEventListener("click",()=>{const sh=pcShow();if(!sh)return;saveCanvas(roundedCopy($("#pcBack")),pcName(sh,"back"));track("freebies/photocard-back/"+showSlug(sh))});
