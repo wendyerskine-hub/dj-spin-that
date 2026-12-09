@@ -481,6 +481,7 @@ button.btn{cursor:pointer;font:inherit}
 .pc-adjust-t{margin:0;width:100%;font:400 20px 'Black Han Sans',sans-serif;color:#fff;text-align:center}
 .pc-look .pc-adjust .pc-photo-note{text-align:center}
 @media (max-width:600px){.pc-look .pc-preview canvas{width:min(66%,260px)}.pc-look-note{display:none}.pc-nudge{justify-content:center}.pc-nudge .btn{min-width:52px;padding-left:10px;padding-right:10px}.pc-look .pc-adjust{gap:8px 12px;padding:12px}}
+.pc-drag-tip{margin:0;width:100%;text-align:center;font:700 18px/1.35 Geist,system-ui,sans-serif;color:#fff;background:rgba(255,209,102,.16);border:1px solid rgba(255,209,102,.6);border-radius:12px;padding:10px 12px}
 .pc-move{margin-top:22px;padding-top:18px;border-top:1px solid rgba(255,255,255,.12);display:grid;gap:12px}
 .pc-move h4{margin:0;font:400 24px/1.2 'Black Han Sans',sans-serif;color:#fff}
 .pc-bar{height:12px;border-radius:99px;background:rgba(255,255,255,.12);overflow:hidden}.pc-bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#FF2A4B,#FF63A9,#A855F7)}
@@ -1947,9 +1948,9 @@ html[data-bday] .v2xf{background:linear-gradient(90deg,#ff2a4b,var(--bd) 50%,#a8
           <div class="seg pc-side" role="group" aria-label="Show side"><button type="button" data-side="front" aria-pressed="true">Front</button><button type="button" data-side="back" aria-pressed="false">Back</button></div>
           <div class="pc-preview"><canvas id="pcFront" width="650" height="1004" aria-label="Photocard front"></canvas><canvas id="pcBack" width="650" height="1004" aria-label="Photocard back"></canvas></div>
           <p class="pc-photo-note pc-look-note">Your card: front and back</p>
-              <div class="pc-adjust" id="pcAdjust" hidden><p class="pc-adjust-t">Fit your photo</p>
+              <div class="pc-adjust" id="pcAdjust" hidden><p class="pc-adjust-t">Fit your photo</p><p class="pc-drag-tip">👆 Touch the photo on the card and drag it to move it</p>
                 <label>Zoom <input type="range" id="pcZoom" min="0.5" max="3" step="0.01" value="1" aria-label="Zoom the photo"></label>
-                <span class="pc-photo-note">Drag the photo on the card with your finger, or tap the arrows. Zoom out to fit the whole photo.</span>
+                <span class="pc-photo-note">Or tap the arrows. Slide Zoom to make it bigger, or smaller to fit the whole photo.</span>
                 <div class="pc-nudge" role="group" aria-label="Move the photo"><button type="button" class="btn ghost" data-nudge="l" aria-label="Move photo left">←</button><button type="button" class="btn ghost" data-nudge="u" aria-label="Move photo up">↑</button><button type="button" class="btn ghost" data-nudge="d" aria-label="Move photo down">↓</button><button type="button" class="btn ghost" data-nudge="r" aria-label="Move photo right">→</button><button type="button" class="btn ghost" data-nudge="c">Center</button></div>
                 <button type="button" class="btn ghost" id="pcRemove">Remove photo</button>
               </div>
