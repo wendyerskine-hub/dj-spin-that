@@ -7,4 +7,5 @@ Disallow: /tools/
 Disallow: /little-army/
 Disallow: /flip-studio/
 Disallow: /booth/
+Disallow: /preview/
 Sitemap: https://djspinthat.net/sitemap.xml
