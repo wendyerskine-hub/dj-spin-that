@@ -3467,7 +3467,7 @@ let firstLoad=true;
   function apply(docs){
     ingest(docs);
     playedTitles=[...new Set(SHOWS.flatMap(s=>s.songTitles))];
-    fillCities();fillNights();renderCity();renderNext();if(window.djSched)djSched.render();fillFixCities();syncFixFromCity();fillYtCities();updateYt();fillVault();renderDisco();fillGifCities();fillFind();if(pendingShow){const sh=findBySlug(pendingShow);if(sh){pendingShow=null;deepOpened=sh}}
+    fillCities();fillNights();renderCity();renderNext();if(window.djSched)djSched.render();fillFixCities();syncFixFromCity();fillYtCities();updateYt();fillVault();renderDisco();fillFind();if(pendingShow){const sh=findBySlug(pendingShow);if(sh){pendingShow=null;deepOpened=sh}}
     if(firstLoad){
       firstLoad=false;
       const last=SHOWS[SHOWS.length-1];
