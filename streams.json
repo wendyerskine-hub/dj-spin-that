@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-08",
+ "updated": "2026-12-09",
  "note": "Spotify counts from kworb.net (artist 'Spotify Top Songs' pages). 'asOf' = the kworb 'Last updated' date. 'daily' = kworb's daily streams, used only to estimate the count between updates. Update by hand or with a scheduled task; never edit index.html for this. Songs with a300:true are the last ARIRANG songs still under 300M; update their streams/daily/asOf like the others. 'reached':true shows a goal-reached card instead of a tape.",
  "songs": [
   {
@@ -92,9 +92,9 @@
    "color": "#f2c14e",
    "isNew": true,
    "released": "2026-12-03",
-   "streams": 11279759,
+   "streams": 15859286,
    "daily": null,
-   "asOf": "2026-12-06",
+   "asOf": "2026-12-08",
    "goal": 8000000,
    "push": "First-week goal: 8M",
    "deadline": "2026-12-10T09:00:00Z",
@@ -102,7 +102,7 @@
    "src": "https://kworb.net/spotify/track/6DBSLZM0XwIeRtlb5RaFw7.html",
    "focus": false,
    "label": "linear-gradient(135deg,#fff1b8 0%,#f2c14e 45%,#c9952a 100%)",
-   "srcNote": "Spotify Global chart, Dec 3–Dec 6 (week 1 so far)",
+   "srcNote": "Spotify Global chart, Dec 3–Dec 8 (week 1 so far)",
    "reached": true,
    "reachedNote": "First-week goal of 8M smashed: 11.2M+ by Dec 6"
   }
