@@ -32,7 +32,7 @@
    "goal": 300000000,
    "push": "Next stop 300M",
    "src": "https://kworb.net/spotify/artist/3Nrfpe0tUJi4K4DXYWgMUX_songs.html",
-   "focus": true,
+   "focus": false,
    "mic": "gold",
    "label": "linear-gradient(135deg,#fff1b8 0%,#f2c14e 45%,#c9952a 100%)",
    "a300": true
@@ -100,11 +100,22 @@
    "deadline": "2026-12-10T09:00:00Z",
    "spotify": "https://open.spotify.com/track/6DBSLZM0XwIeRtlb5RaFw7",
    "src": "https://kworb.net/spotify/track/6DBSLZM0XwIeRtlb5RaFw7.html",
-   "focus": false,
+   "focus": true,
    "label": "linear-gradient(135deg,#fff1b8 0%,#f2c14e 45%,#c9952a 100%)",
    "srcNote": "Spotify Global chart, Dec 3–Dec 8 (week 1 so far)",
    "reached": true,
-   "reachedNote": "First-week goal of 8M smashed: 11.2M+ by Dec 6"
+   "reachedNote": "First-week goal of 8M smashed: 11.2M+ by Dec 6",
+   "hot100": {
+    "push": "Billboard Hot 100 push",
+    "ends": "2026-12-11T04:59:59Z",
+    "endsLabel": "Thu Dec 10, 11:59pm ET (6:59pm Hawaii)",
+    "chartOut": "2026-12-15",
+    "sofar": "so far: No. 8 on Billboard Digital Song Sales after just 20 hours of tracking",
+    "tips": "In the US? Buy it on iTunes or Amazon (each purchase counts far more than a stream) and stream it on Spotify, Apple Music and YouTube. Only US plays and sales count toward the Hot 100.",
+    "src": "https://global.topstarnews.net/en/articleView.html?idxno=16297640",
+    "result": null,
+    "about": "Shows Love is Blind on the deck with a countdown to the end of Billboard's US tracking week (Fri Dec 4 – Thu Dec 10). When the Hot 100 comes out, set 'result' (e.g. 'Debuted at No. 57 on the Hot 100 🎉' or 'Missed the Hot 100 this time'). Remove this object to take the song off the deck again."
+   }
   }
  ],
  "album": {

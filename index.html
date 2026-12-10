@@ -1395,6 +1395,8 @@ section#stream{grid-column:1/-1;scroll-margin-top:110px}
 .st-goal{display:flex;justify-content:space-between;gap:4px 12px;flex-wrap:wrap;font-size:16px;color:var(--v2muted)}.st-goal b{color:#ffc6d2}
 .tp-now .svc-btns{margin-top:2px}
 #stream .svc-btns a.svc{font-size:16px!important;min-height:44px!important;padding:10px 14px!important}
+.h1-cd{display:grid;gap:2px;padding:10px 12px;border-radius:12px;background:rgba(0,0,0,.3);border:1px dashed color-mix(in srgb,var(--mc,#b48cff) 60%,transparent)}.h1-cd b{font:700 clamp(22px,4.5vw,30px)/1.1 var(--v2mono);font-variant-numeric:tabular-nums;color:#fff}.h1-cd small{font:500 15px var(--v2sans);color:var(--v2muted);line-height:1.35}
+.h1-tip{margin:0;font-size:15px;line-height:1.45;color:var(--v2muted)}.h1-tip b{color:#ffc6d2}
 .st-new{display:inline-block;margin-left:6px;background:#fff;color:#1a0b14;font:700 12px var(--v2mono);border-radius:99px;padding:1px 7px;vertical-align:middle}
 .st-fold{border:1px solid rgba(255,255,255,.12);border-radius:14px;padding:0 16px}
 .st-fold>summary{display:flex;justify-content:space-between;align-items:center;gap:10px;min-height:52px;cursor:pointer;font-weight:700;font-size:17px;list-style:none}
@@ -3946,6 +3948,12 @@ function eta(x,n){if(x.deadline){const ms=Date.parse(x.deadline)-Date.now();if(m
     return `${d} day${d===1?"":"s"} left in week 1 · about ${(x.goal/7/1e6).toFixed(2)}M streams a day`}}
   if(!x.daily||n==null)return "";const left=x.goal-n;if(left<=0)return "Goal reached 🎉";
   const d=Math.ceil(left/x.daily);const t=new Date(Date.now()+d*864e5);return `≈ ${d} days at today's pace (around ${MON[t.getMonth()]} ${t.getDate()})`}
+/* Hot 100 push: a song with a "hot100" object in streams.json shows a countdown to the end of Billboard's US tracking week instead of a stream goal */
+function cdText(h){const ms=Date.parse(h.ends)-Date.now();if(ms<=0)return null;const t=Math.floor(ms/1e3),d=Math.floor(t/86400),hr=Math.floor(t%86400/3600),m=Math.floor(t%3600/60),sc=t%60;
+  return d?`${d}d ${hr}h ${m}m`:`${hr}h ${String(m).padStart(2,"0")}m ${String(sc).padStart(2,"0")}s`}
+function h1Box(x){const h=x.hot100;if(h.result)return `<div class="h1-cd"><b>${E(h.result)}</b><small>Billboard Hot 100${h.chartOut?" · out "+day(h.chartOut):""}. Thank you, ARMY 💜</small></div>`;
+  const c=cdText(h);return c?`<div class="h1-cd"><b data-cd="${E(x.id)}">${c}</b><small>until US tracking closes · ${E(h.endsLabel||"")}</small></div>`
+  :`<div class="h1-cd"><b>Tracking closed</b><small>The Hot 100 comes out around ${day(h.chartOut)}. Fingers crossed 🤞</small></div>`}
 function svc(x){const b=svcButtons(x.title,x.artist);if(!x.spotify)return b;
   return b.replace(/<a class="svc sp" data-t="[^"]*" data-a="[^"]*" href="[^"]*"/,`<a class="svc sp" href="${E(x.spotify)}"`)}
 function mic(k){const g=k==="gold"?["#fff1b8","#f2c14e","#a8791f"]:["#ffffff","#cfd5de","#7f8896"];const id="mg"+k;
@@ -3957,12 +3965,13 @@ function tape(x,i){const n=est(x),p=pct(x,n);
   return `<button type="button" class="tp" style="--mc:${E(x.color)};${x.label?"--lab:"+E(x.label):""}" data-i="${i}" aria-pressed="${i===sel}" aria-label="${E(x.short||x.title)} by ${E(x.who||x.artist)}: ${n?big(n)+" of "+big(x.goal):"just dropped, goal "+big(x.goal)}">
 <span class="tp-lab"><span class="tp-side">SIDE ${"AB"[i]||"A"} · ${x.emoji||""}</span><b>${E(x.short||x.title)}</b><span>${E(x.who||x.artist)}</span></span>
 <span class="tp-win" aria-hidden="true">${reels(p)}</span>${x.mic?mic(x.mic):""}
-<span class="tp-n"><span data-tn="${E(x.id)}">${n?big(n):"NEW"}</span><small>of ${big(x.goal)}</small></span></button>`}
+<span class="tp-n"><span data-tn="${E(x.id)}">${n?big(n):"NEW"}</span><small>${x.hot100?"Hot 100 push":"of "+big(x.goal)}</small></span></button>`}
 function panel(){const x=focus[sel];if(!x){now$.innerHTML="";return}const n=est(x),p=pct(x,n);now$.style.setProperty("--mc",x.color);
   now$.innerHTML=`<p class="tp-k">▶ NOW LOADED · ${E(x.short||x.title)}${x.isNew?'<span class="st-new">NEW</span>':""}</p>
 <div class="tp-big">${n==null?"Just dropped":`<span data-live="${E(x.id)}">${fmt(n)}</span>`}<small>${n==null?`Out ${day(x.released)}. The first count shows up after Spotify's next daily update.`:(x.daily?`Spotify streams, about now · counted ${fmt(x.streams)} on ${day(x.asOf)}`:`Spotify streams · ${x.srcNote?E(x.srcNote):"counted "+day(x.asOf)}`)} · ${E(x.artist)}${x.who&&x.who!==x.artist?" · "+E(x.who):""}</small></div>
-<div class="st-bar" role="progressbar" aria-label="Progress to ${big(x.goal)}" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${Math.round(p)}"><i data-bar="${E(x.id)}" style="width:${p.toFixed(2)}%"></i></div>
-<div class="st-goal"><span><b>${E(x.push)}</b>${n?` · ${Math.floor(p)}% there`:""}</span><span>${E(eta(x,n))}</span></div>${svc(x)}`}
+${x.hot100?`${h1Box(x)}<div class="st-goal"><span><b>${E(x.hot100.push||"Billboard Hot 100 push")}</b>${x.hot100.sofar?" · "+E(x.hot100.sofar):""}</span></div>${x.hot100.tips&&!x.hot100.result?`<p class="h1-tip">${E(x.hot100.tips)}</p>`:""}`
+:`<div class="st-bar" role="progressbar" aria-label="Progress to ${big(x.goal)}" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${Math.round(p)}"><i data-bar="${E(x.id)}" style="width:${p.toFixed(2)}%"></i></div>
+<div class="st-goal"><span><b>${E(x.push)}</b>${n?` · ${Math.floor(p)}% there`:""}</span><span>${E(eta(x,n))}</span></div>`}${svc(x)}`}
 function moreRow(x){const n=est(x),p=pct(x,n);
   return `<div class="mg" data-id="${E(x.id)}"><h3>${x.emoji||""} ${E(x.short||x.title)} <span>· ${E(x.who||x.artist)}</span></h3><div class="mg-n" data-live="${E(x.id)}">${n?big(n):"—"}</div>
 <div class="st-bar" aria-hidden="true"><i data-bar="${E(x.id)}" style="width:${p.toFixed(2)}%"></i></div><div class="st-goal"><span><b>${E(x.push)}</b>${n?` · ${Math.floor(p)}% there`:""}</span><span>${E(eta(x,n))}</span></div>${svc(x)}</div>`}
@@ -3985,7 +3994,8 @@ function drawDeck(){deck.innerHTML=focus.map(tape).join("")}
 function tick(){songs.forEach(x=>{const n=est(x);if(n==null)return;const p=pct(x,n);
   deck.querySelectorAll(`[data-tn="${x.id}"]`).forEach(e=>e.textContent=big(n));
   document.querySelectorAll(`#stream [data-live="${x.id}"]`).forEach(e=>e.textContent=e.classList.contains("mg-n")?big(n):fmt(n));
-  document.querySelectorAll(`#stream [data-bar="${x.id}"]`).forEach(e=>e.style.width=p.toFixed(2)+"%")})}
+  document.querySelectorAll(`#stream [data-bar="${x.id}"]`).forEach(e=>e.style.width=p.toFixed(2)+"%");
+  if(x.hot100&&!x.hot100.result){const cd=document.querySelector(`#stream [data-cd="${x.id}"]`);if(cd){const c=cdText(x.hot100);if(c)cd.textContent=c;else if(focus[sel]===x)panel()}}})}
 deck.addEventListener("click",e=>{const b=e.target.closest(".tp");if(!b)return;sel=+b.dataset.i;
   deck.querySelectorAll(".tp").forEach(t=>t.setAttribute("aria-pressed",String(+t.dataset.i===sel)));panel();try{track("stream/tape/"+focus[sel].id)}catch(_){}});
 document.getElementById("stream").addEventListener("click",e=>{const a=e.target.closest("a.svc");if(!a)return;
@@ -3993,11 +4003,11 @@ document.getElementById("stream").addEventListener("click",e=>{const a=e.target.
 document.getElementById("stShare").addEventListener("click",()=>{
   /* share the last real Spotify count (a floor, never an estimate), e.g. 888.9M+ */
   const floor=n=>n>=1e9?(Math.floor(n/1e7)/100)+"B":(Math.floor(n/1e5)/10)+"M";
-  const bits=focus.map(x=>{const n=x.streams?floor(x.streams)+"+":null;const wk=x.deadline?" in week 1":"";return n?`${x.short||x.title}: ${n} of ${big(x.goal)}${wk}`:`${x.short||x.title}: just dropped, goal ${big(x.goal)}${wk}`});
+  const bits=focus.map(x=>{if(x.hot100&&!x.hot100.result&&Date.parse(x.hot100.ends)>Date.now())return `${x.short||x.title}: Hot 100 push, US tracking ends ${x.hot100.endsLabel||day(x.hot100.ends)}`;const n=x.streams?floor(x.streams)+"+":null;const wk=x.deadline?" in week 1":"";return n?`${x.short||x.title}: ${n} of ${big(x.goal)}${wk}`:`${x.short||x.title}: just dropped, goal ${big(x.goal)}${wk}`});
   try{track("share-page/stream")}catch(_){}
   doShare("Keep it spinning · DJ Spin That",`Help ARMY hit the stream goals! ${bits.join(" · ")} 🎧💜`,"https://djspinthat.net/#stream")});
 fetch("streams.json?v="+Date.now().toString(36).slice(0,-4),{cache:"no-cache"}).then(r=>r.json()).then(d=>{
-  songs=d.songs||[];const live=songs.filter(x=>!x.reached);focus=live.filter(x=>x.focus).slice(0,2);if(!focus.length)focus=live.slice(0,2);
+  songs=d.songs||[];const live=songs.filter(x=>!x.reached||x.hot100);focus=live.filter(x=>x.focus).slice(0,2);if(!focus.length)focus=live.slice(0,2);
   yay(songs.filter(x=>x.reached));a300(d.arirang300);
   drawDeck();panel();more.innerHTML=live.filter(x=>!focus.includes(x)&&!x.a300).map(moreRow).join("")+(d.album?albumRow(d.album):"");
   if(d.updated)document.getElementById("stNote").insertAdjacentText("afterbegin",`Updated ${day(d.updated)}. `);
