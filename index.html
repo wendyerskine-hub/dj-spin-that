@@ -466,6 +466,21 @@ button.btn{cursor:pointer;font:inherit}
 .pc-kind button[aria-selected=true]{border-color:#c77dff;background:rgba(168,85,247,.2)}
 .pc-kind button:focus-visible{outline:3px solid #fff;outline-offset:2px}
 @media (max-width:420px){.pc-kind{grid-template-columns:1fr}}
+.pc-stk-row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.pc-stk-t{margin:4px 0 0;font:700 17px Geist,system-ui,sans-serif;color:#fff}
+.pc-stk-btn{min-width:64px;min-height:64px;border-radius:16px;border:2px solid rgba(255,255,255,.2);background:rgba(255,255,255,.05);color:#fff;cursor:pointer;display:grid;place-items:center;gap:2px;padding:6px 10px;font:600 15px Geist,system-ui,sans-serif}
+.pc-stk-btn .e{font-size:32px;line-height:1}
+.pc-stk-btn:hover{border-color:#c77dff}.pc-stk-btn:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.pc-stk-btn[aria-pressed=true]{border-color:#FF2A4B;background:rgba(255,42,75,.18)}
+.pc-stk-wide{display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding:10px 12px;border:1px solid rgba(255,255,255,.14);border-radius:14px}
+#pcMaker .pc-stk-wide select{width:auto;flex:none;font:600 17px Geist,system-ui,sans-serif;min-height:48px;border-radius:12px;padding:0 10px;background:#1a1129;color:#fff;border:1px solid rgba(255,255,255,.25)}
+.pc-stk-w{font:500 17px Geist,system-ui,sans-serif;color:#fff;display:inline-flex;gap:8px;align-items:center;text-transform:none;letter-spacing:normal}
+.pc-stk-wide input[type=checkbox]{width:24px;height:24px}
+.pc-stk-on{display:grid;gap:10px;padding:12px;border-radius:14px;background:rgba(255,42,75,.08);border:1px solid rgba(255,42,75,.35)}
+.pc-stk-chips{display:flex;flex-wrap:wrap;gap:8px}
+.pc-stk-chips button{min-height:48px;padding:0 14px;border-radius:24px;border:2px solid rgba(255,255,255,.25);background:transparent;color:#fff;font:600 16px Geist,system-ui,sans-serif;cursor:pointer}
+.pc-stk-chips button[aria-pressed=true]{border-color:#FF2A4B;background:rgba(255,42,75,.25)}
+.pc-stk-move{display:flex;flex-wrap:wrap;gap:8px}.pc-stk-move .btn{min-width:56px}
 .pc-panel{display:grid;gap:12px}
 .pc-look{display:grid;gap:10px;justify-items:center}
 .pc-look .pc-preview{justify-content:center}
@@ -1906,13 +1921,13 @@ html[data-bday] .v2xf{background:linear-gradient(90deg,#ff2a4b,var(--bd) 50%,#a8
     <p class="help">Make a photocard for your night, learn to design and print your own, and find freebie ideas and trading groups. Everything here is free and fan-made.</p>
 
     <div class="bgroup" id="pcMaker"><div class="bhead"><h3>DJ Flip It photocards 🔄</h3><span>Your night, as a photocard. Free.</span></div>
-      <p class="help pc-intro">Make a photocard for the show you went to in <b>3 steps</b>. Keep it as a <b>still card</b> to save or print, or make it a <b>flip card</b>: a GIF or video where the card flips over to your own photo or clip.</p>
+      <p class="help pc-intro">Make a photocard for the show you went to in <b>4 easy steps</b> (stickers are optional). Keep it as a <b>still card</b> to save or print, or make it a <b>flip card</b>: a GIF or video where the card flips over to your own photo or clip.</p>
       <div class="pc-layout">
         <div class="pc-steps">
           <section class="pc-step" aria-labelledby="pcS1"><h4 id="pcS1"><span class="pc-num">1</span>Pick your show</h4>
             <div class="pc-controls">
               <div class="field"><label for="pcShow">Show</label><select id="pcShow"><option>Loading shows…</option></select></div>
-              <div class="field"><label for="pcTheme">Color</label><select id="pcTheme"><option value="">Borahae purple</option></select></div>
+              <div class="field"><label for="pcTheme">Color</label><select id="pcTheme"><option value="">Borahae purple</option><option value="c|red">ARIRANG Red</option><option value="c|gold">Gold mic</option><option value="c|silver">Silver mic</option></select></div>
               <div class="field"><label for="pcStyle">Style</label><select id="pcStyle"><option value="brand">DJ Spin That</option><option value="plain">Plain (no logo or website)</option></select></div>
             </div>
           </section>
@@ -1922,7 +1937,30 @@ html[data-bday] .v2xf{background:linear-gradient(90deg,#ff2a4b,var(--bd) 50%,#a8
               <span class="pc-photo-note">A photo of you and your friends at the show. It stays on your device: it's never uploaded to this site.</span>
             </div>
           </section>
-          <section class="pc-step" aria-labelledby="pcS3"><h4 id="pcS3"><span class="pc-num">3</span>Choose your card</h4>
+          <section class="pc-step" aria-labelledby="pcS3d"><h4 id="pcS3d"><span class="pc-num">3</span>Decorate <small>(optional, up to 3 stickers)</small></h4>
+            <p class="pc-photo-note">Tap a sticker to put it on the front. Drag it on the card, or use the big buttons to move it.</p>
+            <p class="pc-stk-t">Cute stickers</p>
+            <div class="pc-stk-row" id="pcStkCute">
+              <button type="button" class="pc-stk-btn" data-stk="whale" aria-label="Add the purple whale sticker"><span class="e">🐋</span>Purple whale</button>
+              <button type="button" class="pc-stk-btn" data-stk="heart" aria-label="Add the Borahae heart sticker"><span class="e">💜</span>Borahae</button>
+              <button type="button" class="pc-stk-btn" data-stk="dipper" aria-label="Add the Big Dipper sticker"><span class="e">✨</span>Big Dipper</button>
+            </div>
+            <p class="pc-stk-t">Member emojis</p>
+            <div class="pc-stk-row" id="pcStkMembers"></div>
+            <p class="pc-stk-t">ARMY stickers</p>
+            <div class="pc-stk-wide"><span class="pc-stk-w">My</span><select id="pcStkShowN" aria-label="Which show number"></select><span class="pc-stk-w">BTS show</span><button type="button" class="btn ghost" data-stk="shows">＋ Add</button></div>
+            <div class="pc-stk-wide"><span class="pc-stk-w">ARMY since</span><select id="pcStkYear" aria-label="Year you became ARMY"></select><span class="pc-stk-w pc-stk-chk"><input type="checkbox" id="pcStkYears" aria-label="Say how many years instead"> Say “9 years ARMY” instead</span><button type="button" class="btn ghost" data-stk="since">＋ Add</button></div>
+            <div class="pc-stk-on" id="pcStkOn" hidden>
+              <p class="pc-stk-t" style="margin:0">On your card (tap one to move it)</p>
+              <div class="pc-stk-chips" id="pcStkChips"></div>
+              <div class="pc-stk-move" role="group" aria-label="Move the sticker"><button type="button" class="btn ghost" data-snudge="l" aria-label="Move sticker left">←</button><button type="button" class="btn ghost" data-snudge="u" aria-label="Move sticker up">↑</button><button type="button" class="btn ghost" data-snudge="d" aria-label="Move sticker down">↓</button><button type="button" class="btn ghost" data-snudge="r" aria-label="Move sticker right">→</button><button type="button" class="btn ghost" data-snudge="big">Bigger</button><button type="button" class="btn ghost" data-snudge="small">Smaller</button><button type="button" class="btn ghost" data-snudge="x">Remove</button></div>
+            </div>
+            <p class="pc-hint" id="pcStkHint" aria-live="polite"></p>
+            <p class="pc-stk-t">Your socials on the back</p>
+            <div class="pc-stk-wide"><select id="pcSocNet" aria-label="Which app"><option value="ig">Instagram</option><option value="threads">Threads</option><option value="tt">TikTok</option><option value="x">X</option></select><span class="pc-stk-w">@</span><input id="pcSoc" type="text" inputmode="text" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="30" placeholder="yourname" aria-label="Your username" style="flex:1 1 160px;min-height:48px;font:600 18px Geist,system-ui,sans-serif;border-radius:12px;padding:0 12px;background:#1a1129;color:#fff;border:1px solid rgba(255,255,255,.25)"></div>
+            <p class="pc-photo-note">Optional. Puts “Made by @yourname” on the back, so friends can find you when you share it. It stays on your device.</p>
+          </section>
+          <section class="pc-step" aria-labelledby="pcS3"><h4 id="pcS3"><span class="pc-num">4</span>Choose your card</h4>
             <div class="pc-using" aria-live="polite"><canvas id="pcThumb" width="130" height="201" aria-hidden="true"></canvas>
               <div><p class="pc-using-t">Your card uses what you picked above:</p><p id="pcUsing">…</p><button type="button" class="btn ghost" id="pcEdit">↑ Change show, color or photo</button></div></div>
             <div class="pc-kind" role="tablist" aria-label="Kind of card">
@@ -2798,7 +2836,11 @@ const PC_W=650,PC_H=1004;
 const PC_MIC={rm:[["Silver","#c9ced8"]],jin:[["Pink","#ff8fc8"],["Baby blue glitter","#9fd4ff","#9fd4ff",1]],suga:[["Silver","#c9ced8"]],jhope:[["White","#f4f4f8"]],jimin:[["Black","#2a2a33","#c9ced8"]],v:[["Red","#ff4d5e"],["Green","#3ddc84"]],jk:[["Gold","#e8c46a"]]};
 const PC_PURPLE="#b48cff";
 const pcLight=hex=>{const n=parseInt(hex.slice(1),16);return(0.299*(n>>16)+0.587*(n>>8&255)+0.114*(n&255))>170};
-function pcTheme(){const [id,opt]=($("#pcTheme").value||"").split("|");const m=MEMBERS.find(x=>x.id===id);
+const PC_COLORS={red:{c:"#FF2A4B",t:"#ff6b80"},gold:{c:"#e8c46a",t:"#f2d98f",g:1},silver:{c:"#c9ced8",t:"#e1e5ec",g:1}};
+const pcMix=(hex,w,to)=>{const a=parseInt(hex.slice(1),16),b=parseInt((to||"#ffffff").slice(1),16);const ch=k=>Math.round(((a>>k)&255)*(1-w)+((b>>k)&255)*w);return"#"+((1<<24)|(ch(16)<<16)|(ch(8)<<8)|ch(0)).toString(16).slice(1)};
+function pcTheme(){const [id,opt]=($("#pcTheme").value||"").split("|");
+  if(id==="c"&&PC_COLORS[opt]){const k=PC_COLORS[opt];return{c:k.c,t:k.t,bias:"",g:k.g||0}}
+  const m=MEMBERS.find(x=>x.id===id);
   if(!m)return{c:PC_PURPLE,t:PC_PURPLE,bias:"",g:0};
   if(opt==="purple")return{c:PC_PURPLE,t:PC_PURPLE,bias:m.en,g:0};
   const k=PC_MIC[id]&&PC_MIC[id][+opt];if(!k)return{c:PC_PURPLE,t:PC_PURPLE,bias:m.en,g:0};
@@ -2809,13 +2851,13 @@ function fillPc(){const sel=$("#pcShow");if(!sel)return;const keep=sel.value;
   const played=SHOWS.slice().reverse();
   sel.innerHTML=played.map(s=>`<option value="${esc(s.id)}">${esc(s.city)} · ${esc(s.night.replace(" (FESTA)",""))}${s.date?" · "+esc(fmtDate(s.date)):""}</option>`).join("");
   if(keep&&played.some(s=>s.id===keep))sel.value=keep;
-  const th=$("#pcTheme");if(th.options.length<2)th.innerHTML+=MEMBERS.map(m=>`<optgroup label="${esc(m.en)} bias"><option value="${m.id}|purple">${esc(m.en)} · ARMY purple</option>${(PC_MIC[m.id]||[]).map((k,i)=>`<option value="${m.id}|${i}">${esc(m.en)} · ${esc(k[0])} mic</option>`).join("")}</optgroup>`).join("");
+  const th=$("#pcTheme");if(th.options.length<5)th.innerHTML+=MEMBERS.map(m=>`<optgroup label="${esc(m.en)} bias"><option value="${m.id}|purple">${esc(m.en)} · ARMY purple</option>${(PC_MIC[m.id]||[]).map((k,i)=>`<option value="${m.id}|${i}">${esc(m.en)} · ${esc(k[0])} mic</option>`).join("")}</optgroup>`).join("");
   drawPc()}
 function rr(ctx,x,y,w,h,r){ctx.beginPath();ctx.moveTo(x+r,y);ctx.arcTo(x+w,y,x+w,y+h,r);ctx.arcTo(x+w,y+h,x,y+h,r);ctx.arcTo(x,y+h,x,y,r);ctx.arcTo(x,y,x+w,y,r);ctx.closePath()}
 function fitText(ctx,t,max,size,font){let z=size;do{ctx.font=font.replace("{z}",z);if(ctx.measureText(t).width<=max)break;z-=2}while(z>18);return z}
-function pcBg(ctx,c){const g=ctx.createLinearGradient(0,0,0,PC_H);g.addColorStop(0,"#241040");g.addColorStop(.55,"#150a28");g.addColorStop(1,"#0c0616");ctx.fillStyle=g;ctx.fillRect(0,0,PC_W,PC_H);
-  const r=ctx.createRadialGradient(PC_W*.5,PC_H*.3,10,PC_W*.5,PC_H*.3,PC_W*.8);r.addColorStop(0,c+"66");r.addColorStop(1,c+"00");ctx.fillStyle=r;ctx.fillRect(0,0,PC_W,PC_H);
-  ctx.strokeStyle=c+"55";ctx.lineWidth=3;rr(ctx,22,22,PC_W-44,PC_H-44,26);ctx.stroke();
+function pcBg(ctx,c){const g=ctx.createLinearGradient(0,0,0,PC_H);g.addColorStop(0,pcMix(c,.62,"#0c0616"));g.addColorStop(.5,pcMix(c,.8,"#0c0616"));g.addColorStop(1,pcMix(c,.9,"#0c0616"));ctx.fillStyle=g;ctx.fillRect(0,0,PC_W,PC_H);
+  const r=ctx.createRadialGradient(PC_W*.5,PC_H*.3,10,PC_W*.5,PC_H*.3,PC_W*.8);r.addColorStop(0,c+"77");r.addColorStop(1,c+"00");ctx.fillStyle=r;ctx.fillRect(0,0,PC_W,PC_H);
+  ctx.strokeStyle=c;ctx.lineWidth=6;rr(ctx,22,22,PC_W-44,PC_H-44,26);ctx.stroke();ctx.strokeStyle=c+"55";ctx.lineWidth=2;rr(ctx,34,34,PC_W-68,PC_H-68,20);ctx.stroke();
   if(pcTheme().g){let seed=7;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;for(let k=0;k<170;k++){const x=rnd()*PC_W,y=rnd()*PC_H,r=rnd()*2.6+.6;ctx.fillStyle=rnd()>.5?"rgba(255,255,255,"+(.25+rnd()*.5)+")":c+"aa";ctx.beginPath();ctx.arc(x,y,r,0,7);ctx.fill();if(r>2.6){ctx.fillRect(x-r*2.2,y-.5,r*4.4,1);ctx.fillRect(x-.5,y-r*2.2,1,r*4.4)}}}}
 let pcImg=null,pcPan={x:0,y:0},pcZoomV=1;
 const PH={x:44,y:104,w:PC_W-88,h:500};
@@ -2824,7 +2866,7 @@ function drawPhoto(ctx){const iw=pcImg.naturalWidth||pcImg.width,ih=pcImg.natura
   ctx.save();rr(ctx,PH.x,PH.y,PH.w,PH.h,26);ctx.clip();ctx.drawImage(pcImg,PH.x+(PH.w-dw)/2+pcPan.x,PH.y+(PH.h-dh)/2+pcPan.y,dw,dh);
   const g=ctx.createLinearGradient(0,PH.y+PH.h-140,0,PH.y+PH.h);g.addColorStop(0,"rgba(12,6,22,0)");g.addColorStop(1,"rgba(12,6,22,.75)");ctx.fillStyle=g;ctx.fillRect(PH.x,PH.y+PH.h-140,PH.w,140);ctx.restore()}
 function drawFrontPhoto(ctx,sh,th){
-  pcBg(ctx,th.c);ctx.textAlign="center";ctx.fillStyle="#d9c2ff";
+  pcBg(ctx,th.c);ctx.textAlign="center";ctx.fillStyle=pcMix(pcTheme().t,.5);
   ctx.font="600 20px 'JetBrains Mono'";ctx.letterSpacing="6px";ctx.fillText("ARIRANG WORLD TOUR",PC_W/2,74);ctx.letterSpacing="0px";
   drawPhoto(ctx);
   if(!pcPlain()){ctx.textAlign="left";ctx.fillStyle="#fff";ctx.font="800 30px Outfit";ctx.fillText("DJ SPIN THAT",PH.x+24,PH.y+PH.h-26)}
@@ -2832,14 +2874,14 @@ function drawFrontPhoto(ctx,sh,th){
   ctx.textAlign="center";
   ctx.textAlign="center";
   ctx.fillStyle="#f4efff";fitText(ctx,sh.city,PC_W-110,54,"700 {z}px 'Gowun Batang'");ctx.fillText(sh.city,PC_W/2,668);
-  ctx.fillStyle="#d9c2ff";ctx.font="500 22px 'JetBrains Mono'";ctx.fillText(`${sh.night.replace(" (FESTA)","").toUpperCase()} · ${fmtDate(sh.date,true).toUpperCase()}`,PC_W/2,706);
+  ctx.fillStyle=pcMix(pcTheme().t,.5);ctx.font="500 22px 'JetBrains Mono'";ctx.fillText(`${sh.night.replace(" (FESTA)","").toUpperCase()} · ${fmtDate(sh.date,true).toUpperCase()}`,PC_W/2,706);
   ctx.fillStyle=th.t;ctx.font="600 17px 'JetBrains Mono'";ctx.letterSpacing="5px";ctx.fillText("SURPRISE SONGS",PC_W/2,752);ctx.letterSpacing="0px";
   const songs=sh.songTitles;const base=songs.length>2?30:36;let y=796;
   songs.forEach(t=>{ctx.fillStyle="#fff";fitText(ctx,t,PC_W-120,base,"700 {z}px 'Gowun Batang'");ctx.fillText(t,PC_W/2,y);y+=base+12});
   if(!pcPlain()){ctx.fillStyle="rgba(244,239,255,.6)";ctx.font="400 17px 'JetBrains Mono'";ctx.fillText("djspinthat.net · fan-made",PC_W/2,PC_H-50)}}
 function drawFront(ctx,sh,th){
   if(pcImg)return drawFrontPhoto(ctx,sh,th);
-  pcBg(ctx,th.c);ctx.textAlign="center";ctx.fillStyle="#d9c2ff";
+  pcBg(ctx,th.c);ctx.textAlign="center";ctx.fillStyle=pcMix(pcTheme().t,.5);
   ctx.font="600 20px 'JetBrains Mono'";ctx.letterSpacing="6px";ctx.fillText("ARIRANG WORLD TOUR",PC_W/2,82);ctx.letterSpacing="0px";
   // record
   const cx=PC_W/2,cy=285,R=165;ctx.fillStyle="#08040f";ctx.beginPath();ctx.arc(cx,cy,R,0,7);ctx.fill();
@@ -2848,7 +2890,7 @@ function drawFront(ctx,sh,th){
   ctx.fillStyle=th.c;ctx.beginPath();ctx.arc(cx,cy,58,0,7);ctx.fill();if(!pcLight(th.c)&&th.t!==th.c){ctx.strokeStyle=th.t;ctx.lineWidth=3;ctx.stroke()}ctx.fillStyle="#08040f";ctx.beginPath();ctx.arc(cx,cy,8,0,7);ctx.fill();
   if(!pcPlain()){ctx.fillStyle="#fff";ctx.font="800 50px Outfit";ctx.fillText("DJ SPIN THAT",PC_W/2,528)}
   ctx.fillStyle="#f4efff";const z=fitText(ctx,sh.city,PC_W-110,64,"700 {z}px 'Gowun Batang'");ctx.fillText(sh.city,PC_W/2,612);
-  ctx.fillStyle="#d9c2ff";ctx.font="500 24px 'JetBrains Mono'";ctx.fillText(`${sh.night.replace(" (FESTA)","").toUpperCase()} · ${fmtDate(sh.date,true).toUpperCase()}`,PC_W/2,656);
+  ctx.fillStyle=pcMix(pcTheme().t,.5);ctx.font="500 24px 'JetBrains Mono'";ctx.fillText(`${sh.night.replace(" (FESTA)","").toUpperCase()} · ${fmtDate(sh.date,true).toUpperCase()}`,PC_W/2,656);
   ctx.strokeStyle=th.t+"aa";ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(150,690);ctx.lineTo(PC_W-150,690);ctx.stroke();
   ctx.fillStyle=th.t;ctx.font="600 18px 'JetBrains Mono'";ctx.letterSpacing="5px";ctx.fillText("SURPRISE SONGS",PC_W/2,728);ctx.letterSpacing="0px";
   const songs=sh.songTitles;const base=songs.length>2?36:42;let y=songs.length>2?778:790;
@@ -2868,7 +2910,7 @@ function drawBackPlain(ctx,sh,th){
   ctx.font="600 34px Outfit";const bt="Borahae";const bw=ctx.measureText(bt).width;const hx=cx+bw/2+12;
   ctx.fillStyle="#e2c8ff";ctx.fillText(bt,cx-22,384);ctx.fillStyle="#a259ff";pcHeart(ctx,hx,356,34);
   ctx.fillStyle="#f4efff";fitText(ctx,sh.city,PC_W-110,48,"700 {z}px 'Gowun Batang'");ctx.fillText(sh.city,cx,486);
-  ctx.fillStyle="#d9c2ff";ctx.font="500 22px 'JetBrains Mono'";ctx.fillText(`${sh.night.replace(" (FESTA)","").toUpperCase()} · ${fmtDate(sh.date,true).toUpperCase()}`,cx,524);
+  ctx.fillStyle=pcMix(pcTheme().t,.5);ctx.font="500 22px 'JetBrains Mono'";ctx.fillText(`${sh.night.replace(" (FESTA)","").toUpperCase()} · ${fmtDate(sh.date,true).toUpperCase()}`,cx,524);
   ctx.textAlign="left";ctx.fillStyle="#f4efff";ctx.font="600 28px Outfit";
   [["From",640],["@",740],["",840]].forEach(([l,y])=>{if(l)ctx.fillText(l,90,y-12);ctx.strokeStyle="rgba(244,239,255,.45)";ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(l?(l==="@"?120:180):90,y);ctx.lineTo(PC_W-90,y);ctx.stroke()});
   if(th.bias){ctx.textAlign="center";ctx.fillStyle=th.t;ctx.font="600 24px Outfit";ctx.fillText("♡ "+th.bias,cx,PC_H-70)}}
@@ -2876,7 +2918,7 @@ function drawBack(ctx,sh,th){
   if(pcPlain())return drawBackPlain(ctx,sh,th);
   pcBg(ctx,th.c);ctx.textAlign="center";
   ctx.fillStyle="#fff";ctx.font="800 56px Outfit";ctx.fillText("DJ SPIN THAT",PC_W/2,190);
-  ctx.fillStyle="#d9c2ff";ctx.font="600 20px 'JetBrains Mono'";ctx.letterSpacing="6px";ctx.fillText("BTS SURPRISE SONGS",PC_W/2,236);ctx.letterSpacing="0px";
+  ctx.fillStyle=pcMix(pcTheme().t,.5);ctx.font="600 20px 'JetBrains Mono'";ctx.letterSpacing="6px";ctx.fillText("BTS SURPRISE SONGS",PC_W/2,236);ctx.letterSpacing="0px";
   const q=300,qx=(PC_W-q)/2,qy=320;ctx.fillStyle="#fff";rr(ctx,qx-24,qy-24,q+48,q+48,24);ctx.fill();
   if(pcQR)ctx.drawImage(pcQR,qx,qy,q,q);else{ctx.fillStyle="#1a0b2e";ctx.font="600 26px Outfit";ctx.fillText("djspinthat.net",PC_W/2,qy+q/2)}
   ctx.fillStyle="#f4efff";ctx.font="400 28px Outfit";ctx.fillText("Scan to play this night's",PC_W/2,720);ctx.fillText("surprise songs",PC_W/2,758);
@@ -2904,21 +2946,110 @@ $("#pcZoom").addEventListener("input",e=>{pcZoomV=+e.target.value;drawPc()});
 $("#pcRemove").addEventListener("click",()=>{pcImg=null;$("#pcAdjust").hidden=true;$("#pcFront").classList.remove("has-photo");$(".pc-pick").textContent="＋ Add your own photo to the front";drawPc()});
 (()=>{const cv=$("#pcFront");let drag=null,raf=0;
   const quick=()=>{if(raf)return;raf=requestAnimationFrame(()=>{raf=0;const sh=pcShow();if(sh)drawFront(cv.getContext("2d"),sh,pcTheme())})};
-  const start=(x,y)=>{if(!pcImg)return false;const r=cv.getBoundingClientRect();drag={x,y,px:pcPan.x,py:pcPan.y,k:PC_W/r.width};return true};
-  const move=(x,y)=>{if(!drag)return;pcPan.x=drag.px+(x-drag.x)*drag.k;pcPan.y=drag.py+(y-drag.y)*drag.k;quick()};
+  const start=(x,y)=>{const r=cv.getBoundingClientRect(),kk=PC_W/r.width;const hit=(typeof pcStkHit==="function"&&!document.querySelector(".pc-preview.show-back"))?pcStkHit((x-r.left)*kk,(y-r.top)*(PC_H/r.height)):-1;
+    if(hit>=0){pcStkSel=hit;const s=pcStk[hit];drag={x,y,sx:s.x,sy:s.y,k:kk,stk:s};pcStkUI();return true}
+    if(!pcImg)return false;drag={x,y,px:pcPan.x,py:pcPan.y,k:kk};return true};
+  const move=(x,y)=>{if(!drag)return;if(drag.stk){drag.stk.x=Math.max(30,Math.min(PC_W-30,drag.sx+(x-drag.x)*drag.k));drag.stk.y=Math.max(30,Math.min(PC_H-30,drag.sy+(y-drag.y)*drag.k));quick();return}pcPan.x=drag.px+(x-drag.x)*drag.k;pcPan.y=drag.py+(y-drag.y)*drag.k;quick()};
   const end=()=>{if(!drag)return;drag=null;drawPc()};
   if(window.PointerEvent){
     cv.addEventListener("pointerdown",e=>{if(start(e.clientX,e.clientY)){e.preventDefault();try{cv.setPointerCapture(e.pointerId)}catch(_){}}});
     cv.addEventListener("pointermove",e=>{if(drag){e.preventDefault();move(e.clientX,e.clientY)}});
     ["pointerup","pointercancel","lostpointercapture"].forEach(t=>cv.addEventListener(t,end))}
   // iPhone/iPad: also listen to touches directly so the page doesn't scroll while you move the photo
-  cv.addEventListener("touchstart",e=>{if(pcImg&&e.touches.length===1){e.preventDefault();if(!drag)start(e.touches[0].clientX,e.touches[0].clientY)}},{passive:false});
+  cv.addEventListener("touchstart",e=>{if((pcImg||pcStk.length)&&e.touches.length===1){e.preventDefault();if(!drag)start(e.touches[0].clientX,e.touches[0].clientY)}},{passive:false});
   cv.addEventListener("touchmove",e=>{if(drag&&e.touches.length===1){e.preventDefault();move(e.touches[0].clientX,e.touches[0].clientY)}},{passive:false});
   cv.addEventListener("touchend",end);cv.addEventListener("touchcancel",end);
   // big buttons to nudge the photo (easier than dragging on a small screen)
   const nudge=(dx,dy)=>{if(!pcImg)return;pcPan.x+=dx;pcPan.y+=dy;drawPc()};
   document.querySelectorAll("[data-nudge]").forEach(b=>b.addEventListener("click",()=>{const d=b.dataset.nudge,st=40;
     if(d==="c"){pcPan={x:0,y:0};drawPc();return}nudge(d==="l"?-st:d==="r"?st:0,d==="u"?-st:d==="d"?st:0)}))})();
+
+// ---- DJ Flip It stickers (Decorate step). Everything stays on the fan's device.
+const PC_EMOJI={rm:"🐨",jin:"🐹",suga:"🐈‍⬛",jhope:"🐿️",jimin:"🐥",v:"🧸",jk:"🐰"};
+const PC_EFONT="'Apple Color Emoji','Segoe UI Emoji','Noto Color Emoji',sans-serif";
+let pcStk=[],pcStkSel=-1;
+const PC_SPOTS=[[515,200],[135,200],[515,560],[135,560]];
+const pcOrd=n=>n+(n%100>=11&&n%100<=13?"th":["th","st","nd","rd"][n%10]||"th");
+function pcStkLabel(k){if(k.t==="whale")return"🐋 Purple whale";if(k.t==="heart")return"💜 Borahae";if(k.t==="dipper")return"✨ Big Dipper";if(k.t==="member")return PC_EMOJI[k.m]?PC_EMOJI[k.m]+" "+(MEMBERS.find(x=>x.id===k.m)||{en:"OT7"}).en:"💜 OT7";
+  if(k.t==="shows")return"🏟️ My "+pcOrd(k.n)+" show";if(k.t==="since")return k.yrs?"💜 "+k.yrs+" years ARMY":"💜 ARMY since "+k.yr;return"Sticker"}
+function pcWhale(ctx){// soft purple whale in the Little DJ style (about 240 wide, centred on 0,0)
+  const body=new Path2D("M-118 -10 C-128 -30 -122 -52 -108 -56 C-104 -40 -96 -30 -84 -26 C-60 -30 -30 -40 10 -46 C30 -64 44 -66 52 -58 C46 -52 44 -48 48 -44 C80 -42 108 -30 116 -8 C122 10 112 30 92 38 C56 52 0 50 -40 32 C-62 22 -80 8 -94 0 C-104 8 -122 8 -130 -2 C-128 -8 -122 -10 -118 -10 Z");
+  const fin=new Path2D("M14 30 C20 46 10 64 -8 70 C-6 56 -10 44 -4 32 Z");
+  ctx.lineJoin="round";ctx.strokeStyle="#fff";ctx.lineWidth=16;ctx.stroke(body);ctx.stroke(fin);
+  const g=ctx.createLinearGradient(0,-60,0,50);g.addColorStop(0,"#b7a6f0");g.addColorStop(1,"#8673d6");ctx.fillStyle=g;ctx.fill(body);
+  ctx.save();ctx.clip(body);ctx.fillStyle="#f6f0ff";ctx.beginPath();ctx.moveTo(-90,10);ctx.bezierCurveTo(-40,52,60,58,120,4);ctx.lineTo(120,60);ctx.lineTo(-90,60);ctx.closePath();ctx.fill();
+  ctx.strokeStyle="#d9cdf7";ctx.lineWidth=2.5;for(let k=0;k<4;k++){ctx.beginPath();ctx.moveTo(-30+k*6,26+k*5);ctx.bezierCurveTo(10,40+k*4,60,40+k*4,104,14+k*6);ctx.stroke()}
+  ctx.fillStyle="rgba(255,255,255,.75)";[[-40,-22,2.2],[-10,-28,2.8],[20,-30,2],[48,-24,2.6],[-62,-14,1.8],[70,-18,1.8]].forEach(([x,y,r])=>{ctx.beginPath();ctx.arc(x,y,r,0,7);ctx.fill()});ctx.restore();
+  ctx.fillStyle="#7a66cc";ctx.fill(fin);
+  ctx.fillStyle="#2a1a4a";ctx.beginPath();ctx.arc(84,-8,5,0,7);ctx.fill();ctx.fillStyle="#fff";ctx.beginPath();ctx.arc(86,-10,1.8,0,7);ctx.fill();
+  ctx.strokeStyle="#2a1a4a";ctx.lineWidth=3;ctx.lineCap="round";ctx.beginPath();ctx.arc(96,6,7,.3,Math.PI-.6);ctx.stroke();
+  ctx.fillStyle="rgba(255,143,181,.5)";ctx.beginPath();ctx.ellipse(76,8,7,4,0,0,7);ctx.fill()}
+function pcStkSize(k){if(k.t==="whale")return{w:220*k.s,h:120*k.s};if(k.t==="dipper")return{w:250*k.s,h:170*k.s};return(k.t==="shows"||k.t==="since")?{w:300*k.s,h:84*k.s}:{w:170*k.s,h:170*k.s}}
+function pcStkDraw(ctx,k,sel){const {w,h}=pcStkSize(k);ctx.save();ctx.translate(k.x,k.y);ctx.rotate((k.r||0)*Math.PI/180);
+  ctx.shadowColor="rgba(0,0,0,.35)";ctx.shadowBlur=12;ctx.shadowOffsetY=4;
+  if(k.t==="dipper"){// the seven stars of the Big Dipper, like the card back
+    ctx.fillStyle="#fff";rr(ctx,-w/2,-h/2,w,h,26*k.s);ctx.fill();ctx.shadowColor="transparent";ctx.fillStyle="#1a1129";rr(ctx,-w/2+7*k.s,-h/2+7*k.s,w-14*k.s,h-14*k.s,20*k.s);ctx.fill();
+    const th=pcTheme();ctx.strokeStyle=th.c;ctx.lineWidth=3*k.s;rr(ctx,-w/2+7*k.s,-h/2+7*k.s,w-14*k.s,h-14*k.s,20*k.s);ctx.stroke();
+    const UM=[[0,1.0,17],[1.6,.6,15],[2.9,.9,17],[4.2,1.4,11],[4.5,2.9,14],[6.4,3.0,15],[6.6,1.2,18]],ux=x=>(-96+x*29)*k.s,uy=y=>(-50+y*26)*k.s;
+    ctx.strokeStyle="rgba(244,239,255,.55)";ctx.lineWidth=2*k.s;ctx.beginPath();[0,1,2,3,6,5,4,3].forEach((i,n)=>{const X=ux(UM[i][0]),Y=uy(UM[i][1]);n?ctx.lineTo(X,Y):ctx.moveTo(X,Y)});ctx.stroke();
+    UM.forEach(([x,y,r])=>{ctx.fillStyle=th.c+"55";ctx.beginPath();ctx.arc(ux(x),uy(y),r*.75*k.s,0,7);ctx.fill();ctx.fillStyle="#fff";pcStar(ctx,ux(x),uy(y),r*.62*k.s)});
+    ctx.fillStyle="#f4efff";ctx.textAlign="center";ctx.font="700 "+Math.round(20*k.s)+"px Geist,system-ui,sans-serif";ctx.fillText("Big Dipper",0,h/2-22*k.s)}
+  else if(k.t==="whale"){ctx.scale(k.s*.8,k.s*.8);ctx.shadowColor="transparent";pcWhale(ctx)}
+  else if(k.t==="heart"||k.t==="member"){const R=w/2;ctx.fillStyle="#fff";ctx.beginPath();ctx.arc(0,0,R,0,7);ctx.fill();ctx.shadowColor="transparent";
+    const th=pcTheme();ctx.strokeStyle=th.c;ctx.lineWidth=7*k.s;ctx.beginPath();ctx.arc(0,0,R-8*k.s,0,7);ctx.stroke();
+    const e=k.t==="heart"?"💜":(PC_EMOJI[k.m]||"💜");ctx.textAlign="center";ctx.textBaseline="middle";ctx.font=Math.round(92*k.s)+"px "+PC_EFONT;ctx.fillText(e,0,k.t==="member"?-12*k.s:4*k.s);
+    if(k.t==="member"){const nm=(MEMBERS.find(x=>x.id===k.m)||{en:"OT7"}).en;ctx.fillStyle="#1a0b2e";ctx.font="700 "+Math.round(24*k.s)+"px Geist,system-ui,sans-serif";ctx.fillText(nm,0,52*k.s)}}
+  else{const th=pcTheme();ctx.fillStyle="#fff";rr(ctx,-w/2,-h/2,w,h,h/2);ctx.fill();ctx.shadowColor="transparent";ctx.fillStyle=th.c;rr(ctx,-w/2+7*k.s,-h/2+7*k.s,w-14*k.s,h-14*k.s,h/2-7*k.s);ctx.fill();
+    const txt=k.t==="shows"?"My "+pcOrd(k.n)+" BTS show":(k.yrs?k.yrs+" years ARMY":"ARMY since "+k.yr);const em=k.t==="shows"?"🏟️":"💜";
+    ctx.textAlign="center";ctx.textBaseline="middle";ctx.fillStyle=pcLight(th.c)?"#1a0b2e":"#fff";
+    const z=fitText(ctx,txt,w-100*k.s,Math.round(32*k.s),"700 {z}px Geist,system-ui,sans-serif");ctx.fillText(txt,22*k.s,2*k.s);ctx.font=Math.round(36*k.s)+"px "+PC_EFONT;ctx.fillText(em,-w/2+44*k.s,2*k.s)}
+  ctx.restore();
+  if(sel){ctx.save();ctx.setLineDash([12,8]);ctx.strokeStyle="#fff";ctx.lineWidth=3;ctx.strokeRect(k.x-w/2-10,k.y-h/2-10,w+20,h+20);ctx.restore()}}
+let pcStkShowSel=false;
+function pcDrawStickers(ctx){ctx.textBaseline="alphabetic";pcStk.forEach((k,i)=>pcStkDraw(ctx,k,pcStkShowSel&&i===pcStkSel));ctx.textBaseline="alphabetic";ctx.textAlign="center"}
+
+// ---- fan's own social handle on the back ("Made by @name · with DJ Spin That")
+const PC_NET={ig:"Instagram",threads:"Threads",tt:"TikTok",x:"X"};
+function pcSoc(){const v=(($("#pcSoc")||{}).value||"").trim().replace(/^@+/,"").replace(/[^A-Za-z0-9._]/g,"").slice(0,30);return v?{h:"@"+v,net:PC_NET[$("#pcSocNet").value]||""}:null}
+function pcSocLine(ctx,y,size,col){const so=pcSoc();if(!so)return;ctx.save();ctx.textAlign="center";ctx.textBaseline="alphabetic";
+  const t1="Made by "+so.h,t2=so.net?" on "+so.net:"";ctx.fillStyle=col||"#fff";fitText(ctx,t1+t2,PC_W-120,size,"700 {z}px Geist,system-ui,sans-serif");ctx.fillText(t1+t2,PC_W/2,y);ctx.restore()}
+const _pcDrawBack=drawBack;drawBack=function(ctx,sh,th){_pcDrawBack(ctx,sh,th);const so=pcSoc();if(!so)return;
+  if(pcPlain()){ctx.save();ctx.textAlign="left";ctx.fillStyle="#fff";fitText(ctx,so.h.slice(1),PC_W-230,34,"700 {z}px Geist,system-ui,sans-serif");ctx.fillText(so.h.slice(1),126,728);
+    if(so.net){ctx.fillStyle="rgba(244,239,255,.7)";ctx.font="500 20px Geist,system-ui,sans-serif";ctx.fillText(so.net,126,770)}ctx.restore()}
+  else{ctx.save();ctx.fillStyle=th.c+"33";rr(ctx,60,856,PC_W-120,56,28);ctx.fill();ctx.restore();pcSocLine(ctx,894,28,"#fff")}};
+const _pcClipBack=drawClipBack;drawClipBack=function(ctx,src,th){_pcClipBack(ctx,src,th);if(!src||!pcSoc())return;
+  if(pcPlain()){const g=ctx.createLinearGradient(0,PC_H-150,0,PC_H);g.addColorStop(0,"rgba(12,6,22,0)");g.addColorStop(1,"rgba(12,6,22,.85)");ctx.fillStyle=g;ctx.fillRect(0,PC_H-150,PC_W,150);pcSocLine(ctx,PC_H-50,30,"#fff")}
+  else pcSocLine(ctx,PC_H-158,28,"#fff")};
+(()=>{const i=$("#pcSoc"),n=$("#pcSocNet");if(!i)return;try{const v=JSON.parse(localStorage.getItem("djst-flip-social")||"null");if(v){i.value=v.h||"";if(v.n)n.value=v.n}}catch(e){}
+  const go=()=>{try{localStorage.setItem("djst-flip-social",JSON.stringify({h:i.value,n:n.value}))}catch(e){}drawPc();document.querySelector(".pc-preview").classList.add("show-back");document.querySelectorAll(".pc-side button").forEach(x=>x.setAttribute("aria-pressed",x.dataset.side==="back"))};
+  let t=0;i.addEventListener("input",()=>{clearTimeout(t);t=setTimeout(go,250)});n.addEventListener("change",go)})();
+const _pcDrawFront=drawFront;drawFront=function(ctx,sh,th){_pcDrawFront(ctx,sh,th);pcDrawStickers(ctx)};
+function pcStkHit(x,y){for(let i=pcStk.length-1;i>=0;i--){const k=pcStk[i],{w,h}=pcStkSize(k);if(Math.abs(x-k.x)<=w/2+12&&Math.abs(y-k.y)<=h/2+12)return i}return-1}
+function pcStkUI(){const on=$("#pcStkOn");on.hidden=!pcStk.length;
+  $("#pcStkChips").innerHTML=pcStk.map((k,i)=>`<button type="button" data-sel="${i}" aria-pressed="${i===pcStkSel}">${esc(pcStkLabel(k))}</button>`).join("");
+  document.querySelectorAll("#pcStkMembers [data-m]").forEach(b=>b.setAttribute("aria-pressed",pcStk.some(k=>k.t==="member"&&k.m===b.dataset.m)));
+  document.querySelectorAll("#pcStkCute [data-stk]").forEach(b=>b.setAttribute("aria-pressed",pcStk.some(k=>k.t===b.dataset.stk)))}
+function pcStkAdd(k){const hint=$("#pcStkHint");if(pcStk.length>=3){hint.textContent="That's 3 stickers already. Remove one to add another.";return}
+  hint.textContent="";const used=pcStk.map(x=>x.x+","+x.y);const spot=PC_SPOTS.find(p=>!used.includes(p.join(",")))||PC_SPOTS[0];
+  pcStk.push(Object.assign({x:spot[0],y:spot[1],s:1,r:(pcStk.length%2?6:-6)},k));pcStkSel=pcStk.length-1;
+  if(k.t==="shows"||k.t==="since"){const pills=pcStk.filter(x=>x.t==="shows"||x.t==="since").length;pcStk[pcStkSel].x=PC_W/2;pcStk[pcStkSel].y=pills>1?905:415;pcStk[pcStkSel].r=-3}
+  pcStkUI();drawPc();document.querySelector(".pc-preview").classList.remove("show-back");document.querySelectorAll(".pc-side button").forEach(x=>x.setAttribute("aria-pressed",x.dataset.side==="front"));
+  try{track("freebies/photocard-sticker/"+k.t+(k.m?"-"+k.m:""))}catch(e){}}
+(()=>{const box=$("#pcStkMembers");if(!box)return;
+  box.innerHTML=MEMBERS.map(m=>`<button type="button" class="pc-stk-btn" data-m="${m.id}" aria-label="Add the ${esc(m.en)} sticker"><span class="e">${PC_EMOJI[m.id]||"💜"}</span>${esc(m.en)}</button>`).join("")+`<button type="button" class="pc-stk-btn" data-m="ot7" aria-label="Add the OT7 sticker"><span class="e">💜</span>OT7</button>`;
+  box.addEventListener("click",e=>{const b=e.target.closest("[data-m]");if(!b)return;const i=pcStk.findIndex(k=>k.t==="member"&&k.m===b.dataset.m);if(i>=0){pcStk.splice(i,1);pcStkSel=pcStk.length-1;pcStkUI();drawPc();return}pcStkAdd({t:"member",m:b.dataset.m})});
+  $("#pcStkCute").addEventListener("click",e=>{const b=e.target.closest("[data-stk]");if(!b)return;const i=pcStk.findIndex(k=>k.t===b.dataset.stk);if(i>=0){pcStk.splice(i,1);pcStkSel=pcStk.length-1;pcStkUI();drawPc();return}pcStkAdd({t:b.dataset.stk,s:b.dataset.stk==="dipper"?.7:1})});
+  const sn=$("#pcStkShowN");sn.innerHTML=Array.from({length:30},(_,i)=>`<option value="${i+1}">${pcOrd(i+1)}</option>`).join("");
+  const yr=new Date().getFullYear(),ys=$("#pcStkYear");ys.innerHTML=Array.from({length:yr-2013+1},(_,i)=>`<option value="${yr-i}">${yr-i}</option>`).join("");ys.value="2017";
+  try{const mine=JSON.parse(localStorage.getItem("djst-iwasthere")||"[]");if(Array.isArray(mine)&&mine.length)sn.value=String(Math.min(30,mine.length))}catch(e){}
+  document.querySelector('[data-stk="shows"]').addEventListener("click",()=>pcStkAdd({t:"shows",n:+sn.value}));
+  document.querySelector('[data-stk="since"]').addEventListener("click",()=>{const y=+ys.value;pcStkAdd({t:"since",yr:y,yrs:$("#pcStkYears").checked?Math.max(1,yr-y):0})});
+  $("#pcStkChips").addEventListener("click",e=>{const b=e.target.closest("[data-sel]");if(!b)return;pcStkSel=+b.dataset.sel;pcStkUI();drawPc()});
+  document.querySelectorAll("[data-snudge]").forEach(b=>b.addEventListener("click",()=>{const k=pcStk[pcStkSel];if(!k)return;const d=b.dataset.snudge,st=30;
+    if(d==="x"){pcStk.splice(pcStkSel,1);pcStkSel=pcStk.length-1;$("#pcStkHint").textContent=""}
+    else if(d==="big")k.s=Math.min(1.8,k.s+.15);else if(d==="small")k.s=Math.max(.4,k.s-.15);
+    else{k.x=Math.max(40,Math.min(PC_W-40,k.x+(d==="l"?-st:d==="r"?st:0)));k.y=Math.max(40,Math.min(PC_H-40,k.y+(d==="u"?-st:d==="d"?st:0)))}
+    pcStkUI();drawPc()}))})();
 $("#pcShow").addEventListener("change",drawPc);$("#pcTheme").addEventListener("change",drawPc);$("#pcStyle").addEventListener("change",()=>{drawPc();track("freebies/photocard-style/"+$("#pcStyle").value)});
 // phones: "Save" opens the share sheet with only the picture, so Save Image / Save Video puts it in Photos (a download would land in Files)
 const pcTouch=()=>matchMedia("(hover:none) and (pointer:coarse)").matches;
