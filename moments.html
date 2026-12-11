@@ -131,6 +131,9 @@ details.more>summary small{font-weight:400;color:var(--muted);font-size:15px}
 .chip b{font:600 16px var(--sans)}.chip small{font-size:14px;color:var(--muted)}
 .chip:hover{border-color:#ffd166}.chip:focus-visible{outline:2px solid #fff;outline-offset:2px}
 footer{max-width:920px;margin:0 auto;padding:0 16px 40px;color:var(--muted);font-size:13px}
+/* phone fix (Dec 11 2026): keep the chip row from stretching the page wider than the screen */
+main{grid-template-columns:minmax(0,1fr)}main>*{min-width:0}
+.chips{max-width:100%;-webkit-overflow-scrolling:touch;scroll-snap-type:x proximity}.chip{scroll-snap-align:start}
 </style>
 </head>
 <body>
