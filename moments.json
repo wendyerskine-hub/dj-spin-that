@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-09",
+ "updated": "2026-12-10",
  "about": "Moments to watch for at every ARIRANG show, in concert order (live moments and all-night ones last). Moments with top: true show on every show; the rest sit under More moments. Moments with special: true (fireworks) only show in a show's Only at this show card, when that show has a clip for them. Add a clip to clips: show = the show id from shows.json, moment = a moment id below, url = link to the fan's own post, credit = their handle, first = true if it happened for the first time at that show. check = true marks a new find the owner hasn't looked at yet.",
  "moments": [
   {
@@ -1959,6 +1959,22 @@
    "credit": "YouTube fancam · Surprise songs: We Are Bulletproof Pt.2 + Mikrokosmos",
    "found": "2026-12-09",
    "check": true
+  },
+  {
+   "show": "2026-0360-los-angeles-n2",
+   "moment": "who-says-dj-spin-that",
+   "url": "https://www.youtube.com/watch?v=1md8YHx7_XM",
+   "credit": "YouTube fancam · Surprise song: Love Maze",
+   "found": "2026-12-10",
+   "check": true
+  },
+  {
+   "show": "2026-0350-los-angeles-n1",
+   "moment": "who-says-dj-spin-that",
+   "url": "https://www.youtube.com/watch?v=xopZHxwkdVk",
+   "credit": "YouTube fancam · Surprise songs: Boy In Luv + Magic Shop",
+   "found": "2026-12-10",
+   "check": true
   }
  ],
  "featured": [],
@@ -2086,7 +2102,11 @@
   "2026-0420-lima-n2": "2026-12-07",
   "2026-0410-lima-n1": "2026-12-09",
   "2026-0400-bogota-n2": "2026-12-09",
-  "2026-0390-bogota-n1": "2026-12-09"
+  "2026-0390-bogota-n1": "2026-12-09",
+  "2026-0380-los-angeles-n4": "2026-12-10",
+  "2026-0370-los-angeles-n3": "2026-12-10",
+  "2026-0360-los-angeles-n2": "2026-12-10",
+  "2026-0350-los-angeles-n1": "2026-12-10"
  },
  "about_rejected": "rejected: clips the owner reviewed and removed. Never add these again (same show + moment + url).",
  "rejected": [
