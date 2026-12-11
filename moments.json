@@ -1925,56 +1925,42 @@
    "moment": "hobi-mic-drop-intro",
    "url": "https://www.youtube.com/watch?v=H_qSEsl3kZ0",
    "credit": "YouTube fancam · MIC Drop",
-   "found": "2026-12-09",
-   "check": true
+   "found": "2026-12-09"
   },
   {
    "show": "2026-0410-lima-n1",
    "moment": "who-says-dj-spin-that",
    "url": "https://www.youtube.com/watch?v=HL4bMw6b8hI",
    "credit": "YouTube fancam · Surprise songs: HOME + Outro: Wings",
-   "found": "2026-12-09",
-   "check": true
+   "found": "2026-12-09"
   },
   {
    "show": "2026-0410-lima-n1",
    "moment": "hobi-mic-drop-intro",
    "url": "https://www.youtube.com/watch?v=bO3Q7VWGe3I",
    "credit": "YouTube fancam · MIC Drop",
-   "found": "2026-12-09",
-   "check": true
+   "found": "2026-12-09"
   },
   {
    "show": "2026-0410-lima-n1",
    "moment": "butter-trio",
    "url": "https://www.youtube.com/watch?v=UxjfVSkYXfw",
    "credit": "YouTube fancam · Butter",
-   "found": "2026-12-09",
-   "check": true
+   "found": "2026-12-09"
   },
   {
    "show": "2026-0400-bogota-n2",
    "moment": "who-says-dj-spin-that",
    "url": "https://www.youtube.com/watch?v=sSCsjqE5IB4",
    "credit": "YouTube fancam · Surprise songs: We Are Bulletproof Pt.2 + Mikrokosmos",
-   "found": "2026-12-09",
-   "check": true
+   "found": "2026-12-09"
   },
   {
    "show": "2026-0360-los-angeles-n2",
    "moment": "who-says-dj-spin-that",
    "url": "https://www.youtube.com/watch?v=1md8YHx7_XM",
    "credit": "YouTube fancam · Surprise song: Love Maze",
-   "found": "2026-12-10",
-   "check": true
-  },
-  {
-   "show": "2026-0350-los-angeles-n1",
-   "moment": "who-says-dj-spin-that",
-   "url": "https://www.youtube.com/watch?v=xopZHxwkdVk",
-   "credit": "YouTube fancam · Surprise songs: Boy In Luv + Magic Shop",
-   "found": "2026-12-10",
-   "check": true
+   "found": "2026-12-10"
   }
  ],
  "featured": [],
@@ -2149,6 +2135,11 @@
    "show": "2026-0420-lima-n2",
    "moment": "who-says-dj-spin-that",
    "url": "https://www.youtube.com/watch?v=lFklIKdEF4E"
+  },
+  {
+   "show": "2026-0350-los-angeles-n1",
+   "moment": "who-says-dj-spin-that",
+   "url": "https://www.youtube.com/watch?v=xopZHxwkdVk"
   }
  ]
 }
