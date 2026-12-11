@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-09",
+ "updated": "2026-12-10",
  "note": "Spotify counts from kworb.net (artist 'Spotify Top Songs' pages). 'asOf' = the kworb 'Last updated' date. 'daily' = kworb's daily streams, used only to estimate the count between updates. Update by hand or with a scheduled task; never edit index.html for this. Songs with a300:true are the last ARIRANG songs still under 300M; update their streams/daily/asOf like the others. 'reached':true shows a goal-reached card instead of a tape.",
  "songs": [
   {
@@ -26,9 +26,9 @@
    "who": "OT7",
    "emoji": "💜",
    "color": "#f2c14e",
-   "streams": 291055979,
-   "daily": 668446,
-   "asOf": "2026-12-08",
+   "streams": 291698424,
+   "daily": 642445,
+   "asOf": "2026-12-09",
    "goal": 300000000,
    "push": "Next stop 300M",
    "src": "https://kworb.net/spotify/artist/3Nrfpe0tUJi4K4DXYWgMUX_songs.html",
@@ -44,9 +44,9 @@
    "who": "OT7",
    "emoji": "💜",
    "color": "#b48cff",
-   "streams": 214877432,
-   "daily": 690163,
-   "asOf": "2026-12-08",
+   "streams": 215553642,
+   "daily": 676210,
+   "asOf": "2026-12-09",
    "goal": 300000000,
    "push": "Next stop 300M",
    "src": "https://kworb.net/spotify/artist/3Nrfpe0tUJi4K4DXYWgMUX_songs.html",
@@ -135,7 +135,7 @@
   "released": "2026-03-20",
   "passed": 11,
   "total": 13,
-  "asOf": "2026-12-08",
+  "asOf": "2026-12-09",
   "record": {
    "album": "Midnights",
    "days": 748
