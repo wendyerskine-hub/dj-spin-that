@@ -36,7 +36,7 @@ header{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-be
 @media(max-width:800px){
   .stage .info{display:contents}
   .stage h1{order:1}.stage .lead{order:2}.stage .phone{order:3;width:min(100%,calc(46vh*3/4));max-height:none}
-  .stage .controls{order:4}.stage .bar{order:5}.stage .status{order:6}.stage .words{order:7}.stage .cta{order:8}.stage .credits{order:9}
+  .stage .pick{order:4}.stage .controls{order:4}.stage .bar{order:5}.stage .status{order:6}.stage .words{order:7}.stage .cta{order:8}.stage .credits{order:9}
   .stage{gap:14px}
 }
 .phone video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
@@ -59,6 +59,10 @@ button:focus-visible{outline:3px solid var(--violet);outline-offset:2px}
 .words .yt iframe,.words .yt>div{width:100%;height:100%;border:0;display:block}
 .words p{margin:0 4px 2px;font-size:16px;color:var(--muted)}
 .words b{color:var(--ink)}
+.pick{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.pick span{font-size:16px;color:var(--muted);margin-right:4px}
+.pick button{font:600 18px "Geist",sans-serif;color:var(--ink);background:var(--panel2);border:1px solid var(--line);border-radius:99px;padding:10px 20px;min-height:48px;cursor:pointer}
+.pick button[aria-pressed="true"]{background:var(--grad);color:#fff;border-color:transparent}
 .status{font-size:16px;color:var(--muted);min-height:1.4em}
 .cta{display:flex;flex-wrap:wrap;gap:10px}
 .cta a{display:inline-flex;align-items:center;min-height:48px;padding:10px 18px;border-radius:14px;border:1px solid var(--line);background:var(--panel);text-decoration:none;color:var(--ink);font-weight:600}
@@ -84,6 +88,11 @@ button:focus-visible{outline:3px solid var(--violet);outline-offset:2px}
     <div class="info">
       <h1>with you?</h1>
       <p class="lead">Happy Bangtan, onstage and backstage: dinners, couch naps, a stolen mic, birthday cake and confetti, cut to M.Sasuke's “with you?”. Press play and the song and its words start with it.</p>
+      <div class="pick" role="group" aria-label="Which version">
+        <span>Watch:</span>
+        <button id="vAll" aria-pressed="true">All 7</button>
+        <button id="vSuga" aria-pressed="false">SUGA only</button>
+      </div>
       <div class="controls">
         <button class="btn" id="play">▶ Play with the song</button>
         <button class="btn ghost" id="restart">↺ From the top</button>
@@ -106,6 +115,7 @@ button:focus-visible{outline:3px solid var(--violet);outline-offset:2px}
       <div class="credits">
         <h2>Footage, with thanks</h2>
         <p>BTS official “ARIRANG in North America” Sketch, and fancams by @nuloloofficial, @kkainuii, @thvikaa_, SOPE_V_ZONE, @ellaminkook, @taeoppaari, @faricallofindz, carrotkoo97, Sasacha Burithat, @bangtan.replay, @miljbts, @iamxuxa13, DASH_OF_PURPLE7 and every ARMY who filmed these moments.</p>
+        <p><b>SUGA only</b> version: fancams by @iampuija, @meownrabbit, @thvlakookie, @ge.gangan, @yoongis.piano, @ghin.ot7 and @borahae_paris, plus SUGA's ARIH ads.</p>
         <p>Fan-made, not affiliated with BTS, HYBE or M.Sasuke. Fancams belong to their amazing original filmers 🫶</p>
       </div>
     </div>
@@ -155,6 +165,18 @@ function play(){
 }
 function pause(){ want=false; if(yt) yt.pauseVideo(); V.pause(); setUI(false); }
 function toggle(){ want?pause():play(); }
+const VERS={all:{src:'with-you-edit.mp4?v=1',poster:'poster.jpg?v=1'},suga:{src:'with-you-suga.mp4?v=1',poster:'poster.jpg?v=1'}};
+const vAll=document.getElementById('vAll'), vSuga=document.getElementById('vSuga');
+function setVer(k){
+  vAll.setAttribute('aria-pressed',k==='all'); vSuga.setAttribute('aria-pressed',k==='suga');
+  const t=(yt&&ytReady)?yt.getCurrentTime():V.currentTime;
+  V.src=VERS[k].src;
+  V.addEventListener('loadedmetadata',()=>{ V.currentTime=Math.min(t,END); if(want) V.play().catch(()=>{}); },{once:true});
+  say(k==='suga'?'SUGA only: every clip is him 💜':'');
+  try{ history.replaceState(null,'',k==='suga'?'#suga':location.pathname); }catch(e){}
+}
+vAll.addEventListener('click',()=>setVer('all')); vSuga.addEventListener('click',()=>setVer('suga'));
+if(location.hash==='#suga') setVer('suga');
 playB.addEventListener('click',toggle); big.addEventListener('click',play); V.addEventListener('click',toggle);
 restartB.addEventListener('click',()=>{ if(!ytReady) return; yt.seekTo(0,true); V.currentTime=0; play(); });
 document.addEventListener('keydown',e=>{ if(e.code==='Space' && e.target===document.body){ e.preventDefault(); toggle(); } });
