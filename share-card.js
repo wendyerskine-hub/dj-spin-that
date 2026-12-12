@@ -26,7 +26,7 @@ async function make(o){await fonts();const cv=document.createElement("canvas");c
     let seed=11;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
     for(let k=0;k<120;k++){const x=rnd()*W,y=rnd()*H*.8,r=rnd()*2.4+.8;ctx.fillStyle="rgba(255,255,255,"+(.3+rnd()*.6)+")";ctx.beginPath();ctx.arc(x,y,r,0,7);ctx.fill();if(r>2.8){ctx.fillRect(x-r*2.4,y-.6,r*4.8,1.2);ctx.fillRect(x-.6,y-r*2.4,1.2,r*4.8)}}
     const mx=W-250,my=H-770,mr=82;const mg=ctx.createRadialGradient(mx,my,mr*.6,mx,my,mr*2.4);mg.addColorStop(0,"rgba(255,236,170,.35)");mg.addColorStop(1,"rgba(255,236,170,0)");ctx.fillStyle=mg;ctx.fillRect(mx-mr*2.5,my-mr*2.5,mr*5,mr*5);
-    ctx.save();ctx.beginPath();ctx.arc(mx,my,mr,0,7);ctx.arc(mx+mr*.45,my-mr*.25,mr*.86,0,7,true);ctx.fillStyle="#ffe7a3";ctx.fill("evenodd");ctx.restore();
+    {const dx=mr*.45,dy=-mr*.25,r2=mr*.86,d=Math.hypot(dx,dy),th=Math.atan2(dy,dx),al=Math.acos((d*d+mr*mr-r2*r2)/(2*d*mr)),cx2=mx+dx,cy2=my+dy,a1=th+al,a2=th-al,b1=Math.atan2(my+mr*Math.sin(a1)-cy2,mx+mr*Math.cos(a1)-cx2),b2=Math.atan2(my+mr*Math.sin(a2)-cy2,mx+mr*Math.cos(a2)-cx2);ctx.save();ctx.beginPath();ctx.arc(mx,my,mr,a1,a2+Math.PI*2);ctx.arc(cx2,cy2,r2,b2,b1,true);ctx.closePath();ctx.fillStyle="#ffe7a3";ctx.fill();ctx.restore()}
   }else{g=ctx.createRadialGradient(0,0,0,0,0,1100);g.addColorStop(0,"rgba(255,42,75,.55)");g.addColorStop(1,"rgba(255,42,75,0)");ctx.fillStyle=g;ctx.fillRect(0,0,W,H)}
   g=ctx.createRadialGradient(W,H,0,W,H,1200);g.addColorStop(0,"rgba(168,85,247,.6)");g.addColorStop(1,"rgba(168,85,247,0)");ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
   // vinyl, bottom right

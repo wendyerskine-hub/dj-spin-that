@@ -2851,7 +2851,7 @@ function pcTheme(){const [id,opt]=($("#pcTheme").value||"").split("|");
 const pcPlain=()=>$("#pcStyle")&&$("#pcStyle").value==="plain";
 const pcHome=()=>$("#pcWhere")&&$("#pcWhere").value==="home";
 const pcTopLine=()=>pcHome()?"WATCHING FROM HOME":"ARIRANG WORLD TOUR";
-function pcMoon(ctx){if(!pcHome())return;const mx=PC_W-92,my=70,mr=26;ctx.save();ctx.beginPath();ctx.arc(mx,my,mr,0,7);ctx.arc(mx+mr*.45,my-mr*.25,mr*.86,0,7,true);ctx.fillStyle="#ffe7a3";ctx.shadowColor="rgba(255,231,163,.8)";ctx.shadowBlur=18;ctx.fill("evenodd");ctx.restore()}
+function pcMoon(ctx){if(!pcHome())return;const mx=PC_W-92,my=70,mr=26;const dx=mr*.45,dy=-mr*.25,r2=mr*.86,d=Math.hypot(dx,dy),th=Math.atan2(dy,dx),al=Math.acos((d*d+mr*mr-r2*r2)/(2*d*mr)),cx2=mx+dx,cy2=my+dy,a1=th+al,a2=th-al,b1=Math.atan2(my+mr*Math.sin(a1)-cy2,mx+mr*Math.cos(a1)-cx2),b2=Math.atan2(my+mr*Math.sin(a2)-cy2,mx+mr*Math.cos(a2)-cx2);ctx.save();ctx.beginPath();ctx.arc(mx,my,mr,a1,a2+Math.PI*2);ctx.arc(cx2,cy2,r2,b2,b1,true);ctx.closePath();ctx.fillStyle="#ffe7a3";ctx.shadowColor="rgba(255,231,163,.8)";ctx.shadowBlur=18;ctx.fill();ctx.restore()}
 function pcShow(){return ALL.find(s=>s.id===$("#pcShow").value)}
 function fillPc(){const sel=$("#pcShow");if(!sel)return;const keep=sel.value;
   const played=SHOWS.slice().reverse();
