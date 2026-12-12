@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-10",
+ "updated": "2026-12-11",
  "about": "Moments to watch for at every ARIRANG show, in concert order (live moments and all-night ones last). Moments with top: true show on every show; the rest sit under More moments. Moments with special: true (fireworks) only show in a show's Only at this show card, when that show has a clip for them. Add a clip to clips: show = the show id from shows.json, moment = a moment id below, url = link to the fan's own post, credit = their handle, first = true if it happened for the first time at that show. check = true marks a new find the owner hasn't looked at yet.",
  "moments": [
   {
@@ -1961,6 +1961,70 @@
    "url": "https://www.youtube.com/watch?v=1md8YHx7_XM",
    "credit": "YouTube fancam · Surprise song: Love Maze",
    "found": "2026-12-10"
+  },
+  {
+   "show": "2026-0340-chicago-n1",
+   "moment": "hobi-mic-drop-intro",
+   "url": "https://www.youtube.com/shorts/sXOJ9HitMEY",
+   "credit": "YouTube fancam · MIC Drop (Chicago understood the assignment)",
+   "found": "2026-12-11",
+   "check": true
+  },
+  {
+   "show": "2026-0335-chicago-n1",
+   "moment": "jk-sings-arirang",
+   "url": "https://www.youtube.com/watch?v=7P8go1IMWcw",
+   "credit": "YouTube fancam · Body to Body",
+   "found": "2026-12-11",
+   "check": true
+  },
+  {
+   "show": "2026-0335-chicago-n1",
+   "moment": "butter-trio",
+   "url": "https://www.youtube.com/watch?v=1RxyRhpg7-I",
+   "credit": "YouTube fancam · Butter",
+   "found": "2026-12-11",
+   "check": true
+  },
+  {
+   "show": "2026-0332-toronto-n2",
+   "moment": "first-outro-tear",
+   "url": "https://www.youtube.com/watch?v=c6uV1zlXgOQ",
+   "credit": "YouTube fancam · 00:00 (Zero O'Clock) + Outro: Tear",
+   "found": "2026-12-11",
+   "check": true
+  },
+  {
+   "show": "2026-0332-toronto-n2",
+   "moment": "who-says-dj-spin-that",
+   "url": "https://www.youtube.com/watch?v=4blgPt1EA1Q",
+   "credit": "YouTube fancam · Surprise songs: 00:00 + Outro: Tear",
+   "found": "2026-12-11",
+   "check": true
+  },
+  {
+   "show": "2026-0332-toronto-n2",
+   "moment": "butter-trio",
+   "url": "https://www.youtube.com/watch?v=-JeVhZOb5hg",
+   "credit": "YouTube fancam · Butter + Dynamite + surprise songs + Into the Sun",
+   "found": "2026-12-11",
+   "check": true
+  },
+  {
+   "show": "2026-0332-toronto-n2",
+   "moment": "dynamite-dance-break",
+   "url": "https://www.youtube.com/watch?v=-JeVhZOb5hg",
+   "credit": "YouTube fancam · Butter + Dynamite + surprise songs + Into the Sun",
+   "found": "2026-12-11",
+   "check": true
+  },
+  {
+   "show": "2026-0332-toronto-n2",
+   "moment": "into-the-sun-adlibs",
+   "url": "https://www.youtube.com/watch?v=-JeVhZOb5hg",
+   "credit": "YouTube fancam · Butter + Dynamite + surprise songs + Into the Sun",
+   "found": "2026-12-11",
+   "check": true
   }
  ],
  "featured": [],
@@ -2065,6 +2129,15 @@
    "label": "24/7=Heaven tour debut",
    "note": "First time on the ARIRANG tour, as a surprise song on the closing night in Bangkok",
    "q": "24/7=Heaven"
+  },
+  {
+   "id": "first-outro-tear",
+   "show": "2026-0332-toronto-n2",
+   "kind": "first",
+   "emoji": "✨",
+   "label": "Outro: Tear returns",
+   "note": "Rap line (RM, Suga, J-Hope) performed Outro: Tear live for the first time since 2019",
+   "q": "Outro Tear"
   }
  ],
  "about_searched": "fancamSearched: show id -> date the daily fancam finder last searched that show. Shows not listed still need a backfill search.",
@@ -2092,7 +2165,10 @@
   "2026-0380-los-angeles-n4": "2026-12-10",
   "2026-0370-los-angeles-n3": "2026-12-10",
   "2026-0360-los-angeles-n2": "2026-12-10",
-  "2026-0350-los-angeles-n1": "2026-12-10"
+  "2026-0350-los-angeles-n1": "2026-12-10",
+  "2026-0340-chicago-n1": "2026-12-11",
+  "2026-0335-chicago-n1": "2026-12-11",
+  "2026-0332-toronto-n2": "2026-12-11"
  },
  "about_rejected": "rejected: clips the owner reviewed and removed. Never add these again (same show + moment + url).",
  "rejected": [
