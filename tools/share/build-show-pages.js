@@ -31,7 +31,7 @@ h1{font-size:clamp(30px,6vw,48px);line-height:1.05;margin:0;text-wrap:balance}h1
 .song{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:16px 18px;display:grid;gap:4px}
 .song h2{margin:0;font-size:26px;line-height:1.15}.song .al{color:var(--muted);font-size:14px}.song .note{margin:6px 0 0;color:var(--ink)}
 .song .pl{font-size:14px;color:var(--lilac)}.warn{border:1px solid #ffb547;color:#ffd590;border-radius:12px;padding:10px 14px;margin:0}
-.row{display:flex;flex-wrap:wrap;gap:10px}.btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:10px 18px;border-radius:999px;border:1px solid var(--line);background:rgba(255,255,255,.06);color:var(--ink);font:600 15px Outfit,sans-serif;text-decoration:none;cursor:pointer}
+.row{display:flex;flex-wrap:wrap;gap:10px}.btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:10px 18px;border-radius:999px;border:1px solid var(--line);background:rgba(255,255,255,.06);color:var(--ink);font:600 15px Outfit,sans-serif;text-decoration:none;cursor:pointer;max-width:100%;overflow-wrap:anywhere}
 .btn.main{background:linear-gradient(90deg,var(--red),var(--violet));border:0;color:#fff}.btn:focus-visible{outline:2px solid var(--lilac);outline-offset:2px}
 h3{margin:0 0 8px;font:600 13px "JetBrains Mono",monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
 .list{display:grid;gap:8px}.list a,.list span.up{display:flex;justify-content:space-between;gap:12px;padding:10px 14px;border:1px solid var(--line);border-radius:12px;background:var(--panel);text-decoration:none;color:var(--ink)}
