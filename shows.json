@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-06",
+ "updated": "2026-12-12",
  "shows": [
   {
    "city": "Goyang",
@@ -1881,11 +1881,31 @@
    "city": "Kuala Lumpur",
    "country": "Malaysia",
    "date": "2026-12-12",
-   "disputed": false,
+   "disputed": true,
    "night": "Night 1",
+   "notes": {
+    "Attack on Bangtan": "Its third play on the ARIRANG tour, after Las Vegas Night 3 and Buenos Aires Night 2. It was also the encore at BTS's 2015 Red Bullet Tour show in Kuala Lumpur.",
+    "Look Here": "Its first appearance as a surprise song on the ARIRANG tour. BTS also performed it at their 2015 Red Bullet Tour show in Kuala Lumpur."
+   },
    "order": 590,
-   "songs": [],
-   "status": "upcoming",
+   "songs": [
+    {
+     "album": "Dark & Wild",
+     "title": "Look Here",
+     "unit": "OT7",
+     "year": 2014
+    },
+    {
+     "album": "O!RUL8,2?",
+     "title": "Attack on Bangtan",
+     "unit": "OT7",
+     "year": 2013
+    }
+   ],
+   "sources": [
+    "Fan report on Threads, shared by the site owner (Dec 12, 2026)"
+   ],
+   "status": "played",
    "tentative": false,
    "venue": "Bukit Jalil National Stadium",
    "id": "2026-0590-kuala-lumpur-n1"
