@@ -1881,7 +1881,7 @@
    "city": "Kuala Lumpur",
    "country": "Malaysia",
    "date": "2026-12-12",
-   "disputed": true,
+   "disputed": false,
    "night": "Night 1",
    "notes": {
     "Attack on Bangtan": "Its third play on the ARIRANG tour, after Las Vegas Night 3 and Buenos Aires Night 2. It was also the encore at BTS's 2015 Red Bullet Tour show in Kuala Lumpur.",
@@ -1903,7 +1903,8 @@
     }
    ],
    "sources": [
-    "Fan report on Threads, shared by the site owner (Dec 12, 2026)"
+    "Fan report on Threads, shared by the site owner (Dec 12, 2026)",
+    "Fan video report on Instagram, shared by the site owner (Dec 12, 2026)"
    ],
    "status": "played",
    "tentative": false,
