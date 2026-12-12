@@ -1928,7 +1928,7 @@ html[data-bday] .v2xf{background:linear-gradient(90deg,#ff2a4b,var(--bd) 50%,#a8
             <div class="pc-controls">
               <div class="field"><label for="pcShow">Show</label><select id="pcShow"><option>Loading shows…</option></select></div>
               <div class="field"><label for="pcTheme">Color</label><select id="pcTheme"><option value="">Borahae purple</option><option value="c|red">ARIRANG Red</option><option value="c|gold">Gold mic</option><option value="c|silver">Silver mic</option></select></div>
-              <div class="field"><label for="pcStyle">Style</label><select id="pcStyle"><option value="brand">DJ Spin That</option><option value="plain">Plain (no logo or website)</option></select></div>
+              <div class="field"><label for="pcWhere">Your night</label><select id="pcWhere"><option value="there">📸 I was there</option><option value="home">🏠 Watching from home</option></select></div><div class="field"><label for="pcStyle">Style</label><select id="pcStyle"><option value="brand">DJ Spin That</option><option value="plain">Plain (no logo or website)</option></select></div>
             </div>
           </section>
           <section class="pc-step" aria-labelledby="pcS2"><h4 id="pcS2"><span class="pc-num">2</span>Add your photo <small>(optional)</small></h4>
@@ -2286,7 +2286,7 @@ html[data-bday] .v2xf{background:linear-gradient(90deg,#ff2a4b,var(--bd) 50%,#a8
 </main>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
-<script src="share-card.js?v=3"></script>
+<script src="share-card.js?v=4"></script>
 <script>
 /* ---------- Tour data: loaded live from the shared database ("shows" collection) ---------- */
 let SONGS={}, SHOWS=[], UPCOMING=[], ALL=[];
@@ -2547,11 +2547,14 @@ function renderCity(){
   }
   const cards=show.songs.map(t=>songCard(t.title,"BTS",metaLine(t.title),"",show.disputed));
   try{$("#findSel").value=showSlug(show)}catch(e){}
-  $("#cityResult").innerHTML=head+cards.map(c=>c.html).join("")+fancamBox(show)+`<div class="share-row"><button class="btn card-btn" type="button" id="cardShow">📸 I was there: save my card</button><button class="btn ghost" type="button" id="shareShow">Share this show</button><span class="msg" aria-live="polite"></span></div>`;
+  $("#cityResult").innerHTML=head+cards.map(c=>c.html).join("")+fancamBox(show)+`<div class="share-row"><button class="btn card-btn" type="button" id="cardShow">📸 I was there: save my card</button><button class="btn card-btn" type="button" id="cardHome">🏠 Watching from home: save my card</button><button class="btn ghost" type="button" id="shareShow">Share this show</button><span class="msg" aria-live="polite"></span></div>`;
   $("#shareShow").addEventListener("click",e=>shareShow(show,e.currentTarget));
   $("#cardShow").addEventListener("click",e=>{if(!window.DJCard)return;const n=show.night.replace(" (FESTA)",""),sl=showSlug(show);
     DJCard.share({allowPhoto:true,kicker:"BTS ARIRANG Tour · "+showDate(show),headline:"I was at "+show.city+"\n"+n,sub:show.venue||"",label:"The DJ spun",lines:show.songTitles,
       cta:"What did YOUR night get? 👇",url:"djspinthat.net/#"+sl,file:"dj-spin-that-"+sl,text:`${show.city} ${n}: ${show.songTitles.join(" × ")} 🎧 ${showShareUrl(show)}`,track:"show/"+sl},e.currentTarget)});
+  $("#cardHome").addEventListener("click",e=>{if(!window.DJCard)return;const n=show.night.replace(" (FESTA)",""),sl=showSlug(show);
+    DJCard.share({mood:"home",allowPhoto:true,kicker:"BTS ARIRANG Tour · "+showDate(show),headline:"Watching "+show.city+" "+n+" from home",sub:(show.venue?show.venue+" · ":"")+"cheering from afar 💜",label:"The DJ spun",lines:show.songTitles,
+      cta:"Where did YOU watch from? 👇",url:"djspinthat.net/#"+sl,file:"dj-spin-that-"+sl+"-from-home",text:`Watching from home 💜 ${show.city} ${n}: ${show.songTitles.join(" × ")} 🎧 ${showShareUrl(show)}`,track:"show/"+sl+"/home"},e.currentTarget)});
   cards.forEach(c=>drawQR(document.getElementById(c.id),c.url,96));
 }
 citySel.addEventListener("change",()=>{nightSel.value="0";fillNights();renderCity()});
@@ -2846,6 +2849,9 @@ function pcTheme(){const [id,opt]=($("#pcTheme").value||"").split("|");
   const k=PC_MIC[id]&&PC_MIC[id][+opt];if(!k)return{c:PC_PURPLE,t:PC_PURPLE,bias:m.en,g:0};
   return{c:k[1],t:k[2]||k[1],bias:m.en,g:k[3]||0}}
 const pcPlain=()=>$("#pcStyle")&&$("#pcStyle").value==="plain";
+const pcHome=()=>$("#pcWhere")&&$("#pcWhere").value==="home";
+const pcTopLine=()=>pcHome()?"WATCHING FROM HOME":"ARIRANG WORLD TOUR";
+function pcMoon(ctx){if(!pcHome())return;const mx=PC_W-92,my=70,mr=26;ctx.save();ctx.beginPath();ctx.arc(mx,my,mr,0,7);ctx.arc(mx+mr*.45,my-mr*.25,mr*.86,0,7,true);ctx.fillStyle="#ffe7a3";ctx.shadowColor="rgba(255,231,163,.8)";ctx.shadowBlur=18;ctx.fill("evenodd");ctx.restore()}
 function pcShow(){return ALL.find(s=>s.id===$("#pcShow").value)}
 function fillPc(){const sel=$("#pcShow");if(!sel)return;const keep=sel.value;
   const played=SHOWS.slice().reverse();
@@ -2867,7 +2873,7 @@ function drawPhoto(ctx){const iw=pcImg.naturalWidth||pcImg.width,ih=pcImg.natura
   const g=ctx.createLinearGradient(0,PH.y+PH.h-140,0,PH.y+PH.h);g.addColorStop(0,"rgba(12,6,22,0)");g.addColorStop(1,"rgba(12,6,22,.75)");ctx.fillStyle=g;ctx.fillRect(PH.x,PH.y+PH.h-140,PH.w,140);ctx.restore()}
 function drawFrontPhoto(ctx,sh,th){
   pcBg(ctx,th.c);ctx.textAlign="center";ctx.fillStyle=pcMix(pcTheme().t,.5);
-  ctx.font="600 20px 'JetBrains Mono'";ctx.letterSpacing="6px";ctx.fillText("ARIRANG WORLD TOUR",PC_W/2,74);ctx.letterSpacing="0px";
+  ctx.font="600 20px 'JetBrains Mono'";ctx.letterSpacing="6px";ctx.fillText(pcTopLine(),PC_W/2,74);ctx.letterSpacing="0px";pcMoon(ctx);
   drawPhoto(ctx);
   if(!pcPlain()){ctx.textAlign="left";ctx.fillStyle="#fff";ctx.font="800 30px Outfit";ctx.fillText("DJ SPIN THAT",PH.x+24,PH.y+PH.h-26)}
   if(th.bias){ctx.textAlign="left";ctx.font="600 22px Outfit";const label="♡ "+th.bias;const w=ctx.measureText(label).width+36;ctx.fillStyle=th.c+"cc";rr(ctx,PH.x+PH.w-w-20,PH.y+PH.h-62,w,42,21);ctx.fill();ctx.fillStyle=pcLight(th.c)?"#1a0b2e":"#fff";ctx.fillText(label,PH.x+PH.w-w-2,PH.y+PH.h-34)}
@@ -2882,7 +2888,7 @@ function drawFrontPhoto(ctx,sh,th){
 function drawFront(ctx,sh,th){
   if(pcImg)return drawFrontPhoto(ctx,sh,th);
   pcBg(ctx,th.c);ctx.textAlign="center";ctx.fillStyle=pcMix(pcTheme().t,.5);
-  ctx.font="600 20px 'JetBrains Mono'";ctx.letterSpacing="6px";ctx.fillText("ARIRANG WORLD TOUR",PC_W/2,82);ctx.letterSpacing="0px";
+  ctx.font="600 20px 'JetBrains Mono'";ctx.letterSpacing="6px";ctx.fillText(pcTopLine(),PC_W/2,82);ctx.letterSpacing="0px";pcMoon(ctx);
   // record
   const cx=PC_W/2,cy=285,R=165;ctx.fillStyle="#08040f";ctx.beginPath();ctx.arc(cx,cy,R,0,7);ctx.fill();
   ctx.strokeStyle="rgba(255,255,255,.07)";ctx.lineWidth=2;for(let k=R-12;k>62;k-=11){ctx.beginPath();ctx.arc(cx,cy,k,0,7);ctx.stroke()}
@@ -3050,7 +3056,7 @@ function pcStkAdd(k){const hint=$("#pcStkHint");if(pcStk.length>=3){hint.textCon
     else if(d==="big")k.s=Math.min(1.8,k.s+.15);else if(d==="small")k.s=Math.max(.4,k.s-.15);
     else{k.x=Math.max(40,Math.min(PC_W-40,k.x+(d==="l"?-st:d==="r"?st:0)));k.y=Math.max(40,Math.min(PC_H-40,k.y+(d==="u"?-st:d==="d"?st:0)))}
     pcStkUI();drawPc()}))})();
-$("#pcShow").addEventListener("change",drawPc);$("#pcTheme").addEventListener("change",drawPc);$("#pcStyle").addEventListener("change",()=>{drawPc();track("freebies/photocard-style/"+$("#pcStyle").value)});
+$("#pcShow").addEventListener("change",drawPc);$("#pcTheme").addEventListener("change",drawPc);$("#pcWhere").addEventListener("change",drawPc);$("#pcStyle").addEventListener("change",()=>{drawPc();track("freebies/photocard-style/"+$("#pcStyle").value)});
 // phones: "Save" opens the share sheet with only the picture, so Save Image / Save Video puts it in Photos (a download would land in Files)
 const pcTouch=()=>matchMedia("(hover:none) and (pointer:coarse)").matches;
 function pcCanPhotos(file){try{return!!(pcTouch()&&file&&navigator.canShare&&navigator.canShare({files:[file]}))}catch(e){return false}}
@@ -3139,7 +3145,7 @@ return {Bytes,gifStart,gifAdd}})();
 let pcClip=null; // {kind:"video",el,dur} | {kind:"frames",frames:[{bm,d}],dur} | {kind:"img",el,dur}
 const PCF={front:2,flip:.6};
 const pcBackDur=()=>pcClip?Math.max(2,Math.min(10,pcClip.dur||3)):2;
-const pcShareText=()=>pcPlain()?"My BTS ARIRANG photocard 💜":"My BTS ARIRANG photocard 💜 Made with DJ Flip It at https://djspinthat.net/#flip-it";
+const pcShareText=()=>(pcHome()?"Watching from home 💜 ":"")+(pcPlain()?"My BTS ARIRANG photocard 💜":"My BTS ARIRANG photocard 💜 Made with DJ Flip It at https://djspinthat.net/#flip-it");
 function pcClipFrame(t){if(!pcClip)return null;if(pcClip.kind!=="frames")return pcClip.el;
   const fr=pcClip.frames;let x=(t*1000)%(pcClip.dur*1000);for(const f of fr){if(x<f.d)return f.bm;x-=f.d}return fr[fr.length-1].bm}
 function drawClipBack(ctx,src,th){pcBg(ctx,th.c);if(!src)return;
@@ -3270,7 +3276,7 @@ $("#pcClipRemove").addEventListener("click",()=>{pcClip=null;$("#pcClipRemove").
 // keep the back preview showing their clip after other changes
 function pcUsing(){const sh=pcShow(),t=$("#pcThumb");if(!sh||!t)return;const x=t.getContext("2d");x.clearRect(0,0,t.width,t.height);x.drawImage($("#pcFront"),0,0,t.width,t.height);
   const opt=s=>{const e=$(s);return e&&e.selectedOptions[0]?e.selectedOptions[0].textContent:""};
-  $("#pcUsing").innerHTML=`<b>${esc(sh.city)} · ${esc(sh.night.replace(" (FESTA)",""))}</b><br>${esc(opt("#pcTheme"))} · ${esc(opt("#pcStyle"))} · ${pcImg?"your photo on the front ✓":"no photo on the front"}`+(pcClip?" · your back added ✓":"")}
+  $("#pcUsing").innerHTML=`<b>${esc(sh.city)} · ${esc(sh.night.replace(" (FESTA)",""))}</b><br>${pcHome()?"🏠 Watching from home · ":""}${esc(opt("#pcTheme"))} · ${esc(opt("#pcStyle"))} · ${pcImg?"your photo on the front ✓":"no photo on the front"}`+(pcClip?" · your back added ✓":"")}
 const _drawPc=drawPc;drawPc=async function(){await _drawPc();if(pcClip)drawClipBack($("#pcBack").getContext("2d"),pcClipFrame(0),pcTheme());pcUsing()};
 $("#pcEdit").addEventListener("click",()=>{const el=$("#pcS1");if(el)el.scrollIntoView({behavior:"smooth",block:"start"});setTimeout(()=>$("#pcShow").focus({preventScroll:true}),500)});
 

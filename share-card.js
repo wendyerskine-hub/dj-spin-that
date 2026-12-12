@@ -1,7 +1,7 @@
 /* DJ Spin That · "Save my card" images.
    DJCard.make(opts) draws a 1080x1920 story card (PNG blob); DJCard.share(opts) opens the phone's share sheet
    with the image (Save Image / Instagram / TikTok), or shows it with a Download button on computers.
-   opts: {kicker, headline, sub, label, lines:[string|{text,hl}], cta, url, file, text, track, allowPhoto, photo}
+   opts: {mood:"home" for the night-sky "watching from home" look, kicker, headline, sub, label, lines:[string|{text,hl}], cta, url, file, text, track, allowPhoto, photo}
    allowPhoto: the popup offers "Add my photo" (drawn on the device, never uploaded) and opens before the share sheet.            */
 (function(){
 const W=1080,H=1920,PAD=84;
@@ -19,7 +19,15 @@ async function make(o){await fonts();const cv=document.createElement("canvas");c
     // darken so the words stay easy to read: strong at the top (headline) and bottom (link), lighter in the middle
     const sh=ctx.createLinearGradient(0,0,0,H);sh.addColorStop(0,"rgba(12,10,18,.9)");sh.addColorStop(.42,"rgba(12,10,18,.72)");sh.addColorStop(.62,"rgba(12,10,18,.28)");sh.addColorStop(.82,"rgba(12,10,18,.55)");sh.addColorStop(1,"rgba(12,10,18,.92)");
     ctx.fillStyle=sh;ctx.fillRect(0,0,W,H)}
-  let g=ctx.createRadialGradient(0,0,0,0,0,1100);g.addColorStop(0,"rgba(255,42,75,.55)");g.addColorStop(1,"rgba(255,42,75,0)");ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
+  let g;
+  if(o.mood==="home"){ // watching from home: night sky, stars and a moon instead of the red stage glow
+    if(!o.photo){g=ctx.createLinearGradient(0,0,0,H);g.addColorStop(0,"#0a0d2a");g.addColorStop(.6,"#140c2c");g.addColorStop(1,"#0c0a12");ctx.fillStyle=g;ctx.fillRect(0,0,W,H)}
+    g=ctx.createRadialGradient(0,0,0,0,0,1100);g.addColorStop(0,"rgba(80,110,255,.45)");g.addColorStop(1,"rgba(80,110,255,0)");ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
+    let seed=11;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
+    for(let k=0;k<120;k++){const x=rnd()*W,y=rnd()*H*.8,r=rnd()*2.4+.8;ctx.fillStyle="rgba(255,255,255,"+(.3+rnd()*.6)+")";ctx.beginPath();ctx.arc(x,y,r,0,7);ctx.fill();if(r>2.8){ctx.fillRect(x-r*2.4,y-.6,r*4.8,1.2);ctx.fillRect(x-.6,y-r*2.4,1.2,r*4.8)}}
+    const mx=W-250,my=H-770,mr=82;const mg=ctx.createRadialGradient(mx,my,mr*.6,mx,my,mr*2.4);mg.addColorStop(0,"rgba(255,236,170,.35)");mg.addColorStop(1,"rgba(255,236,170,0)");ctx.fillStyle=mg;ctx.fillRect(mx-mr*2.5,my-mr*2.5,mr*5,mr*5);
+    ctx.save();ctx.beginPath();ctx.arc(mx,my,mr,0,7);ctx.arc(mx+mr*.45,my-mr*.25,mr*.86,0,7,true);ctx.fillStyle="#ffe7a3";ctx.fill("evenodd");ctx.restore();
+  }else{g=ctx.createRadialGradient(0,0,0,0,0,1100);g.addColorStop(0,"rgba(255,42,75,.55)");g.addColorStop(1,"rgba(255,42,75,0)");ctx.fillStyle=g;ctx.fillRect(0,0,W,H)}
   g=ctx.createRadialGradient(W,H,0,W,H,1200);g.addColorStop(0,"rgba(168,85,247,.6)");g.addColorStop(1,"rgba(168,85,247,0)");ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
   // vinyl, bottom right
   const vx=W-60,vy=H-330,vr=330;ctx.save();ctx.beginPath();ctx.arc(vx,vy,vr,0,Math.PI*2);ctx.fillStyle="#08070c";ctx.fill();

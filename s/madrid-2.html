@@ -37,7 +37,7 @@ footer{color:var(--muted);font-size:13px;display:grid;gap:8px;border-top:1px sol
 <div class="pl">Played 4× on the ARIRANG tour · also Goyang N1, Chicago N2, Bogotá N2</div></article>
 <article class="song"><h2>Best of Me</h2><div class="al">Love Yourself: Her · 2017</div>
 <div class="pl">Played 3× on the ARIRANG tour · also El Paso N2, Baltimore N2</div></article></section>
-<div class="row"><a class="btn main" href="/#madrid-2">Open on DJ Spin That</a><button class="btn" type="button" id="share">Share</button><button class="btn" type="button" id="card">📸 I was there: save my card</button></div>
+<div class="row"><a class="btn main" href="/#madrid-2">Open on DJ Spin That</a><button class="btn" type="button" id="share">Share</button><button class="btn" type="button" id="card">📸 I was there: save my card</button><button class="btn" type="button" id="cardHome">🏠 Watching from home: save my card</button></div>
 <section><h3>Fancams from this night</h3><div class="row">
 <a class="btn" href="https://www.tiktok.com/search/video?q=%23BTS_WORLDTOUR_ARIRANG_MADRID" target="_blank" rel="noopener">TikTok #BTS_WORLDTOUR_ARIRANG_MADRID</a>
 <a class="btn" href="https://www.instagram.com/explore/tags/bts_worldtour_arirang_madrid/" target="_blank" rel="noopener">Instagram #BTS_WORLDTOUR_ARIRANG_MADRID</a>
@@ -47,8 +47,9 @@ footer{color:var(--muted);font-size:13px;display:grid;gap:8px;border-top:1px sol
 <footer><div class="row"><a class="btn" href="https://www.tiktok.com/@djspinthat0" target="_blank" rel="noopener me">TikTok @djspinthat0</a><a class="btn" href="https://www.instagram.com/djspinthat0613/" target="_blank" rel="noopener me">Instagram @djspinthat0613</a><a class="btn" href="https://www.threads.com/@djspinthat0613" target="_blank" rel="noopener me">Threads @djspinthat0613</a></div>
 <div><a href="https://ko-fi.com/djspinthat0613" target="_blank" rel="noopener">☕ Love the tracker? Send a spin to keep it free &amp; updating 💜</a></div>
 <div>Fan-made · not affiliated with BTS, HYBE or BIGHIT MUSIC. Songs from fan reports and press, checked after every show.</div></footer></main>
-<script src="/share-card.js?v=3"></script>
+<script src="/share-card.js?v=4"></script>
 <script>(function(){var u="https://djspinthat.net/s/madrid-2.html",t="Madrid Night 2: Mikrokosmos × Best of Me 🎧";
 document.getElementById('share').addEventListener('click',function(){if(navigator.share)navigator.share({title:'DJ Spin That',text:t,url:u}).catch(function(){});else if(navigator.clipboard)navigator.clipboard.writeText(u).then(function(){document.getElementById('share').textContent='Link copied'});});
-document.getElementById('card').addEventListener('click',function(e){if(!window.DJCard)return;DJCard.share({allowPhoto:true,kicker:"BTS ARIRANG Tour · Jun 27, 2026",headline:"I was at Madrid\nNight 2",sub:"",label:'The DJ spun',lines:["Mikrokosmos","Best of Me"],cta:'What did YOUR night get? 👇',url:"djspinthat.net/s/madrid-2",file:"dj-spin-that-madrid-2",text:t+' '+u,track:"show/madrid-2"},e.currentTarget)});})();</script>
+document.getElementById('card').addEventListener('click',function(e){if(!window.DJCard)return;DJCard.share({allowPhoto:true,kicker:"BTS ARIRANG Tour · Jun 27, 2026",headline:"I was at Madrid\nNight 2",sub:"",label:'The DJ spun',lines:["Mikrokosmos","Best of Me"],cta:'What did YOUR night get? 👇',url:"djspinthat.net/s/madrid-2",file:"dj-spin-that-madrid-2",text:t+' '+u,track:"show/madrid-2"},e.currentTarget)});
+document.getElementById('cardHome').addEventListener('click',function(e){if(!window.DJCard)return;DJCard.share({mood:'home',allowPhoto:true,kicker:"BTS ARIRANG Tour · Jun 27, 2026",headline:"Watching Madrid Night 2 from home",sub:"cheering from afar 💜",label:'The DJ spun',lines:["Mikrokosmos","Best of Me"],cta:'Where did YOU watch from? 👇',url:"djspinthat.net/s/madrid-2",file:"dj-spin-that-madrid-2-from-home",text:'Watching from home 💜 '+t+' '+u,track:"show/madrid-2/home"},e.currentTarget)});})();</script>
 </body></html>

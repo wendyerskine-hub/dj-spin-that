@@ -84,7 +84,7 @@ const FOOT=`<footer><div class="row"><a class="btn" href="https://www.tiktok.com
 <p class="meta">${esc([s.venue,s.city,s.country].filter(Boolean).join(' · '))}</p></header>
 ${s.disputed?'<p class="warn">Reported live by ARMY at the show. We mark it confirmed once a second source matches.</p>':''}
 <section class="songs" aria-label="Surprise songs">${songCards}</section>
-<div class="row"><a class="btn main" href="/#${slug}">Open on DJ Spin That</a><button class="btn" type="button" id="share">Share</button><button class="btn" type="button" id="card">📸 I was there: save my card</button></div>
+<div class="row"><a class="btn main" href="/#${slug}">Open on DJ Spin That</a><button class="btn" type="button" id="share">Share</button><button class="btn" type="button" id="card">📸 I was there: save my card</button><button class="btn" type="button" id="cardHome">🏠 Watching from home: save my card</button></div>
 <section><h3>Fancams from this night</h3><div class="row">
 <a class="btn" href="https://www.tiktok.com/search/video?q=${encodeURIComponent('#'+tag)}" target="_blank" rel="noopener">TikTok #${esc(tag)}</a>
 <a class="btn" href="https://www.instagram.com/explore/tags/${encodeURIComponent(tag.toLowerCase())}/" target="_blank" rel="noopener">Instagram #${esc(tag)}</a>
@@ -92,10 +92,11 @@ ${s.disputed?'<p class="warn">Reported live by ARMY at the show. We mark it conf
 <section><h3>More from the tour</h3><div class="row"><a class="btn" href="/remix.html">Remix the ARIRANG set</a><a class="btn" href="/#spin">Spin a surprise song</a><a class="btn" href="/moments.html">Scrapbook</a></div></section>
 <nav class="pn" aria-label="Other nights">${prev?`<a href="/s/${prev._slug}.html">← ${esc(prev.city)} ${esc(nightLabel(prev))}</a>`:'<span></span>'}<a href="/s/">All nights</a>${next?`<a href="/s/${next._slug}.html">${esc(next.city)} ${esc(nightLabel(next))} →</a>`:'<span></span>'}</nav>
 ${FOOT}
-<script src="/share-card.js?v=3"></script>
+<script src="/share-card.js?v=4"></script>
 <script>(function(){var u=${JSON.stringify(url)},t=${JSON.stringify(`${s.city} ${night}: ${pair} 🎧`)};
 document.getElementById('share').addEventListener('click',function(){if(navigator.share)navigator.share({title:'DJ Spin That',text:t,url:u}).catch(function(){});else if(navigator.clipboard)navigator.clipboard.writeText(u).then(function(){document.getElementById('share').textContent='Link copied'});});
-document.getElementById('card').addEventListener('click',function(e){if(!window.DJCard)return;DJCard.share({allowPhoto:true,kicker:${JSON.stringify('BTS ARIRANG Tour · '+fmt(s.date))},headline:${JSON.stringify('I was at '+s.city+'\n'+night)},sub:${JSON.stringify(s.venue||'')},label:'The DJ spun',lines:${JSON.stringify(titles)},cta:'What did YOUR night get? 👇',url:${JSON.stringify('djspinthat.net/s/'+slug)},file:${JSON.stringify('dj-spin-that-'+slug)},text:t+' '+u,track:${JSON.stringify('show/'+slug)}},e.currentTarget)});})();</script>
+document.getElementById('card').addEventListener('click',function(e){if(!window.DJCard)return;DJCard.share({allowPhoto:true,kicker:${JSON.stringify('BTS ARIRANG Tour · '+fmt(s.date))},headline:${JSON.stringify('I was at '+s.city+'\n'+night)},sub:${JSON.stringify(s.venue||'')},label:'The DJ spun',lines:${JSON.stringify(titles)},cta:'What did YOUR night get? 👇',url:${JSON.stringify('djspinthat.net/s/'+slug)},file:${JSON.stringify('dj-spin-that-'+slug)},text:t+' '+u,track:${JSON.stringify('show/'+slug)}},e.currentTarget)});
+document.getElementById('cardHome').addEventListener('click',function(e){if(!window.DJCard)return;DJCard.share({mood:'home',allowPhoto:true,kicker:${JSON.stringify('BTS ARIRANG Tour · '+fmt(s.date))},headline:${JSON.stringify('Watching '+s.city+' '+night+' from home')},sub:${JSON.stringify((s.venue?s.venue+' · ':'')+'cheering from afar 💜')},label:'The DJ spun',lines:${JSON.stringify(titles)},cta:'Where did YOU watch from? 👇',url:${JSON.stringify('djspinthat.net/s/'+slug)},file:${JSON.stringify('dj-spin-that-'+slug+'-from-home')},text:'Watching from home 💜 '+t+' '+u,track:${JSON.stringify('show/'+slug+'/home')}},e.currentTarget)});})();</script>
 </body></html>
 `;
   fs.writeFileSync(path.join(OUT,slug+'.html'),html)}
