@@ -1,5 +1,6 @@
 # DJ Spin That · to-dos
 
+- [x] **New tour dates:** Japan 2027 added: Hokkaido (Daiwa House PREMIST Dome) Mar 27–28 and Tokyo (MUFG Stadium) Apr 8, 10–11, 24–25, 27–28, plus a Hokkaido sticker in the Booth and a Hokkaido stop in Little DJ studio. Live 2026-12-13.
 - [x] **Fan edits:** SUGA-only "with you?" switch (+ shelf card) and Babydoll update with Paris Day 1 clips. Live 2026-12-11.
 - [x] **Scrapbook on phones:** the "Birthdays & firsts" card row was stretching moments.html about 3× wider than the screen; now the page fits and the cards swipe inside their own box. Live 2026-12-11.
 
