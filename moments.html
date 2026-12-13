@@ -233,7 +233,9 @@ details.bmore .ch{padding-left:0;padding-right:0}
 .foot{margin:26px 22px 0 34px;text-align:right;font-family:var(--note);font-size:24px;color:var(--pen2)}
 
 .cover .lede{margin:8px 0 0;font-size:18px}
-.page{color:var(--pen)}.page .newtag{margin-left:8px;vertical-align:middle}
+.page{color:var(--pen)}
+.sugrow{margin:16px 22px 0 34px;padding:12px 16px;border:2px dashed #e0b84a;border-radius:10px;display:flex;flex-wrap:wrap;gap:4px 12px;align-items:center;font-size:17px;color:var(--pen2)}
+.sugrow .lnk{color:#8a5b00}.page .newtag{margin-left:8px;vertical-align:middle}
 #page :focus-visible{outline:3px solid var(--vio);outline-offset:3px}
 @media (prefers-reduced-motion:reduce){.page{animation:none!important}}
 </style>
@@ -333,6 +335,21 @@ details.bmore .ch{padding-left:0;padding-right:0}
       <p class="msg" id="sMsg">Opens a short form on GitHub (free account). No account? Copy as text and DM it to @djspinthat0 on TikTok. Every clip is checked before it shows up.</p>
     </form>
   </details>
+  <details class="card" id="suggest">
+    <summary><h2>✨ Suggest a special moment</h2></summary>
+    <form id="sugForm" onsubmit="return false">
+      <p class="msg" style="margin:0">Something happened at one show only, like a birthday song, a first-time song, or a sweet surprise? Tell us and it can get its own ★ Only at this show spot.</p>
+      <div class="f2">
+        <label>Show<select id="gShow"></select></label>
+        <label>Kind<select id="gKind"><option>Birthday</option><option>First time playing a song</option><option>Something else special</option></select></label>
+      </div>
+      <label>What happened<input id="gWhat" placeholder="Like: V's birthday song, first time playing Sea"></label>
+      <label>Link to a clip or post (if you have one)<input id="gLink" type="url" inputmode="url" placeholder="https://…"></label>
+      <label>Your handle (for credit)<input id="gWho" placeholder="@yourhandle"></label>
+      <div class="row"><a class="btn" id="gSend" aria-disabled="true" target="_blank" rel="noopener" href="#">Send it ↗</a><button type="button" class="btn ghost" id="gCopy">Copy as text</button></div>
+      <p class="msg" id="gMsg">Opens a short form on GitHub (free account). No account? Copy as text and DM it to @djspinthat0 on TikTok. Every suggestion is checked before it shows up.</p>
+    </form>
+  </details>
 </main>
 <footer>Fan-made · not affiliated with BTS, HYBE or BIGHIT MUSIC. Clips belong to the fans who filmed them: we only link to their posts.</footer>
 
@@ -382,6 +399,7 @@ function showHtml(){const S=SH[cur],lit=TOP.filter(m=>clips(S[0],m.id).length).l
   ${S[5].length?`<div class="songs"><small>Surprise songs</small>${S[5].map(x=>`<span>${esc(x)}</span>`).join("")}</div>`:""}
   <div class="bmeter"><span aria-hidden="true">${TOP.map(m=>`<i class="${clips(S[0],m.id).length?"on":""}"></i>`).join("")}</span>${lit} of ${TOP.length} taped in</div></header>
   ${sp.map(x=>onlyBox(S,x)).join("")}
+  <div class="sugrow"><span>Something special happen at this show?</span><button type="button" class="lnk" data-suggest="1">✨ Suggest a special moment</button></div>
   ${chapters(S,TOP,"c-")}
   ${REST.length?`<details class="bmore"><summary><span>More moments tucked in <small>${REST.length} more${rl?` · ${rl} with fancams`:""}</small></span></summary>${chapters(S,REST,"m-")}</details>`:""}
   ${SH[cur+1]?`<div class="endturn"><button type="button" data-turn="1">Turn the page ▶<small>${esc(SH[cur+1][1])} ${esc(SH[cur+1][2])}</small></button></div>`:`<p class="foot">— newest show —</p>`}`}
@@ -422,6 +440,9 @@ function sendText(){const S=SHOWS.find(x=>x.id===$("#sShow").value),m=byId($("#s
 function upd(){const ok=/^https?:\/\/\S+$/.test($("#sLink").value.trim())&&$("#sOk").checked;const a=$("#sSend");a.setAttribute("aria-disabled",ok?"false":"true");
   const t=sendText();a.href=ISSUES+"?labels=fancam&title="+encodeURIComponent(t.title)+"&body="+encodeURIComponent(t.body)}
 function fillMoments(){const sid=$("#sShow").value;const sp=SP.filter(x=>x.show===sid);$("#sMoment").innerHTML=(sp.length?`<optgroup label="Only at this show">${sp.map(x=>`<option value="${esc(x.id)}">${esc(x.label)}</option>`).join("")}</optgroup>`:"")+`<optgroup label="Every show">${MO.map(x=>`<option value="${esc(x.id)}">${esc(x.label)}</option>`).join("")}</optgroup>`}
+function gText(){const S=SHOWS.find(x=>x.id===$("#gShow").value),what=$("#gWhat").value.trim(),link=$("#gLink").value.trim(),who=$("#gWho").value.trim();
+  return{title:`Special moment: ${what||"(not filled in)"} · ${S?nmO(S):""}`,body:`Show: ${S?nmO(S)+" ("+S.id+")":""}\nKind: ${$("#gKind").value}\nWhat happened: ${what}\nLink: ${link}\nCredit: ${who}`}}
+function gUpd(){const ok=$("#gWhat").value.trim().length>2;const a=$("#gSend");a.setAttribute("aria-disabled",ok?"false":"true");const t=gText();a.href=ISSUES+"?title="+encodeURIComponent(t.title)+"&body="+encodeURIComponent(t.body)}
 function toast(t){const d=document.createElement("div");d.className="toast";d.setAttribute("role","status");d.textContent=t;document.body.appendChild(d);setTimeout(()=>d.remove(),2600)}
 document.addEventListener("click",e=>{
   const md=e.target.closest("[data-mode]");if(md){if(md.dataset.mode!==mode)switchTo(md.dataset.mode);return}
@@ -430,6 +451,8 @@ document.addEventListener("click",e=>{
   const ss=e.target.closest("[data-show]");if(ss){switchTo("show",SH.findIndex(S=>S[0]===ss.dataset.show));return}
   const f=e.target.closest("[data-findt]");if(f){const box=f.closest(".in").querySelector(".bfind");const o=box.classList.toggle("open");f.setAttribute("aria-expanded",o);tr("moments/find-open");return}
   const s=e.target.closest("[data-send]");if(s){$("#sShow").value=SH[cur]?SH[cur][0]:"";fillMoments();$("#sMoment").value=s.dataset.send;$("#send").open=true;upd();$("#send").scrollIntoView({behavior:"smooth",block:"start"});setTimeout(()=>$("#sLink").focus(),400);tr("moments/send-open");return}
+  const sg=e.target.closest("[data-suggest]");if(sg){$("#gShow").value=SH[cur]?SH[cur][0]:"";$("#suggest").open=true;gUpd();$("#suggest").scrollIntoView({behavior:"smooth",block:"start"});setTimeout(()=>$("#gWhat").focus(),400);tr("moments/suggest-open");return}
+  if(e.target.closest("#gSend"))tr("moments/suggest-send");
   const ln=e.target.closest("[data-learn]");if(ln){$("#chants").open=true;$("#chants").scrollIntoView({behavior:"smooth",block:"start"});tr("moments/learn-chants");return}
   const t=e.target.closest("[data-ch]");if(t){e.preventDefault();const el=document.getElementById(t.dataset.ch);if(el)el.scrollIntoView({behavior:"smooth",block:"start"});return}
   const ch=e.target.closest("[data-chant]");if(ch){tr("moments/chants/"+ch.dataset.chant);return}
@@ -453,6 +476,8 @@ $("#shr").onclick=async()=>{let url="https://djspinthat.net/moments.html",title=
   if(navigator.share){try{await navigator.share({title,text,url});return}catch(e){if(e&&e.name==="AbortError")return}}
   try{await navigator.clipboard.writeText(url);toast("Link copied. Paste it anywhere 💜")}catch(e){toast(url)}};
 $("#sShow").addEventListener("change",()=>{fillMoments();upd()});
+["#gShow","#gKind","#gWhat","#gLink","#gWho"].forEach(id=>$(id).addEventListener("input",gUpd));
+$("#gCopy").onclick=async()=>{const t=gText();const txt=t.title+"\n"+t.body;try{await navigator.clipboard.writeText(txt);$("#gMsg").textContent="Copied. Paste it in a DM to @djspinthat0 on TikTok."}catch(e){$("#gMsg").textContent=txt}tr("moments/suggest-copy")};
 ["#sShow","#sMoment","#sLink","#sWho","#sOk"].forEach(id=>$(id).addEventListener("input",upd));
 $("#sCopy").onclick=async()=>{const t=sendText();const txt=t.title+"\n"+t.body;try{await navigator.clipboard.writeText(txt);$("#sMsg").textContent="Copied. Paste it in a DM to @djspinthat0 on TikTok."}catch(e){$("#sMsg").textContent=txt}tr("moments/copy-as-text")};
 (async()=>{
@@ -468,6 +493,7 @@ $("#sCopy").onclick=async()=>{const t=sendText();const txt=t.title+"\n"+t.body;t
   TOP=MO.filter(x=>x.top);REST=MO.filter(x=>!x.top&&!x.special);
   MOS=ACT.flatMap(a=>MO.filter(x=>x.act===a[0]||(a[0]==="Encore"&&x.act==="Act 3")));
   const rev=SH.slice().reverse();
+  $("#gShow").innerHTML=rev.map(S=>`<option value="${esc(S[0])}">${esc(S[1])} ${esc(S[2])} · ${esc(fmt(S[3]))}</option>`).join("");
   $("#sShow").innerHTML=rev.map(S=>`<option value="${esc(S[0])}">${esc(S[1])} ${esc(S[2])} · ${esc(fmt(S[3]))}</option>`).join("");
   const SPl=SP.map(x=>({x,i:SH.findIndex(S=>S[0]===x.show)})).filter(o=>o.i>=0).sort((p,q)=>q.i-p.i).map(o=>({x:o.x,S:SH[o.i]}));
   if(SPl.length){$("#specAll").hidden=false;$("#chips").innerHTML=SPl.map(({x,S})=>`<button type="button" class="chip" data-show="${esc(S[0])}"><b>${esc(x.emoji||"✨")} ${esc(x.label)}</b><small>${esc(S[1])} ${esc(S[2])} · ${esc(fmt(S[3]))}</small></button>`).join("")}
@@ -482,6 +508,8 @@ $("#sCopy").onclick=async()=>{const t=sendText();const txt=t.title+"\n"+t.body;t
   $("#sShow").value=SH[cur]?SH[cur][0]:"";fillMoments();draw();tally();upd();
   if(h==="chants"){$("#chants").open=true;setTimeout(()=>$("#chants").scrollIntoView(),300)}
   if(h==="send"){$("#send").open=true;$("#send").scrollIntoView()}
+  if(h==="suggest"){$("#suggest").open=true;$("#suggest").scrollIntoView()}
+  $("#gShow").value=SH[cur]?SH[cur][0]:"";gUpd();
 })();
 })();
 </script>
