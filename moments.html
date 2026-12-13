@@ -311,9 +311,10 @@ details.bmore .ch{padding-left:0;padding-right:0}
         <label>Show<select id="sShow"></select></label>
         <label>Moment<select id="sMoment"></select></label>
       </div>
-      <label>Link to your clip<input id="sLink" type="url" inputmode="url" placeholder="https://www.tiktok.com/@you/video/…"></label>
-      <label>Your handle (for credit)<input id="sWho" placeholder="@yourhandle"></label>
-      <label class="ok"><input type="checkbox" id="sOk"> I filmed this clip (or have the filmer's OK) and it's fine to link it here with credit.</label>
+      <label>Link to the clip<input id="sLink" type="url" inputmode="url" placeholder="https://www.tiktok.com/@filmer/video/…"></label>
+      <label>Who filmed it? (their handle, for credit)<input id="sWho" placeholder="@whofilmedit"></label>
+      <label>Sent by (your handle, optional)<input id="sBy" placeholder="@you, if someone else filmed it"></label>
+      <label class="ok"><input type="checkbox" id="sOk"> I filmed this, or the filmer says it's OK to share with credit (like in their bio). We only link to the original post, so their watermark and views stay theirs.</label>
       <div class="row"><a class="btn" id="sSend" aria-disabled="true" href="#">✉️ Email it</a><button type="button" class="btn ghost" id="sCopy">📋 Copy it</button><a class="btn ghost" href="https://ig.me/m/djspinthat0613" target="_blank" rel="noopener">DM on Instagram ↗</a><a class="btn ghost" href="https://www.threads.com/@djspinthat0613" target="_blank" rel="noopener">Threads ↗</a><a class="btn ghost" href="https://www.tiktok.com/@djspinthat0" target="_blank" rel="noopener">TikTok ↗</a></div>
       <p class="msg" id="sMsg">Email it to <b>djspinthat0613@gmail.com</b>, or tap Copy it and DM it to <b>@djspinthat0613</b> on Instagram or Threads, or <b>@djspinthat0</b> on TikTok. No sign-up needed. Every clip is checked before it shows up.</p>
     </form>
@@ -418,8 +419,8 @@ function tally(){const n=SH.length||1;
   $("#tally").innerHTML=TOP.map(m=>{const k=SH.filter(S=>clips(S[0],m.id).length).length;
     return `<div class="tr"><span>${esc(m.label)}</span><span class="bar"><i style="width:${Math.round(100*k/n)}%"></i></span><span>${k}/${SH.length}</span></div>`}).join("")}
 function sendText(){const S=SHOWS.find(x=>x.id===$("#sShow").value),m=byId($("#sMoment").value)||MO[0];
-  const link=$("#sLink").value.trim(),who=$("#sWho").value.trim();
-  return{title:`Fancam: ${m.label} · ${S?nmO(S):""}`,body:`Show: ${S?nmO(S)+" ("+S.id+")":""}\nMoment: ${m.label} (${m.id})\nLink: ${link}\nCredit: ${who}\nI filmed this or have the filmer's OK: ${$("#sOk").checked?"yes":"no"}`}}
+  const link=$("#sLink").value.trim(),who=$("#sWho").value.trim(),by=$("#sBy").value.trim();
+  return{title:`Fancam: ${m.label} · ${S?nmO(S):""}`,body:`Show: ${S?nmO(S)+" ("+S.id+")":""}\nMoment: ${m.label} (${m.id})\nLink: ${link}\nFilmed by (credit): ${who}\nSent by: ${by||"(the filmer)"}\nFilmed it, or the filmer says OK to share with credit: ${$("#sOk").checked?"yes":"no"}`}}
 function upd(){const ok=/^https?:\/\/\S+$/.test($("#sLink").value.trim())&&$("#sOk").checked;const a=$("#sSend");a.setAttribute("aria-disabled",ok?"false":"true");
   const t=sendText();a.href=MAILTO+"?subject="+encodeURIComponent(t.title)+"&body="+encodeURIComponent(t.body)}
 function fillMoments(){const sid=$("#sShow").value;const sp=SP.filter(x=>x.show===sid);$("#sMoment").innerHTML=(sp.length?`<optgroup label="Only at this show">${sp.map(x=>`<option value="${esc(x.id)}">${esc(x.label)}</option>`).join("")}</optgroup>`:"")+`<optgroup label="Every show">${MO.map(x=>`<option value="${esc(x.id)}">${esc(x.label)}</option>`).join("")}</optgroup>`}
@@ -460,7 +461,7 @@ $("#shr").onclick=async()=>{let url="https://djspinthat.net/moments.html",title=
 $("#sShow").addEventListener("change",()=>{fillMoments();upd()});
 ["#gShow","#gKind","#gWhat","#gLink","#gWho"].forEach(id=>$(id).addEventListener("input",gUpd));
 $("#gCopy").onclick=async()=>{const t=gText();const txt=t.title+"\n"+t.body;try{await navigator.clipboard.writeText(txt);$("#gMsg").textContent="Copied! Paste it in a DM to @djspinthat0613 on Instagram or Threads, or @djspinthat0 on TikTok 💜"}catch(e){$("#gMsg").textContent=txt}tr("moments/suggest-copy")};
-["#sShow","#sMoment","#sLink","#sWho","#sOk"].forEach(id=>$(id).addEventListener("input",upd));
+["#sShow","#sMoment","#sLink","#sWho","#sBy","#sOk"].forEach(id=>$(id).addEventListener("input",upd));
 $("#sCopy").onclick=async()=>{const t=sendText();const txt=t.title+"\n"+t.body;try{await navigator.clipboard.writeText(txt);$("#sMsg").textContent="Copied! Paste it in a DM to @djspinthat0613 on Instagram or Threads, or @djspinthat0 on TikTok 💜"}catch(e){$("#sMsg").textContent=txt}tr("moments/copy-as-text")};
 (async()=>{
   const get=u=>fetch(u,{cache:"no-cache"}).then(r=>r.ok?r.json():null).catch(()=>null);
