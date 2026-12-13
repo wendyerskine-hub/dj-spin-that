@@ -1422,10 +1422,10 @@ section#stream{grid-column:1/-1;scroll-margin-top:110px}
 .st-tips{margin:0 0 14px;padding-left:22px;display:grid;gap:8px;font-size:17px;line-height:1.4}
 .st-yay{display:flex;gap:12px;align-items:center;padding:14px 16px;border-radius:14px;background:linear-gradient(135deg,rgba(242,193,78,.18),rgba(255,99,169,.14));border:1px solid rgba(242,193,78,.5);font-size:17px;line-height:1.4}
 .st-yay b{display:block;font-size:19px;color:#fff1b8}.st-yay .em{font-size:34px;line-height:1}
-.a3{display:grid;gap:10px;padding:16px;border-radius:14px;border:1px solid rgba(180,140,255,.45);background:rgba(168,85,247,.10)}
-.a3 h3{margin:0;font:700 20px var(--v2sans)!important;color:#fff}.a3 h3 small{display:block;font:600 14px var(--v2mono);letter-spacing:.06em;color:#d9c6ff;margin-bottom:4px}
+.a3box{display:grid;gap:10px;padding:16px;border-radius:14px;border:1px solid rgba(180,140,255,.45);background:rgba(168,85,247,.10)}
+.a3box h3{margin:0;font:700 20px var(--v2sans)!important;color:#fff}.a3box h3 small{display:block;font:600 14px var(--v2mono);letter-spacing:.06em;color:#d9c6ff;margin-bottom:4px}
 .a3-big{font:700 clamp(34px,7vw,46px)/1 var(--v2mono);color:#fff}.a3-big small{font:500 17px var(--v2sans);color:var(--v2muted);margin-left:8px}
-.a3 p{margin:0;font-size:17px;line-height:1.45}
+.a3box p{margin:0;font-size:17px;line-height:1.45}
 .a3-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 12px;align-items:center;padding:12px;border-radius:12px;background:rgba(0,0,0,.28)}
 .a3-row h4{margin:0;font:700 18px var(--v2sans);color:#fff}.a3-row .n{font:700 17px var(--v2mono);text-align:right}
 .a3-row .st-goal,.a3-row .svc-btns{grid-column:1/-1}.a3-row .st-goal{font-size:16px}
@@ -1820,7 +1820,7 @@ html[data-bday] .v2xf{background:linear-gradient(90deg,#ff2a4b,var(--bd) 50%,#a8
       <div class="st-yay" id="stYay" hidden></div>
       <div class="tp-deck" id="tpDeck" role="group" aria-label="Stream goal tapes"><p class="sc-wait">Loading the tapes…</p></div>
       <div class="tp-now" id="tpNow" aria-live="polite"></div>
-      <div class="a3" id="a300" hidden></div>
+      <div class="a3box" id="a300" hidden></div>
       <details class="st-fold" id="stMore"><summary><span>📼 More goals on rotation</span><b>Open ▾</b></summary><div class="mg-list" id="mgList"></div></details>
       <div class="st-go">
         <a class="sc-btn pri" href="https://b-cd.app" target="_blank" rel="noopener" data-track="stream/bcd">BCD challenges →</a>
