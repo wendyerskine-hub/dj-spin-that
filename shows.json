@@ -1916,11 +1916,31 @@
    "city": "Kuala Lumpur",
    "country": "Malaysia",
    "date": "2026-12-13",
-   "disputed": false,
+   "disputed": true,
    "night": "Night 2",
+   "notes": {
+    "I NEED U": "Its fourth play on the ARIRANG tour, after Goyang Night 1, Stanford Night 3 and São Paulo Night 2.",
+    "Path": "Its first appearance as a surprise song on the ARIRANG tour. It is a hidden track on BTS's 2013 debut album."
+   },
    "order": 600,
-   "songs": [],
-   "status": "upcoming",
+   "songs": [
+    {
+     "album": "2 Cool 4 Skool",
+     "title": "Path",
+     "unit": "OT7",
+     "year": 2013
+    },
+    {
+     "album": "The Most Beautiful Moment in Life Pt.1",
+     "title": "I NEED U",
+     "unit": "OT7",
+     "year": 2015
+    }
+   ],
+   "sources": [
+    "https://www.instagram.com/reel/Dg5CsSMztie/"
+   ],
+   "status": "played",
    "tentative": false,
    "venue": "Bukit Jalil National Stadium",
    "id": "2026-0600-kuala-lumpur-n2"
