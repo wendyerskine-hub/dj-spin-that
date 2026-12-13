@@ -1916,7 +1916,7 @@
    "city": "Kuala Lumpur",
    "country": "Malaysia",
    "date": "2026-12-13",
-   "disputed": true,
+   "disputed": false,
    "night": "Night 2",
    "notes": {
     "I NEED U": "Its fourth play on the ARIRANG tour, after Goyang Night 1, Stanford Night 3 and São Paulo Night 2.",
@@ -1938,7 +1938,9 @@
     }
    ],
    "sources": [
-    "https://www.instagram.com/reel/Dg5CsSMztie/"
+    "https://www.instagram.com/reel/Dg5CsSMztie/",
+    "https://bts.fandom.com/wiki/BTS_WORLD_TOUR_'ARIRANG'",
+    "Fan tracker report on social media"
    ],
    "status": "played",
    "tentative": false,
