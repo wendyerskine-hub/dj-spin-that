@@ -7,16 +7,16 @@
 <meta name="description" content="The ARIRANG tour scrapbook: the moments ARMY watches for at every show, city by city, with fancams. Fan-made.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://djspinthat.net/moments.html">
-<meta property="og:title" content="ARIRANG Tour Scrapbook · DJ Spin That">
+<meta property="og:title" content="Spin Journal: ARIRANG · DJ Spin That">
 <meta property="og:description" content="The moments ARMY watches for at every show, city by city, with fancams. Fan-made.">
 <meta property="og:image" content="https://djspinthat.net/og-moments.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://djspinthat.net/og-moments.jpg">
-<title>Tour Scrapbook · DJ Spin That</title>
+<title>Spin Journal: ARIRANG · DJ Spin That</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700;800;900&family=Geist+Mono:wght@400;500;600&family=Black+Han+Sans&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700;800;900&family=Geist+Mono:wght@400;500;600&family=Black+Han+Sans&family=Gaegu:wght@700&family=Gochi+Hand&display=swap">
 <style>
 :root{--bg:#110a1d;--card:rgba(26,17,41,.82);--line:rgba(255,255,255,.10);--ink:#f4efff;--muted:#b3a6cc;--coral:#ff5468;--vio:#b48cff;--gold:#ff5c7f;
  --sans:"Geist",system-ui,-apple-system,sans-serif;--mono:"Geist Mono",ui-monospace,monospace;--hfont:"Black Han Sans","Geist",system-ui,sans-serif;--hweight:400;--hcase:none}
@@ -134,18 +134,140 @@ footer{max-width:920px;margin:0 auto;padding:0 16px 40px;color:var(--muted);font
 /* phone fix (Dec 11 2026): keep the chip row from stretching the page wider than the screen */
 main{grid-template-columns:minmax(0,1fr)}main>*{min-width:0}
 .chips{max-width:100%;-webkit-overflow-scrolling:touch;scroll-snap-type:x proximity}.chip{scroll-snap-align:start}
+:root{--paper:#f7f0e4;--pen:#21142f;--pen2:#5b4a6e;--hand:"Gaegu","Geist",cursive;--note:"Gochi Hand","Geist",cursive}
+/* Spin Journal (book look), Dec 12 2026 */
+
+.cover{margin:0 4px 14px}
+.acts3{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:6px}
+.acts3 li{display:flex;align-items:baseline;gap:10px;font-size:18px;color:var(--muted)}
+.acts3 span{flex:none;min-width:2.4em;font-family:"Black Han Sans";font-size:24px;color:var(--ac)}
+.acts3 i{font-style:normal}.acts3 b{color:var(--ink);font-weight:700}
+details.hear{margin:12px 0 0;border:1px solid var(--line);border-radius:14px;background:rgba(255,255,255,.05)}
+details.hear>summary{cursor:pointer;min-height:56px;display:flex;align-items:center;padding:0 16px;font:700 19px var(--sans)}
+.hl{display:grid;gap:8px;padding:0 10px 12px}
+.hl a{display:flex;flex-direction:column;gap:2px;padding:12px 14px;border-radius:12px;background:rgba(255,255,255,.06);text-decoration:none}
+.hl b{font-size:18px}.hl b::after{content:" ↗";color:var(--muted)}.hl small{font-size:16px;color:var(--muted)}
+.cover h1{margin:6px 0 2px;font-family:var(--hfont);font-weight:400;font-size:clamp(32px,7vw,48px);line-height:1.05}
+.cover .subt{margin:0 0 6px;font:400 24px var(--note);color:#ffd6e2}
+.step{display:flex;gap:8px;margin:0 0 18px}
+.step button{all:unset;cursor:pointer;flex:none;width:56px;height:56px;display:grid;place-items:center;border-radius:14px;background:rgba(255,255,255,.08);border:1px solid var(--line);font-size:22px}
+.step button:disabled{opacity:.3;cursor:default}.step button:focus-visible{outline:3px solid var(--vio)}
+.step select{flex:1;min-width:0;height:56px;font:700 19px var(--sans);padding:0 12px;border-radius:14px;background:#1d1230;color:var(--ink);border:1px solid var(--line)}
+.mode{display:flex;gap:6px;padding:5px;margin:0 0 14px;border-radius:16px;background:rgba(255,255,255,.06);border:1px solid var(--line);scroll-margin-top:70px}
+.mode button{all:unset;cursor:pointer;flex:1;text-align:center;min-height:50px;display:grid;place-items:center;border-radius:12px;font:700 19px var(--sans);color:var(--muted)}
+.mode button[aria-pressed=true]{background:var(--coral);color:#fff}.mode button:focus-visible{outline:3px solid var(--vio)}
+
+
+.book{position:relative;perspective:1600px}
+.page{position:relative;background:var(--paper);color:var(--pen);border-radius:6px 18px 18px 6px;padding:0 0 28px;
+box-shadow:inset 26px 0 30px -22px rgba(60,30,60,.45),0 2px 0 #e6dccb,0 4px 0 #ddd1bd,0 6px 0 #d4c6b0,0 20px 50px rgba(0,0,0,.5);
+background-image:radial-gradient(circle,rgba(130,100,155,.38) 1.4px,transparent 1.7px);background-size:22px 22px;background-position:11px 11px;transform-origin:left center}
+.page.out-l{animation:outL .28s ease-in forwards}.page.in-l{animation:inL .32s ease-out}
+.page.out-r{animation:outR .28s ease-in forwards}.page.in-r{animation:inR .32s ease-out}
+@keyframes outL{to{transform:rotateY(-14deg) translateX(-30px);opacity:0}}@keyframes inL{from{transform:translateX(40px);opacity:0}}
+@keyframes outR{to{transform:translateX(40px);opacity:0}}@keyframes inR{from{transform:rotateY(-14deg) translateX(-30px);opacity:0}}
+.tabs{position:sticky;top:62px;z-index:5;display:flex;gap:6px;padding:0 16px;margin-top:-1px;overflow-x:auto}
+.tabs a{flex:1 0 auto;display:flex;align-items:center;justify-content:center;gap:6px;min-height:48px;padding:6px 14px;border-radius:0 0 12px 12px;text-decoration:none;color:#fff;font-weight:700;font-size:16px;box-shadow:0 4px 8px rgba(0,0,0,.18)}
+.tabs a span{font-family:"Black Han Sans";font-size:22px;font-weight:400}
+.ph{padding:26px 22px 4px 34px}
+.ph h2{margin:0 0 4px;font-family:var(--hand);font-size:clamp(44px,9vw,62px);line-height:1;font-weight:700;color:var(--pen)}
+.stamp{display:inline-block;transform:rotate(-3deg);border:3px solid #c2304a;color:#c2304a;border-radius:8px;padding:0 12px;font:400 24px var(--note);margin:6px 0}
+.venue{margin:4px 0 0;font-size:18px;color:var(--pen2)}
+.songs{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0 0}
+.songs span{background:#fff3a8;padding:6px 14px;font:400 24px var(--note);box-shadow:0 2px 4px rgba(0,0,0,.15);transform:rotate(-1.5deg)}
+.songs span:nth-child(2){transform:rotate(1.5deg);background:#ffd7e6}
+.songs small{flex-basis:100%;font:400 21px var(--note);color:var(--pen2)}
+.bmeter{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:18px 0 0;font:400 23px var(--note)}
+.bmeter i{display:inline-block;width:22px;height:22px;border-radius:50%;border:2px dashed #a493b6;margin-right:4px}
+.bmeter i.on{background:var(--coral);border:2px solid var(--coral)}
+
+
+.kicker{margin:0;font:700 18px var(--sans);color:var(--ac)}.kicker span{font-family:"Black Han Sans";font-weight:400;font-size:22px}
+.none{margin:0;font-size:18px;color:var(--pen2)}
+details.miss{margin:14px 0 0}details.miss>summary{cursor:pointer;min-height:48px;display:flex;align-items:center;font:700 18px var(--sans);color:var(--pen2)}
+.bchips{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 12px}
+.bchip{all:unset;cursor:pointer;padding:10px 14px;min-height:28px;border-radius:10px;border:2px dashed #b9a8c9;font:600 17px var(--sans);color:var(--pen)}.bchip:focus-visible{outline:3px solid var(--vio)}
+.only{margin:22px 22px 0 34px;padding:16px 18px;background:#fff8d6;border:2px dashed #e0b84a;border-radius:10px}
+.only b{font-size:20px}.only p{margin:4px 0 0;font-size:18px;color:var(--pen2)}.only .k{font:400 22px var(--note);color:#a5740c;margin:0 0 4px}
+.ch{scroll-margin-top:120px;padding:26px 22px 0 34px}
+.chh{display:flex;align-items:center;gap:14px;margin:0 0 14px}
+.chh .ko{flex:none;font-family:"Black Han Sans";font-size:44px;line-height:1;color:var(--ac)}
+.chh b{display:block;font-family:var(--hfont);font-weight:400;font-size:24px}
+.chh small{font-size:17px;color:var(--pen2)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:12px 18px}
+.pol{position:relative;display:flex;gap:14px;align-items:center;background:#fff;padding:10px;margin-top:8px;box-shadow:0 3px 10px rgba(40,20,50,.22);transform:rotate(var(--r))}
+.pol::before{content:"";position:absolute;top:-10px;left:18px;width:70px;height:22px;background:rgba(255,214,226,.8);transform:rotate(-4deg);box-shadow:0 1px 2px rgba(0,0,0,.1)}
+.ph-img{flex:none;display:grid;place-items:center;align-content:center;width:104px;height:104px;border-radius:2px;color:#fff;text-decoration:none;background:linear-gradient(135deg,var(--ac),#2a1840);font-weight:700;font-size:15px;text-align:center;gap:4px}
+.ph-img{position:relative;overflow:hidden;background:radial-gradient(circle at 30% 25%,rgba(255,255,255,.35),transparent 55%),linear-gradient(135deg,var(--ac),#2a1840)}
+.ph-img .em{font-size:50px;line-height:1;filter:drop-shadow(0 2px 3px rgba(0,0,0,.3))}
+.ph-img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.ph-img .hs{position:absolute;left:0;right:0;bottom:0;padding:4px 0;background:rgba(20,10,30,.72);font-size:14px;font-weight:700}
+.bigem{margin:0 0 4px;font-size:56px;line-height:1}
+.ph-img .pl{display:grid;place-items:center;width:46px;height:46px;border-radius:50%;background:rgba(255,255,255,.92);color:#2a1840;font-size:26px;padding-left:4px}
+.pol .tx{flex:1}.cap{margin:0;font-family:var(--hand);font-weight:700;font-size:29px;line-height:1.05}.cap a{text-decoration:none}
+.sub{margin:4px 0 0;font-size:16px;color:var(--pen2)}.lnk{all:unset;cursor:pointer;display:inline-block;margin-top:6px;padding:6px 0;font:700 16px var(--sans);text-decoration:underline;text-underline-offset:3px}.lnk:focus-visible{outline:3px solid var(--vio)}
+.empty{background:transparent;box-shadow:none;border:3px dashed #b9a8c9;transform:none}
+.empty::before{display:none}
+.slot{position:relative;display:grid;place-items:center;aspect-ratio:4/3;color:var(--pen2);font-size:18px;font-weight:600;text-align:center;padding:10px}
+.slot::before,.slot::after{content:"";position:absolute;width:28px;height:28px;border:5px solid #cdb9d9}
+.slot::before{top:0;left:0;border-right:0;border-bottom:0}.slot::after{bottom:0;right:0;border-left:0;border-top:0}
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 0}
+.bb{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:8px 16px;border-radius:999px;font:700 17px var(--sans);text-decoration:none;border:0;cursor:pointer}
+.bb.go{background:#2a1840;color:#fff}.bb.gh{background:transparent;color:var(--pen);border:2px solid #a493b6}
+.bfind{display:none;flex-wrap:wrap;gap:8px;margin:10px 0 0}.bfind.open{display:flex}
+.bfind a{font:700 17px var(--sans);padding:10px 14px;border-radius:10px;background:#efe4f3;text-decoration:none;min-height:46px;display:inline-flex;align-items:center}
+details.todo{border:2px dashed #c3b2d2;border-radius:10px;background:rgba(255,255,255,.35)}
+details.todo>summary{cursor:pointer;list-style:none;display:flex;align-items:center;gap:12px;min-height:58px;padding:8px 14px}
+details.todo>summary::-webkit-details-marker{display:none}
+details.todo>summary::before{display:none}.te{flex:none;display:grid;place-items:center;width:44px;height:44px;border-radius:50%;border:2px dashed #a493b6;font-size:24px;filter:grayscale(.6);opacity:.75}
+details.todo>summary b{font-family:var(--hand);font-size:27px;line-height:1.05;font-weight:700}details.todo>summary small{display:block;font:500 16px var(--sans);color:var(--pen2)}
+.nt{font:400 19px var(--note);font-style:normal;color:#b0475e;white-space:nowrap}
+details.todo[open]>summary::before{background:#efe4f3}details.todo .in{padding:0 14px 14px}
+.tabs{flex-wrap:wrap}
+details.bmore{margin:30px 22px 0 34px;border-top:3px dotted #c9b8d6;padding-top:6px}
+details.bmore>summary{cursor:pointer;list-style:none;display:flex;align-items:center;gap:10px;min-height:56px;font:700 20px var(--sans)}
+details.bmore>summary::before{content:"📎";font-size:24px}
+details.bmore>summary small{font-weight:500;font-size:17px;color:var(--pen2)}
+details.bmore .ch{padding-left:0;padding-right:0}
+.endturn{margin:30px 22px 0 34px}.endturn button{all:unset;cursor:pointer;box-sizing:border-box;width:100%;display:flex;flex-direction:column;align-items:flex-end;gap:2px;padding:14px 18px;border-radius:14px;background:#2a1840;color:#fff;font:700 20px var(--sans)}.endturn small{font-weight:500;font-size:16px;color:#d9cce8}.endturn button:focus-visible{outline:3px solid var(--vio)}
+.foot{margin:26px 22px 0 34px;text-align:right;font-family:var(--note);font-size:24px;color:var(--pen2)}
+
+.cover .lede{margin:8px 0 0;font-size:18px}
+.page{color:var(--pen)}.page .newtag{margin-left:8px;vertical-align:middle}
+#page :focus-visible{outline:3px solid var(--vio);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){.page{animation:none!important}}
 </style>
 </head>
 <body>
 <header class="top">
   <a class="logo" href="./#spin" aria-label="DJ Spin That home"><span class="w"><b class="c">DJ</b> <b>SPIN</b> <b class="v">THAT</b></span><span class="x" aria-hidden="true"><i></i></span></a>
-  <div class="topr"><nav class="nav" aria-label="Site"><a class="home" href="./#tour">← Tour</a><a href="./#music">Music</a><a href="./#army">ARMY</a><a href="./#tv">DJ Spin TV</a></nav><button type="button" class="shr" id="shr" aria-label="Share this show's scrapbook"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3M7.5 7.5 12 3l4.5 4.5"/><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg><span>Share</span></button></div>
+  <div class="topr"><nav class="nav" aria-label="Site"><a class="home" href="./#tour">← Tour</a><a href="./#music">Music</a><a href="./#army">ARMY</a><a href="./#tv">DJ Spin TV</a></nav><button type="button" class="shr" id="shr" aria-label="Share this page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3M7.5 7.5 12 3l4.5 4.5"/><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg><span>Share</span></button></div>
 </header>
 <main>
-  <div>
+  <div class="cover">
     <p class="kick">Station 4 · Every show, every moment</p>
-    <h1>Scrapbook</h1>
-    <p class="lede">The show is told in three acts: <b>BTS</b> (han, deep emotion), <b>KOREA</b> (heung, joy) and <b>ARIRANG</b> (love, where the two meet). Pick a show to see the big moments, anything that only happened that night, and the fancams fans shared. Missing one? Send yours.</p>
+    <h1>Spin Journal: ARIRANG</h1>
+    <p class="subt">Tour scrapbook · 2026–ongoing</p>
+    <p class="lede">The show is told in three acts:</p>
+    <ul class="acts3">
+      <li style="--ac:#ff5468"><span>한</span><i><b>BTS</b> · han, deep emotion</i></li>
+      <li style="--ac:#ff63a9"><span>흥</span><i><b>KOREA</b> · heung, joy</i></li>
+      <li style="--ac:#b48cff"><span>사랑</span><i><b>ARIRANG</b> · love, where the two meet</i></li>
+    </ul>
+    <details class="hear">
+      <summary>🎧 Hear BTS explain ARIRANG</summary>
+      <div class="hl">
+        <a href="https://magazine.weverse.io/article/view/1899?lang=en" target="_blank" rel="noopener"><b>How the show is built: han, heung, love</b><small>Weverse Magazine · the tour director on the three acts</small></a>
+        <a href="https://www.youtube.com/watch?v=LB01v___wO4" target="_blank" rel="noopener"><b>The ARIRANG Interview with Zane Lowe</b><small>Apple Music on YouTube · all seven, about 46 min</small></a>
+        <a href="https://music.apple.com/us/music-video/bts-the-zane-lowe-interview/1886354853" target="_blank" rel="noopener"><b>Same interview in Apple Music</b><small>Watch it in the Apple Music app</small></a>
+        <a href="https://music.apple.com/album/1868481904" target="_blank" rel="noopener"><b>ARIRANG album notes</b><small>Apple Music · RM, j-hope and SUGA on why it's called ARIRANG</small></a>
+        <a href="https://music.apple.com/us/playlist/bts-world-tour-arirang-set-list/pl.93a821b81c0d4e1c91afca23a8ee3b08" target="_blank" rel="noopener"><b>World Tour ARIRANG set list</b><small>Apple Music playlist · the show in order</small></a>
+        <a href="https://open.spotify.com/search/BTS%20ARIRANG" target="_blank" rel="noopener"><b>ARIRANG on Spotify</b><small>Spotify · look for Decoding ARIRANG in the app</small></a>
+        <a href="https://magazine.weverse.io/article/view/1776?lang=en" target="_blank" rel="noopener"><b>What ARIRANG says about who BTS are</b><small>Weverse Magazine · han and heung in the songs</small></a>
+        <a href="https://www.koreatimes.co.kr/entertainment/20260320/bts-unveils-arirang-new-era-interview" target="_blank" rel="noopener"><b>BTS on the album, in their words</b><small>The Korea Times · release-day Q&amp;A</small></a>
+      </div>
+    </details>
+    <p class="lede">Pick a show to see its big moments and the fancams fans shared, or pick a moment to see it in every city. Missing one? Send yours.</p>
   </div>
 
   <div id="featured" hidden></div>
@@ -155,17 +277,12 @@ main{grid-template-columns:minmax(0,1fr)}main>*{min-width:0}
     <div class="chips" id="chips"></div>
   </section>
 
-  <section class="card" aria-labelledby="pickH">
-    <h2 id="pickH" class="kick" style="margin:0 0 10px">Which show?</h2>
-    <div class="picker">
-      <button type="button" class="nb" id="prev" aria-label="Earlier show">◀</button>
-      <select id="showSel" aria-label="Show"></select>
-      <button type="button" class="nb" id="next" aria-label="Later show">▶</button>
-    </div>
-    <div class="sum" id="sum"></div>
-  </section>
+  <div>
+  <div class="mode" id="bookTop" role="group" aria-label="View"><button type="button" data-mode="show" aria-pressed="true">By show</button><button type="button" data-mode="moment" aria-pressed="false">By moment</button></div>
+  <div class="step"><button type="button" id="prev">◀</button><select id="sel" aria-label="Pick a show"></select><button type="button" id="next">▶</button></div>
+  <div class="book"><article class="page" id="page" aria-live="polite"><p class="none" style="padding:24px">Opening the journal…</p></article></div>
+  </div>
 
-  <section class="card" id="list" aria-live="polite"><p class="msg">Loading the moments…</p></section>
 
   <details class="card" id="chants">
     <summary><h2>📣 Learn the fan chants</h2></summary>
@@ -226,94 +343,144 @@ const esc=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;"
 const ISSUES="https://github.com/wendyerskine-hub/dj-spin-that/issues/new";
 const MON=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
 const fmt=d=>{if(!d)return"";const[y,m,dd]=d.split("-");return MON[+m-1]+" "+(+dd)};
+const fmtY=d=>d?fmt(d)+", "+d.slice(0,4):"";
 const tr=p=>{try{if(window.goatcounter&&window.goatcounter.count)window.goatcounter.count({path:String(p).slice(0,200),title:String(p),event:true})}catch(e){}};
-let SHOWS=[],PLAYED=[],MOM=[],CLIPS=[],SPECIAL=[],cur=0;
-const TOP=()=>MOM.filter(m=>m.top),REST=()=>MOM.filter(m=>!m.top&&!m.special),byId=id=>MOM.find(m=>m.id===id)||SPECIAL.find(m=>m.id===id);
-const nm=S=>`${S.city} ${String(S.night||"").replace(" (FESTA)","")}`;
-const clipsFor=(sid,mid)=>CLIPS.filter(c=>c.show===sid&&c.moment===mid&&c.url);
-function host(u){try{const h=new URL(u).hostname.replace(/^www\./,"");return /tiktok/.test(h)?"TikTok":/instagram/.test(h)?"Instagram":/youtu/.test(h)?"YouTube":/threads/.test(h)?"Threads":/x\.com|twitter/.test(h)?"X":h}catch(e){return"clip"}}
-function findLinks(S,m){let q=m.q||m.label;if(m.id==="who-says-dj-spin-that")q=(S.songs||[])[0]?.title||"surprise song";
-  const d=(S.date||"").replace(/-/g,"").slice(2),n=(String(S.night).match(/\d+/)||["1"])[0];
-  const tag="BTS_WORLDTOUR_ARIRANG_"+S.city.normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/[^A-Za-z0-9]/g,"").toUpperCase();
+const ACT=[["Act 1","한","Act 1 · BTS","Han · deep emotion","#e8404f","c1"],["Act 2","흥","Act 2 · KOREA","Heung · joy","#e2468f","c2"],["Encore","사랑","Act 3 · ARIRANG","Love · where the two meet","#8b5fe0","c3"],["Anytime","✦","All night","Can happen anytime","#b54fcf","c4"]];
+const REG=[["Asia","r1","#e8404f",["South Korea","Japan","Taiwan","Thailand","Malaysia","Singapore","Indonesia","Hong Kong","Philippines"]],["North America","r2","#e2468f",["USA","Canada","Mexico"]],["Latin America","r3","#c0459e",["Peru","Chile","Argentina","Brazil","Colombia"]],["Europe","r4","#8b5fe0",["Spain","Belgium","UK","Germany","France"]],["Australia","r5","#b54fcf",["Australia"]]];
+const EMO={"opening-film":"🎬","hooligan-outfits":"🕶️","run-bts-choreo":"🏃","swim-wave":"🌊","jimin-hip-rolls":"💃","hobi-mic-drop-intro":"🎤","rm-born-in-seoul":"🏙️","ot7-camera-fya":"📸","jk-rm-fya-dance":"🕺","fire-monitor-spin":"🔥","jk-sings-arirang":"🎶","idol-walk":"👑","yoongi-jk-come-over":"🚪","butter-trio":"🧈","dynamite-dance-break":"🧨","who-says-dj-spin-that":"💿","into-the-sun-adlibs":"☀️","fireworks-finale":"🎆","yoongi-mianhae-eomma":"💌","jk-modeo-ttweo":"🙌","army-bomb-ocean":"💜","fan-chants":"📣"};
+const CC={"South Korea":"KR","Japan":"JP","Taiwan":"TW","Thailand":"TH","Malaysia":"MY","Singapore":"SG","Indonesia":"ID","Hong Kong":"HK","Philippines":"PH","Australia":"AU","USA":"US","Canada":"CA","Mexico":"MX","Peru":"PE","Chile":"CL","Argentina":"AR","Brazil":"BR","Colombia":"CO","Spain":"ES","Belgium":"BE","UK":"GB","Germany":"DE","France":"FR"};
+const flag=c=>CC[c]?[...CC[c]].map(x=>String.fromCodePoint(127397+x.charCodeAt(0))).join(""):"📍";
+const ytId=u=>{const m=String(u).match(/(?:v=|youtu\.be\/|shorts\/)([\w-]{11})/);return m?m[1]:null};
+const regOf=c=>REG.find(r=>r[3].includes(c))||REG[0];
+const host=u=>{try{const h=new URL(u).hostname.replace(/^www\./,"");return /tiktok/.test(h)?"TikTok":/instagram/.test(h)?"Instagram":/youtu/.test(h)?"YouTube":/threads/.test(h)?"Threads":/x\.com|twitter/.test(h)?"X":h}catch(e){return"clip"}};
+let SHOWS=[],SH=[],CL={},MO=[],SP=[],TOP=[],REST=[],MOS=[],mode="show",cur=0,mi=0;
+const clips=(sid,mid)=>(CL[sid]&&CL[sid][mid])||[];
+const actOf=m=>ACT.find(a=>a[0]===m.act)||ACT[2];
+const byId=id=>MO.find(m=>m.id===id)||SP.find(m=>m.id===id);
+const nmO=S=>`${S.city} ${String(S.night||"").replace(" (FESTA)","")}`;
+const rot=i=>((i*37)%5-2)*0.6;
+function finds(S,m){let q=m.q||m.label;if(m.id==="who-says-dj-spin-that")q=S[5][0]||"surprise song";
+  const n=(S[2].match(/\d+/)||["1"])[0],tag="BTS_WORLDTOUR_ARIRANG_"+S[1].normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/[^A-Za-z0-9]/g,"").toUpperCase();
   const L=(h,t,k)=>`<a href="${esc(h)}" target="_blank" rel="noopener" data-find="${k}">${t} ↗</a>`;
-  return L("https://www.tiktok.com/search/video?q="+encodeURIComponent(`#${tag} ${q} day ${n}`),"TikTok","tiktok")+
-    L("https://www.instagram.com/explore/tags/"+encodeURIComponent(tag.toLowerCase())+"/","Reels","instagram")+
-    L("https://www.threads.com/search?q="+encodeURIComponent(`BTS ${S.city} ${q} day ${n}`)+"&serp_type=default","Threads","threads")+
-    L("https://www.youtube.com/results?search_query="+encodeURIComponent(`BTS ${S.city} ${d} ${q} fancam`),"YouTube","youtube")}
-function row(S,m,sp){
-    const cl=clipsFor(S.id,m.id),isNew=cl.some(c=>c.check);
-    const watch=cl.slice(0,3).map(c=>`<a class="pill watch" href="${esc(c.url)}" target="_blank" rel="noopener" data-clip="${esc(m.id)}" title="${esc(c.credit||"")}">Watch${cl.length>1?"":" on "+esc(host(c.url))}</a>`).join("");
-    return `<div class="mo"><div><h3>${sp?`<span class="em" aria-hidden="true">${esc(m.emoji||"✨")}</span>`:""}${esc(m.label)}${isNew?'<span class="newtag">New find</span>':""}</h3><p class="s">${esc([m.song,m.note].filter(Boolean).join(" · "))}</p></div>
-      <div class="acts">${m.id==="fan-chants"?`<button type="button" class="pill watch" data-learn="1">Learn them</button>`:""}${watch||`<button type="button" class="pill ghost" data-findt="1">Find it</button>`}<button type="button" class="pill ghost" data-send="${esc(m.id)}" aria-label="Send a fancam of ${esc(m.label)}">+ Send</button></div>
-      <div class="find">${findLinks(S,m)}</div></div>`}
-const ACT={"Act 1":["한","Act 1 · BTS","Han · deep emotion","#ff5468"],"Act 2":["흥","Act 2 · KOREA","Heung · joy and excitement","#ff63a9"],"Encore":["사랑","Act 3 · ARIRANG","Love · where the two meet","#b48cff"],"Act 3":["사랑","Act 3 · ARIRANG","Love · where the two meet","#b48cff"],"Anytime":["✦","All night","Moments that can happen anytime","#dc74f0"]};
-function acts(S,list){let h="",act="";list.forEach(m=>{if(m.act&&m.act!==act){act=m.act;const a=ACT[act];h+=a?`<div class="acthd" style="--ac:${a[3]}"><span class="ko" aria-hidden="true">${a[0]}</span><b>${a[1]}</b><small>${a[2]}</small></div>`:`<p class="act">${esc(act)}</p>`}h+=row(S,m)});return h}
-function render(){
-  const S=PLAYED[cur];if(!S)return;
-  $("#showSel").value=String(cur);$("#prev").disabled=cur>=PLAYED.length-1;$("#next").disabled=cur<=0;
-  const top=TOP(),rest=REST(),sp=SPECIAL.filter(x=>x.show===S.id).concat(MOM.filter(m=>m.special&&clipsFor(S.id,m.id).length));
-  const lit=top.filter(m=>clipsFor(S.id,m.id).length).length;
-  $("#sum").innerHTML=`<span><b>${esc(nm(S))}</b> · ${esc(fmt(S.date))}${S.songs&&S.songs.length?` · surprise songs: ${esc(S.songs.map(x=>x.title).join(" × "))}`:""}</span><span class="meter" aria-label="${lit} of ${top.length} big moments have a fancam">${top.map(m=>`<i class="${clipsFor(S.id,m.id).length?"on":""}"></i>`).join("")}<span style="margin-left:8px">${lit}/${top.length}</span></span>`;
-  let h="";
-  if(sp.length)h+=`<div class="spec"><p class="spk">★ Only at this show</p>${sp.map(m=>row(S,m,1)).join("")}</div>`;
-  h+=acts(S,top);
-  const rl=rest.filter(m=>clipsFor(S.id,m.id).length).length;
-  if(rest.length)h+=`<details class="more"><summary><span>More moments <small>${rest.length} more${rl?` · ${rl} with fancams`:""}</small></span></summary>${acts(S,rest)}</details>`;
-  $("#list").innerHTML=h;
-  try{history.replaceState(null,"","#"+S.id)}catch(e){}
-}
-function tally(){const n=PLAYED.length||1;
-  $("#tally").innerHTML=TOP().map(m=>{const k=PLAYED.filter(S=>clipsFor(S.id,m.id).length).length;
-    return `<div class="tr"><span>${esc(m.label)}</span><span class="bar"><i style="width:${Math.round(100*k/n)}%"></i></span><span>${k}/${PLAYED.length}</span></div>`}).join("")}
-function sendText(){const S=SHOWS.find(x=>x.id===$("#sShow").value),m=byId($("#sMoment").value)||MOM[0];
+  return L("https://www.tiktok.com/search/video?q="+encodeURIComponent(`#${tag} ${q} day ${n}`),"TikTok","tiktok")+L("https://www.youtube.com/results?search_query="+encodeURIComponent(`BTS ${S[1]} ${S[3].replace(/-/g,"").slice(2)} ${q} fancam`),"YouTube","youtube")+L("https://www.threads.com/search?q="+encodeURIComponent(`BTS ${S[1]} ${q} day ${n}`)+"&serp_type=default","Threads","threads")+L("https://www.instagram.com/explore/tags/"+encodeURIComponent(tag.toLowerCase())+"/","Reels","instagram")}
+function photo(url,ac,r,cap,sub,extra,ico,mid){const y=ytId(url);return `<div class="pol" style="--r:${r}deg;--ac:${ac}"><a class="ph-img" href="${esc(url)}" target="_blank" rel="noopener" data-clip="${esc(mid)}" aria-label="Watch ${cap.replace(/<[^>]+>/g,"")} on ${host(url)}"><span class="em" aria-hidden="true">${ico||"🎥"}</span>${y?`<img src="https://i.ytimg.com/vi/${y}/mqdefault.jpg" alt="" loading="lazy">`:""}<span class="hs">▶ ${esc(host(url))}</span></a><div class="tx"><p class="cap">${cap}</p><p class="sub">${sub}</p>${extra||""}</div></div>`}
+function more(c,mid){return c.length>1?` <a class="lnk" href="${esc(c[1][0])}" target="_blank" rel="noopener" data-clip="${esc(mid)}">+${c.length-1} more angle${c.length>2?"s":""} ↗</a>`:""}
+const newTag=c=>c.some(x=>x[2])?'<span class="newtag">New find</span>':"";
+function card(S,m,i,ac){const c=clips(S[0],m.id),sub=esc([m.song,m.note].filter(Boolean).join(" · "));
+  const lk=`<button type="button" class="lnk" data-moment="${esc(m.id)}">Every city</button>`;
+  if(c.length)return photo(c[0][0],ac,rot(i),esc(m.label)+newTag(c),esc(m.song||""),`<div>${lk}${more(c,m.id)}</div>`,EMO[m.id],m.id);
+  return `<details class="todo"><summary><span class="te" aria-hidden="true">${EMO[m.id]||"✨"}</span><span><b>${esc(m.label)}</b><small>${esc(m.song||"")} <em class="nt">still to find</em></small></span></summary><div class="in">${m.note?`<p class="sub" style="margin:0 0 8px">${esc(m.note)}</p>`:""}<div class="btns" style="margin:0">${m.id==="fan-chants"?`<button type="button" class="bb go" data-learn="1">Learn them</button>`:""}<button type="button" class="bb go" data-send="${esc(m.id)}">+ Send yours</button><button type="button" class="bb gh" data-findt aria-expanded="false">Find it</button><button type="button" class="bb gh" data-moment="${esc(m.id)}">Every city</button></div><div class="bfind">${finds(S,m)}</div></div></details>`}
+function chapters(S,list,pre){return ACT.map(a=>{const ms=list.filter(m=>m.act===a[0]||(a[0]==="Encore"&&m.act==="Act 3"));if(!ms.length)return"";
+  return `<section class="ch" id="${pre}${a[5]}" style="--ac:${a[4]}"><div class="chh"><span class="ko" aria-hidden="true">${a[1]}</span><div><b>${a[2]}</b><small>${a[3]}</small></div></div><div class="grid">${ms.map((m,i)=>card(S,m,i,a[4])).join("")}</div></section>`}).join("")}
+function onlyBox(S,x){const c=clips(S[0],x.id);
+  return `<div class="only"><p class="k">★ Only at this show</p><b>${esc(x.emoji||EMO[x.id]||"✨")} ${esc(x.label)}</b>${x.note?`<p>${esc(x.note)}</p>`:""}<div>${c.length?`<a class="lnk" href="${esc(c[0][0])}" target="_blank" rel="noopener" data-clip="${esc(x.id)}">Watch on ${esc(host(c[0][0]))} ↗</a>${more(c,x.id)}`:`<button type="button" class="lnk" data-send="${esc(x.id)}">+ Send yours</button>`}</div></div>`}
+function showHtml(){const S=SH[cur],lit=TOP.filter(m=>clips(S[0],m.id).length).length;
+  const sp=SP.filter(x=>x.show===S[0]).concat(MO.filter(m=>m.special&&clips(S[0],m.id).length));
+  const rl=REST.filter(m=>clips(S[0],m.id).length).length;
+  return `<nav class="tabs" aria-label="Chapters">${ACT.map(a=>TOP.some(m=>m.act===a[0])?`<a href="#c-${a[5]}" data-ch="c-${a[5]}" style="background:${a[4]}"><span aria-hidden="true">${a[1]}</span>${a[2].split(" · ")[0]}</a>`:"").join("")}</nav>
+  <header class="ph"><h2>${esc(S[1])} · <span style="white-space:nowrap">${esc(S[2])}</span></h2><span class="stamp">${fmtY(S[3])}</span><p class="venue">${esc(S[4])}</p>
+  ${S[5].length?`<div class="songs"><small>Surprise songs</small>${S[5].map(x=>`<span>${esc(x)}</span>`).join("")}</div>`:""}
+  <div class="bmeter"><span aria-hidden="true">${TOP.map(m=>`<i class="${clips(S[0],m.id).length?"on":""}"></i>`).join("")}</span>${lit} of ${TOP.length} taped in</div></header>
+  ${sp.map(x=>onlyBox(S,x)).join("")}
+  ${chapters(S,TOP,"c-")}
+  ${REST.length?`<details class="bmore"><summary><span>More moments tucked in <small>${REST.length} more${rl?` · ${rl} with fancams`:""}</small></span></summary>${chapters(S,REST,"m-")}</details>`:""}
+  ${SH[cur+1]?`<div class="endturn"><button type="button" data-turn="1">Turn the page ▶<small>${esc(SH[cur+1][1])} ${esc(SH[cur+1][2])}</small></button></div>`:`<p class="foot">— newest show —</p>`}`}
+function momentHtml(){const m=MOS[mi],a=actOf(m);const have=SH.filter(S=>clips(S[0],m.id).length);
+  const secs=REG.map(r=>{const all=SH.filter(S=>regOf(S[6])===r);if(!all.length)return"";
+    const got=all.filter(S=>clips(S[0],m.id).length),miss=all.filter(S=>!clips(S[0],m.id).length);
+    return `<section class="ch" id="g-${r[1]}" style="--ac:${r[2]}"><div class="chh"><div><b>${r[0]}</b><small>${got.length} of ${all.length} shows taped in</small></div></div>
+    ${got.length?`<div class="grid">${got.map((S,i)=>{const c=clips(S[0],m.id);return photo(c[0][0],r[2],rot(i),`${esc(S[1])} · ${esc(S[2])}`+newTag(c),fmtY(S[3]),`<div><button type="button" class="lnk" data-show="${esc(S[0])}">Open show</button>${more(c,m.id)}</div>`,flag(S[6]),m.id)}).join("")}</div>`:`<p class="none">None from ${r[0]} yet. Be the first!</p>`}
+    ${miss.length?`<details class="miss"><summary>Still to find in ${miss.length} show${miss.length>1?"s":""}</summary><div class="bchips">${miss.map(S=>`<button type="button" class="bchip" data-show="${esc(S[0])}">${esc(S[1])} ${esc(S[2])}</button>`).join("")}</div></details>`:""}</section>`}).join("");
+  return `<nav class="tabs" aria-label="Regions">${REG.filter(r=>SH.some(S=>regOf(S[6])===r)).map(r=>`<a href="#g-${r[1]}" data-ch="g-${r[1]}" style="background:${r[2]}">${r[0]}</a>`).join("")}</nav>
+  <header class="ph" style="--ac:${a[4]}"><p class="bigem" aria-hidden="true">${EMO[m.id]||"✨"}</p><p class="kicker"><span aria-hidden="true">${a[1]}</span> ${a[2]}</p><h2>${esc(m.label)}</h2><p class="venue">${esc([m.song,m.note].filter(Boolean).join(" · "))}</p>
+  <div class="bmeter">${have.length} of ${SH.length} shows taped in</div><div class="btns"><button type="button" class="bb go" data-send="${esc(m.id)}">+ Send yours</button></div></header>${secs}`}
+function labels(){
+  const L=mode==="show"?SH.length:MOS.length,i=mode==="show"?cur:mi,p=i-1,n=i+1;
+  $("#prev").disabled=p<0;$("#next").disabled=n>=L;
+  const nmK=k=>mode==="show"?`${SH[k][1]} ${SH[k][2]}`:MOS[k].label;
+  $("#prev").setAttribute("aria-label",p<0?"No earlier":"Back to "+nmK(p));$("#next").setAttribute("aria-label",n>=L?"No later":"On to "+nmK(n));
+  $("#sel").setAttribute("aria-label",mode==="show"?"Pick a show":"Pick a moment");
+  $("#sel").innerHTML=mode==="show"?SH.map((S,k)=>`<option value="${k}">${esc(S[1])} ${esc(S[2])}</option>`).join("")
+    :ACT.map(a=>{const ms=MOS.map((m,k)=>[m,k]).filter(([m])=>actOf(m)===a);return ms.length?`<optgroup label="${a[2]}">${ms.map(([m,k])=>`<option value="${k}">${esc(m.label)}</option>`).join("")}</optgroup>`:""}).join("");
+  $("#sel").value=String(i);
+  document.querySelectorAll("[data-mode]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.mode===mode))}
+function draw(){$("#page").innerHTML=mode==="show"?showHtml():momentHtml();labels();
+  try{history.replaceState(null,"","#"+(mode==="show"?SH[cur][0]:"moment-"+MOS[mi].id))}catch(e){}}
+function set(i){if(mode==="show")cur=i;else mi=i}
+function go(i,dir){const L=mode==="show"?SH.length:MOS.length,c=mode==="show"?cur:mi;if(i<0||i>=L||i===c)return;const pg=$("#page");
+  tr("moments/"+(mode==="show"?"show/"+SH[i][0]:"moment/"+MOS[i].id));
+  if(matchMedia("(prefers-reduced-motion:reduce)").matches){set(i);draw();return}
+  pg.className="page "+(dir>0?"out-l":"out-r");
+  setTimeout(()=>{set(i);draw();pg.className="page "+(dir>0?"in-l":"in-r");$("#bookTop").scrollIntoView({block:"start",behavior:"smooth"})},270)}
+function switchTo(md,i){mode=md;if(i!=null&&i>=0)set(i);draw();tr("moments/"+(mode==="show"?"show/"+SH[cur][0]:"moment/"+MOS[mi].id));$("#bookTop").scrollIntoView({block:"start",behavior:"smooth"})}
+function tally(){const n=SH.length||1;
+  $("#tally").innerHTML=TOP.map(m=>{const k=SH.filter(S=>clips(S[0],m.id).length).length;
+    return `<div class="tr"><span>${esc(m.label)}</span><span class="bar"><i style="width:${Math.round(100*k/n)}%"></i></span><span>${k}/${SH.length}</span></div>`}).join("")}
+function sendText(){const S=SHOWS.find(x=>x.id===$("#sShow").value),m=byId($("#sMoment").value)||MO[0];
   const link=$("#sLink").value.trim(),who=$("#sWho").value.trim();
-  return{title:`Fancam: ${m.label} · ${S?nm(S):""}`,body:`Show: ${S?nm(S)+" ("+S.id+")":""}\nMoment: ${m.label} (${m.id})\nLink: ${link}\nCredit: ${who}\nI filmed this or have the filmer's OK: ${$("#sOk").checked?"yes":"no"}`}}
+  return{title:`Fancam: ${m.label} · ${S?nmO(S):""}`,body:`Show: ${S?nmO(S)+" ("+S.id+")":""}\nMoment: ${m.label} (${m.id})\nLink: ${link}\nCredit: ${who}\nI filmed this or have the filmer's OK: ${$("#sOk").checked?"yes":"no"}`}}
 function upd(){const ok=/^https?:\/\/\S+$/.test($("#sLink").value.trim())&&$("#sOk").checked;const a=$("#sSend");a.setAttribute("aria-disabled",ok?"false":"true");
   const t=sendText();a.href=ISSUES+"?labels=fancam&title="+encodeURIComponent(t.title)+"&body="+encodeURIComponent(t.body)}
+function fillMoments(){const sid=$("#sShow").value;const sp=SP.filter(x=>x.show===sid);$("#sMoment").innerHTML=(sp.length?`<optgroup label="Only at this show">${sp.map(x=>`<option value="${esc(x.id)}">${esc(x.label)}</option>`).join("")}</optgroup>`:"")+`<optgroup label="Every show">${MO.map(x=>`<option value="${esc(x.id)}">${esc(x.label)}</option>`).join("")}</optgroup>`}
+function toast(t){const d=document.createElement("div");d.className="toast";d.setAttribute("role","status");d.textContent=t;document.body.appendChild(d);setTimeout(()=>d.remove(),2600)}
 document.addEventListener("click",e=>{
-  const sc=e.target.closest("[data-spec]");if(sc){cur=+sc.dataset.spec;render();$("#list").scrollIntoView({behavior:"smooth",block:"start"});tr("moments/special/"+PLAYED[cur].id);return}
-  const f=e.target.closest("[data-findt]");if(f){const row=f.closest(".mo");row.classList.toggle("open");tr("moments/find-open");return}
-  const s=e.target.closest("[data-send]");if(s){$("#sShow").value=PLAYED[cur].id;fillMoments();$("#sMoment").value=s.dataset.send;$("#send").open=true;upd();$("#send").scrollIntoView({behavior:"smooth",block:"start"});setTimeout(()=>$("#sLink").focus(),400);tr("moments/send-open");return}
+  const md=e.target.closest("[data-mode]");if(md){if(md.dataset.mode!==mode)switchTo(md.dataset.mode);return}
+  if(e.target.closest("[data-turn]")){go(cur+1,1);return}
+  const mm=e.target.closest("[data-moment]");if(mm){switchTo("moment",MOS.findIndex(m=>m.id===mm.dataset.moment));return}
+  const ss=e.target.closest("[data-show]");if(ss){switchTo("show",SH.findIndex(S=>S[0]===ss.dataset.show));return}
+  const f=e.target.closest("[data-findt]");if(f){const box=f.closest(".in").querySelector(".bfind");const o=box.classList.toggle("open");f.setAttribute("aria-expanded",o);tr("moments/find-open");return}
+  const s=e.target.closest("[data-send]");if(s){$("#sShow").value=SH[cur]?SH[cur][0]:"";fillMoments();$("#sMoment").value=s.dataset.send;$("#send").open=true;upd();$("#send").scrollIntoView({behavior:"smooth",block:"start"});setTimeout(()=>$("#sLink").focus(),400);tr("moments/send-open");return}
   const ln=e.target.closest("[data-learn]");if(ln){$("#chants").open=true;$("#chants").scrollIntoView({behavior:"smooth",block:"start"});tr("moments/learn-chants");return}
+  const t=e.target.closest("[data-ch]");if(t){e.preventDefault();const el=document.getElementById(t.dataset.ch);if(el)el.scrollIntoView({behavior:"smooth",block:"start"});return}
   const ch=e.target.closest("[data-chant]");if(ch){tr("moments/chants/"+ch.dataset.chant);return}
   if(e.target.closest("#chGo"))tr("moments/chants/song/"+$("#chSong").value);if(e.target.closest("#chTT"))tr("moments/chants/erica/"+$("#chSong").value);
   const c=e.target.closest("[data-clip]");if(c){tr("moments/watch/"+c.dataset.clip);return}
   const k=e.target.closest("[data-find]");if(k){tr("moments/find/"+k.dataset.find);return}
   if(e.target.closest("#sSend"))tr("moments/send-fancam");
 });
-$("#shr").onclick=async()=>{const S=PLAYED[cur];const url="https://djspinthat.net/moments.html"+(S?"#"+S.id:"");
-  const title=S?`${nm(S)} · Tour Scrapbook · DJ Spin That`:"Tour Scrapbook · DJ Spin That";
-  const lit=S?TOP().filter(m=>clipsFor(S.id,m.id).length).length:0;
-  const text=S?`The big moments from BTS ARIRANG ${nm(S)}, with fancams 📸 (${lit} of ${TOP().length} so far)`:"Every ARIRANG show, every moment, with fancams 📸";
-  tr("moments/share/"+(S?S.id:"page"));
+document.addEventListener("error",e=>{if(e.target.tagName==="IMG"&&e.target.closest(".ph-img"))e.target.remove()},true);
+document.addEventListener("keydown",e=>{if(e.target.closest("select,input,textarea"))return;const c=mode==="show"?cur:mi;if(e.key==="ArrowLeft")go(c-1,-1);if(e.key==="ArrowRight")go(c+1,1)});
+$("#sel").onchange=()=>{const i=+$("#sel").value,c=mode==="show"?cur:mi;go(i,i>c?1:-1)};
+$("#prev").onclick=()=>go((mode==="show"?cur:mi)-1,-1);$("#next").onclick=()=>go((mode==="show"?cur:mi)+1,1);
+let sx=null,sy=0;const pg=$("#page");
+pg.addEventListener("touchstart",e=>{sx=e.touches[0].clientX;sy=e.touches[0].clientY},{passive:true});
+pg.addEventListener("touchend",e=>{if(sx==null)return;const dx=e.changedTouches[0].clientX-sx,dy=e.changedTouches[0].clientY-sy;sx=null;const c=mode==="show"?cur:mi;
+  if(Math.abs(dx)>70&&Math.abs(dx)>Math.abs(dy)*1.6){dx<0?go(c+1,1):go(c-1,-1)}},{passive:true});
+$("#shr").onclick=async()=>{let url="https://djspinthat.net/moments.html",title="Spin Journal: ARIRANG · DJ Spin That",text="Every ARIRANG show, every moment, with fancams 📸";
+  if(mode==="show"&&SH[cur]){const S=SH[cur],lit=TOP.filter(m=>clips(S[0],m.id).length).length;url+="#"+S[0];title=`${S[1]} ${S[2]} · Spin Journal: ARIRANG`;text=`The big moments from BTS ARIRANG ${S[1]} ${S[2]}, with fancams 📸 (${lit} of ${TOP.length} so far)`}
+  else if(mode==="moment"&&MOS[mi]){const m=MOS[mi],k=SH.filter(S=>clips(S[0],m.id).length).length;url+="#moment-"+m.id;title=`${m.label} in every city · Spin Journal: ARIRANG`;text=`${m.label} at every BTS ARIRANG show, with fancams 📸 (${k} of ${SH.length} shows so far)`}
+  tr("moments/share/"+url.split("#")[1]);
   if(navigator.share){try{await navigator.share({title,text,url});return}catch(e){if(e&&e.name==="AbortError")return}}
   try{await navigator.clipboard.writeText(url);toast("Link copied. Paste it anywhere 💜")}catch(e){toast(url)}};
-function toast(t){const d=document.createElement("div");d.className="toast";d.setAttribute("role","status");d.textContent=t;document.body.appendChild(d);setTimeout(()=>d.remove(),2600)}
-$("#showSel").onchange=()=>{cur=+$("#showSel").value;render();tr("moments/show/"+PLAYED[cur].id)};
-$("#prev").onclick=()=>{if(cur<PLAYED.length-1){cur++;render()}};
-$("#next").onclick=()=>{if(cur>0){cur--;render()}};
-function fillMoments(){const v=$("#sMoment").value,sid=$("#sShow").value;const sp=SPECIAL.filter(x=>x.show===sid);$("#sMoment").innerHTML=(sp.length?`<optgroup label="Only at this show">${sp.map(x=>`<option value="${esc(x.id)}">${esc(x.label)}</option>`).join("")}</optgroup>`:"")+`<optgroup label="Every show">${MOM.map(x=>`<option value="${esc(x.id)}">${esc(x.label)}</option>`).join("")}</optgroup>`;if(byId(v))$("#sMoment").value=v}
 $("#sShow").addEventListener("change",()=>{fillMoments();upd()});
 ["#sShow","#sMoment","#sLink","#sWho","#sOk"].forEach(id=>$(id).addEventListener("input",upd));
 $("#sCopy").onclick=async()=>{const t=sendText();const txt=t.title+"\n"+t.body;try{await navigator.clipboard.writeText(txt);$("#sMsg").textContent="Copied. Paste it in a DM to @djspinthat0 on TikTok."}catch(e){$("#sMsg").textContent=txt}tr("moments/copy-as-text")};
 (async()=>{
   const get=u=>fetch(u,{cache:"no-cache"}).then(r=>r.ok?r.json():null).catch(()=>null);
   const [s,m]=await Promise.all([get("shows.json"),get("moments.json")]);
-  if(!s||!m){$("#list").innerHTML='<p class="msg">The scrapbook couldn\'t load. Reload the page to try again.</p>';return}
+  if(!s||!m){$("#page").innerHTML='<p class="none" style="padding:24px">The journal couldn\'t load. Reload the page to try again.</p>';return}
   SHOWS=(s.shows||[]).slice().sort((a,b)=>(a.order||0)-(b.order||0));
-  PLAYED=SHOWS.filter(x=>x.status==="played").reverse();
-  MOM=m.moments||[];CLIPS=m.clips||[];SPECIAL=m.specials||[];
-  $("#showSel").innerHTML=PLAYED.map((S,i)=>`<option value="${i}">${esc(nm(S))} · ${esc(fmt(S.date))}</option>`).join("");
-  $("#sShow").innerHTML=PLAYED.map(S=>`<option value="${esc(S.id)}">${esc(nm(S))} · ${esc(fmt(S.date))}</option>`).join("");
-  const SP=SPECIAL.map(x=>({x,i:PLAYED.findIndex(S=>S.id===x.show)})).filter(o=>o.i>=0).sort((a,b)=>a.i-b.i);
-  if(SP.length){$("#specAll").hidden=false;$("#chips").innerHTML=SP.map(({x,i})=>`<button type="button" class="chip" data-spec="${i}"><b>${esc(x.emoji||"✨")} ${esc(x.label)}</b><small>${esc(nm(PLAYED[i]))} · ${esc(fmt(PLAYED[i].date))}</small></button>`).join("")}
-  const f=(m.featured||[])[0];const fm=f&&MOM.find(x=>x.id===f.moment),fs=f&&SHOWS.find(x=>x.id===f.show);
-  if(f&&f.url&&f.credit&&fm){const b=$("#featured");b.className="card";b.hidden=false;b.innerHTML=`<div class="feat"><p class="kick">Moment of the week${f.week?" · "+esc(f.week):""}</p><h3>${esc(fm.label)}${fs?" · "+esc(nm(fs)):""}</h3><p>Filmed by ${esc(f.credit)}</p><div class="row"><a class="btn ghost" href="${esc(f.url)}" target="_blank" rel="noopener">Watch on ${esc(host(f.url))} ↗</a></div></div>`}
-  const h=(location.hash||"").slice(1);const hi=PLAYED.findIndex(x=>x.id===h);const withClips=PLAYED.findIndex(S=>CLIPS.some(c=>c.show===S.id&&c.url));cur=hi>=0?hi:(withClips>=0?withClips:0);
+  const played=SHOWS.filter(x=>x.status==="played");
+  SH=played.map(x=>[x.id,x.city,String(x.night||"").replace(" (FESTA)",""),x.date||"",x.venue||"",(x.songs||[]).map(g=>g.title),x.country||""]);
+  const ids=new Set(SH.map(S=>S[0]));
+  (m.clips||[]).forEach(c=>{if(!c.url||!ids.has(c.show))return;((CL[c.show]=CL[c.show]||{})[c.moment]=CL[c.show][c.moment]||[]).push([c.url,c.credit||"",!!c.check])});
+  MO=m.moments||[];SP=(m.specials||[]).filter(x=>ids.has(x.show));
+  TOP=MO.filter(x=>x.top);REST=MO.filter(x=>!x.top&&!x.special);
+  MOS=ACT.flatMap(a=>MO.filter(x=>x.act===a[0]||(a[0]==="Encore"&&x.act==="Act 3")));
+  const rev=SH.slice().reverse();
+  $("#sShow").innerHTML=rev.map(S=>`<option value="${esc(S[0])}">${esc(S[1])} ${esc(S[2])} · ${esc(fmt(S[3]))}</option>`).join("");
+  const SPl=SP.map(x=>({x,i:SH.findIndex(S=>S[0]===x.show)})).filter(o=>o.i>=0).sort((p,q)=>q.i-p.i).map(o=>({x:o.x,S:SH[o.i]}));
+  if(SPl.length){$("#specAll").hidden=false;$("#chips").innerHTML=SPl.map(({x,S})=>`<button type="button" class="chip" data-show="${esc(S[0])}"><b>${esc(x.emoji||"✨")} ${esc(x.label)}</b><small>${esc(S[1])} ${esc(S[2])} · ${esc(fmt(S[3]))}</small></button>`).join("")}
+  const f=(m.featured||[])[0];const fm=f&&MO.find(x=>x.id===f.moment),fs=f&&SHOWS.find(x=>x.id===f.show);
+  if(f&&f.url&&f.credit&&fm){const b=$("#featured");b.className="card";b.hidden=false;b.innerHTML=`<div class="feat"><p class="kick">Moment of the week${f.week?" · "+esc(f.week):""}</p><h3>${esc(fm.label)}${fs?" · "+esc(nmO(fs)):""}</h3><p>Filmed by ${esc(f.credit)}</p><div class="row"><a class="btn ghost" href="${esc(f.url)}" target="_blank" rel="noopener">Watch on ${esc(host(f.url))} ↗</a></div></div>`}
+  const h=(location.hash||"").slice(1);
+  if(h.startsWith("moment-")){const k=MOS.findIndex(x=>"moment-"+x.id===h);if(k>=0){mode="moment";mi=k}}
+  const hi=SH.findIndex(S=>S[0]===h);let wc=-1;for(let k=SH.length-1;k>=0;k--){if(CL[SH[k][0]]){wc=k;break}}
+  cur=hi>=0?hi:(wc>=0?wc:SH.length-1);
   fetch("setlist.json",{cache:"no-cache"}).then(r=>r.ok?r.json():null).then(j=>{if(!j)return;const songs=(j.acts||[]).flatMap(a=>a.songs||[]).filter(x=>x!=="*");
-    const sel=$("#chSong");sel.innerHTML=songs.map(x=>`<option>${esc(x)}</option>`).join("");const ERICA={"hooligan":"7697394843709951263","normal":"7624721870289505567","mic drop":"7607806954970320159","body to body":"7624664067868724510","idol":"7613003410039770399","boy with luv":"7608359240217922847","save me":"7611360800053153054","airplane pt. 2":"7610786822616026398","euphoria":"7613912223446076702","dna":"7615215194809142558","killin' it":"7616916692915981599","no. 29":"7625032088713973022","fya":"7625408130142227742","aliens":"7625770462085156127","come over":"7633623972856270111"};const go=()=>{$("#chGo").href="https://www.youtube.com/results?search_query="+encodeURIComponent(`BTS ${sel.value} fanchant guide`);const v=ERICA[sel.value.toLowerCase()],t=$("#chTT");t.hidden=!v;if(v)t.href="https://www.tiktok.com/@missnotright/video/"+v};sel.onchange=go;go()}).catch(()=>{});
+    const sel=$("#chSong");sel.innerHTML=songs.map(x=>`<option>${esc(x)}</option>`).join("");const ERICA={"hooligan":"7697394843709951263","normal":"7624721870289505567","mic drop":"7607806954970320159","body to body":"7624664067868724510","idol":"7613003410039770399","boy with luv":"7608359240217922847","save me":"7611360800053153054","airplane pt. 2":"7610786822616026398","euphoria":"7613912223446076702","dna":"7615215194809142558","killin' it":"7616916692915981599","no. 29":"7625032088713973022","fya":"7625408130142227742","aliens":"7625770462085156127","come over":"7633623972856270111"};const go2=()=>{$("#chGo").href="https://www.youtube.com/results?search_query="+encodeURIComponent(`BTS ${sel.value} fanchant guide`);const v=ERICA[sel.value.toLowerCase()],t=$("#chTT");t.hidden=!v;if(v)t.href="https://www.tiktok.com/@missnotright/video/"+v};sel.onchange=go2;go2()}).catch(()=>{});
+  $("#sShow").value=SH[cur]?SH[cur][0]:"";fillMoments();draw();tally();upd();
   if(h==="chants"){$("#chants").open=true;setTimeout(()=>$("#chants").scrollIntoView(),300)}
-  $("#sShow").value=PLAYED[cur]?PLAYED[cur].id:"";fillMoments();render();tally();upd();
   if(h==="send"){$("#send").open=true;$("#send").scrollIntoView()}
 })();
 })();
