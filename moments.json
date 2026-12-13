@@ -1983,64 +1983,28 @@
    "moment": "hobi-mic-drop-intro",
    "url": "https://www.youtube.com/shorts/sXOJ9HitMEY",
    "credit": "YouTube fancam · MIC Drop (Chicago understood the assignment)",
-   "found": "2026-12-11",
-   "check": true
+   "found": "2026-12-11"
   },
   {
    "show": "2026-0335-chicago-n1",
    "moment": "jk-sings-arirang",
    "url": "https://www.youtube.com/watch?v=7P8go1IMWcw",
    "credit": "YouTube fancam · Body to Body",
-   "found": "2026-12-11",
-   "check": true
+   "found": "2026-12-11"
   },
   {
    "show": "2026-0335-chicago-n1",
    "moment": "butter-trio",
    "url": "https://www.youtube.com/watch?v=1RxyRhpg7-I",
    "credit": "YouTube fancam · Butter",
-   "found": "2026-12-11",
-   "check": true
+   "found": "2026-12-11"
   },
   {
    "show": "2026-0332-toronto-n2",
    "moment": "first-outro-tear",
    "url": "https://www.youtube.com/watch?v=c6uV1zlXgOQ",
    "credit": "YouTube fancam · 00:00 (Zero O'Clock) + Outro: Tear",
-   "found": "2026-12-11",
-   "check": true
-  },
-  {
-   "show": "2026-0332-toronto-n2",
-   "moment": "who-says-dj-spin-that",
-   "url": "https://www.youtube.com/watch?v=4blgPt1EA1Q",
-   "credit": "YouTube fancam · Surprise songs: 00:00 + Outro: Tear",
-   "found": "2026-12-11",
-   "check": true
-  },
-  {
-   "show": "2026-0332-toronto-n2",
-   "moment": "butter-trio",
-   "url": "https://www.youtube.com/watch?v=-JeVhZOb5hg",
-   "credit": "YouTube fancam · Butter + Dynamite + surprise songs + Into the Sun",
-   "found": "2026-12-11",
-   "check": true
-  },
-  {
-   "show": "2026-0332-toronto-n2",
-   "moment": "dynamite-dance-break",
-   "url": "https://www.youtube.com/watch?v=-JeVhZOb5hg",
-   "credit": "YouTube fancam · Butter + Dynamite + surprise songs + Into the Sun",
-   "found": "2026-12-11",
-   "check": true
-  },
-  {
-   "show": "2026-0332-toronto-n2",
-   "moment": "into-the-sun-adlibs",
-   "url": "https://www.youtube.com/watch?v=-JeVhZOb5hg",
-   "credit": "YouTube fancam · Butter + Dynamite + surprise songs + Into the Sun",
-   "found": "2026-12-11",
-   "check": true
+   "found": "2026-12-11"
   }
  ],
  "featured": [],
@@ -2232,6 +2196,26 @@
    "show": "2026-0350-los-angeles-n1",
    "moment": "who-says-dj-spin-that",
    "url": "https://www.youtube.com/watch?v=xopZHxwkdVk"
+  },
+  {
+   "show": "2026-0332-toronto-n2",
+   "moment": "who-says-dj-spin-that",
+   "url": "https://www.youtube.com/watch?v=4blgPt1EA1Q"
+  },
+  {
+   "show": "2026-0332-toronto-n2",
+   "moment": "butter-trio",
+   "url": "https://www.youtube.com/watch?v=-JeVhZOb5hg"
+  },
+  {
+   "show": "2026-0332-toronto-n2",
+   "moment": "dynamite-dance-break",
+   "url": "https://www.youtube.com/watch?v=-JeVhZOb5hg"
+  },
+  {
+   "show": "2026-0332-toronto-n2",
+   "moment": "into-the-sun-adlibs",
+   "url": "https://www.youtube.com/watch?v=-JeVhZOb5hg"
   }
  ]
 }
