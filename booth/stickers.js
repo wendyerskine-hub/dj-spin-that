@@ -12,7 +12,7 @@
     jimin: { n: 'Jimin', kr: '지민', c: '#3a3a46', e: '🐥' }, v: { n: 'V', kr: '뷔', c: '#e0263a', e: '🐯' },
     jk: { n: 'Jung Kook', kr: '정국', c: '#d4a53a', e: '🐰' }, ot7: { n: 'OT7', kr: '방탄소년단', c: '#7c3aed', e: '💜' }
   };
-  const CITIES = [['Goyang','🇰🇷'],['Tokyo','🇯🇵'],['Tampa','🇺🇸'],['El Paso','🇺🇸'],['Mexico City','🇲🇽'],['Stanford','🇺🇸'],['Las Vegas','🇺🇸'],['Busan','🇰🇷'],['Madrid','🇪🇸'],['Brussels','🇧🇪'],['London','🇬🇧'],['Munich','🇩🇪'],['Paris','🇫🇷'],['East Rutherford','🇺🇸'],['Foxborough','🇺🇸'],['Baltimore','🇺🇸'],['Arlington','🇺🇸'],['Toronto','🇨🇦'],['Chicago','🇺🇸'],['Los Angeles','🇺🇸'],['Bogotá','🇨🇴'],['Lima','🇵🇪'],['Santiago','🇨🇱'],['Buenos Aires','🇦🇷'],['São Paulo','🇧🇷'],['Kaohsiung','🇹🇼'],['Bangkok','🇹🇭'],['Kuala Lumpur','🇲🇾'],['Singapore','🇸🇬'],['Jakarta','🇮🇩'],['Melbourne','🇦🇺'],['Sydney','🇦🇺'],['Hong Kong','🇭🇰'],['Manila','🇵🇭']];
+  const CITIES = [['Goyang','🇰🇷'],['Tokyo','🇯🇵'],['Tampa','🇺🇸'],['El Paso','🇺🇸'],['Mexico City','🇲🇽'],['Stanford','🇺🇸'],['Las Vegas','🇺🇸'],['Busan','🇰🇷'],['Madrid','🇪🇸'],['Brussels','🇧🇪'],['London','🇬🇧'],['Munich','🇩🇪'],['Paris','🇫🇷'],['East Rutherford','🇺🇸'],['Foxborough','🇺🇸'],['Baltimore','🇺🇸'],['Arlington','🇺🇸'],['Toronto','🇨🇦'],['Chicago','🇺🇸'],['Los Angeles','🇺🇸'],['Bogotá','🇨🇴'],['Lima','🇵🇪'],['Santiago','🇨🇱'],['Buenos Aires','🇦🇷'],['São Paulo','🇧🇷'],['Kaohsiung','🇹🇼'],['Bangkok','🇹🇭'],['Kuala Lumpur','🇲🇾'],['Singapore','🇸🇬'],['Jakarta','🇮🇩'],['Melbourne','🇦🇺'],['Sydney','🇦🇺'],['Hong Kong','🇭🇰'],['Manila','🇵🇭'],['Hokkaido','🇯🇵']];
 
   const LIB = [];
   [['dj','DJ Spin That','record'],['bio','Link in bio','pill'],['site','djspinthat.net','pill2'],['bora','Borahae','pill3'],['new','New post!','burst']]
