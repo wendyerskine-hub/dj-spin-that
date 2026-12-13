@@ -12,9 +12,9 @@
   },
   {
    "id": "hooligan-outfits",
-   "label": "Hooligan outfits",
+   "label": "Act 1 outfits",
    "song": "Hooligan",
-   "note": "Their new outfits for the city",
+   "note": "Their new outfits for the city, at the start of Act 1 · BTS",
    "q": "Hooligan",
    "act": "Act 1"
   },
@@ -34,6 +34,14 @@
    "q": "SWIM Merry Go Round",
    "act": "Act 1",
    "top": true
+  },
+  {
+   "id": "act2-outfits",
+   "label": "Act 2 outfits",
+   "song": "Start of Act 2 · 2.0",
+   "note": "The outfit change for Act 2 · KOREA",
+   "q": "outfits 2.0",
+   "act": "Act 2"
   },
   {
    "id": "jimin-hip-rolls",
@@ -96,6 +104,14 @@
    "song": "IDOL",
    "q": "IDOL",
    "act": "Act 2"
+  },
+  {
+   "id": "act3-outfits",
+   "label": "Act 3 outfits",
+   "song": "Start of Act 3 · Come Over",
+   "note": "The encore look for Act 3 · ARIRANG",
+   "q": "encore outfits Come Over",
+   "act": "Encore"
   },
   {
    "id": "yoongi-jk-come-over",

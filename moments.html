@@ -133,7 +133,13 @@ details.more>summary small{font-weight:400;color:var(--muted);font-size:15px}
 footer{max-width:920px;margin:0 auto;padding:0 16px 40px;color:var(--muted);font-size:13px}
 /* phone fix (Dec 11 2026): keep the chip row from stretching the page wider than the screen */
 main{grid-template-columns:minmax(0,1fr)}main>*{min-width:0}
-.chips{max-width:100%;-webkit-overflow-scrolling:touch;scroll-snap-type:x proximity}.chip{scroll-snap-align:start}
+.chips{max-width:100%}
+/* Dec 12 2026: Birthdays & firsts as a tidy list (newest 4, then See all) instead of a sideways row that got cut off on phones */
+#specAll .chips{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:8px;overflow:visible;padding:0}
+#specAll .chip{display:grid;min-width:0;width:100%;box-sizing:border-box;padding:12px 14px}
+#specAll .chip b{font-size:17px;line-height:1.25;white-space:normal}#specAll .chip small{font-size:15px}
+#specAll .chmore{grid-column:1/-1}#specAll .chmore>summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font:600 16px var(--sans);color:#ffd166}
+#specAll .chmore .chips{margin-top:4px}
 :root{--paper:#f7f0e4;--pen:#21142f;--pen2:#5b4a6e;--hand:"Gaegu","Geist",cursive;--note:"Gochi Hand","Geist",cursive}
 /* Spin Journal (book look), Dec 12 2026 */
 
@@ -286,34 +292,11 @@ details.bmore .ch{padding-left:0;padding-right:0}
   </div>
 
 
-  <details class="card" id="chants">
-    <summary><h2>📣 Learn the fan chants</h2></summary>
-    <div class="chant">
-      <p class="msg" style="margin:12px 0">Fan chants are the parts ARMY shout together during a song. Learn them before your show and you're part of the stage.</p>
-      <a class="btn" href="https://www.tiktok.com/@missnotright/video/7671809609828486430" target="_blank" rel="noopener" data-chant="erica-top3" style="margin:0 0 12px">Short on time? The 3 chants to know (@missnotright) ↗</a>
-      <div class="chbox">
-        <p class="kick">The one everyone knows · before the song starts</p>
-        <p class="names">Kim Namjoon! Kim Seokjin! Min Yoongi! Jung Hoseok! Park Jimin! Kim Taehyung! Jeon Jungkook! <b>BTS!</b></p>
-        <p><a href="https://www.tiktok.com/@missnotright/video/7607433457735716126" target="_blank" rel="noopener" data-chant="erica-names">Practice it with @missnotright on TikTok ↗</a></p>
-      </div>
-      <div class="chbox">
-        <p class="kick">New on this tour · Body to Body</p>
-        <p>At the end of Body to Body, ARMY sing the <b>Arirang</b> melody back to BTS. If you know "Arirang, arirang, arariyo," you're ready.</p>
-        <p><a href="https://www.tiktok.com/@missnotright/video/7624664067868724510" target="_blank" rel="noopener" data-chant="erica-b2b">Body to Body intro chant with @missnotright ↗</a></p>
-        <p><a href="https://www.tiktok.com/@missnotright/video/7626502883529248030" target="_blank" rel="noopener" data-chant="erica-arirang">Learn the Arirang sing-along with @missnotright ↗</a></p>
-      </div>
-      <p class="kick" style="margin:16px 0 8px">Where to learn them</p>
-      <div class="chlinks">
-        <a href="https://weverse.io/bts" target="_blank" rel="noopener" data-chant="weverse"><b>Weverse · BTS official</b><small>The official fan chant guides for newer songs are posted here</small><span>Open ↗</span></a>
-        <a href="https://doshielasol.notion.site/BTS-Official-Fanchant-Directory-FAQs-1fbe0b213aa84f939054f00dd35eaf00" target="_blank" rel="noopener" data-chant="doshielasol"><b>doshielasol · Fanchant Directory</b><small>A fan's audio guides to the official chants, song by song</small><span>Open ↗</span></a>
-        <a href="https://www.usbtsarmy.com/fanchants" target="_blank" rel="noopener" data-chant="usbtsarmy"><b>US BTS ARMY · Fanchants</b><small>Written chant sheets with romanized lyrics</small><span>Open ↗</span></a>
-        <a href="https://www.tiktok.com/@missnotright/playlist/Fanchant%20Practice-7622474905434573598" target="_blank" rel="noopener" data-chant="erica"><b>@missnotright · Fanchant Practice</b><small>Song-by-song TikTok tutorials, beginner to advanced</small><span>Open ↗</span></a>
-      </div>
-      <p class="kick" style="margin:16px 0 8px">Find the chant for a song on the setlist</p>
-      <div class="row"><select id="chSong" aria-label="Song" style="flex:1;min-width:0"></select><a class="btn" id="chTT" href="#" target="_blank" rel="noopener" hidden>@missnotright on TikTok ↗</a><a class="btn" id="chGo" href="#" target="_blank" rel="noopener">Find on YouTube ↗</a></div>
-      <p class="msg" style="margin-top:10px">Weverse is BTS’s official app. The others are fan-made and not affiliated with BTS or BIGHIT MUSIC.</p>
-    </div>
-  </details>
+  <section class="card" id="chants" aria-labelledby="chantsH">
+    <h2 id="chantsH" style="margin:0;font-family:var(--hfont);font-weight:var(--hweight);font-size:20px">📣 Learn the fan chants</h2>
+    <p class="msg" style="margin:8px 0 12px;font-size:17px">The chants, the Arirang sing-along and a song-by-song chant finder now live in ARMY Zone.</p>
+    <a class="btn" href="./#fan-chants" data-chant="to-army">Go to Be the crowd →</a>
+  </section>
 
   <details class="card" id="tallyBox">
     <summary><h2>Across the whole tour</h2></summary>
@@ -364,7 +347,7 @@ const fmtY=d=>d?fmt(d)+", "+d.slice(0,4):"";
 const tr=p=>{try{if(window.goatcounter&&window.goatcounter.count)window.goatcounter.count({path:String(p).slice(0,200),title:String(p),event:true})}catch(e){}};
 const ACT=[["Act 1","한","Act 1 · BTS","Han · deep emotion","#e8404f","c1"],["Act 2","흥","Act 2 · KOREA","Heung · joy","#e2468f","c2"],["Encore","사랑","Act 3 · ARIRANG","Love · where the two meet","#8b5fe0","c3"],["Anytime","✦","All night","Can happen anytime","#b54fcf","c4"]];
 const REG=[["Asia","r1","#e8404f",["South Korea","Japan","Taiwan","Thailand","Malaysia","Singapore","Indonesia","Hong Kong","Philippines"]],["North America","r2","#e2468f",["USA","Canada","Mexico"]],["Latin America","r3","#c0459e",["Peru","Chile","Argentina","Brazil","Colombia"]],["Europe","r4","#8b5fe0",["Spain","Belgium","UK","Germany","France"]],["Australia","r5","#b54fcf",["Australia"]]];
-const EMO={"opening-film":"🎬","hooligan-outfits":"🕶️","run-bts-choreo":"🏃","swim-wave":"🌊","jimin-hip-rolls":"💃","hobi-mic-drop-intro":"🎤","rm-born-in-seoul":"🏙️","ot7-camera-fya":"📸","jk-rm-fya-dance":"🕺","fire-monitor-spin":"🔥","jk-sings-arirang":"🎶","idol-walk":"👑","yoongi-jk-come-over":"🚪","butter-trio":"🧈","dynamite-dance-break":"🧨","who-says-dj-spin-that":"💿","into-the-sun-adlibs":"☀️","fireworks-finale":"🎆","yoongi-mianhae-eomma":"💌","jk-modeo-ttweo":"🙌","army-bomb-ocean":"💜","fan-chants":"📣"};
+const EMO={"opening-film":"🎬","hooligan-outfits":"🕶️","act2-outfits":"👗","act3-outfits":"🧥","run-bts-choreo":"🏃","swim-wave":"🌊","jimin-hip-rolls":"💃","hobi-mic-drop-intro":"🎤","rm-born-in-seoul":"🏙️","ot7-camera-fya":"📸","jk-rm-fya-dance":"🕺","fire-monitor-spin":"🔥","jk-sings-arirang":"🎶","idol-walk":"👑","yoongi-jk-come-over":"🚪","butter-trio":"🧈","dynamite-dance-break":"🧨","who-says-dj-spin-that":"💿","into-the-sun-adlibs":"☀️","fireworks-finale":"🎆","yoongi-mianhae-eomma":"💌","jk-modeo-ttweo":"🙌","army-bomb-ocean":"💜","fan-chants":"📣"};
 const CC={"South Korea":"KR","Japan":"JP","Taiwan":"TW","Thailand":"TH","Malaysia":"MY","Singapore":"SG","Indonesia":"ID","Hong Kong":"HK","Philippines":"PH","Australia":"AU","USA":"US","Canada":"CA","Mexico":"MX","Peru":"PE","Chile":"CL","Argentina":"AR","Brazil":"BR","Colombia":"CO","Spain":"ES","Belgium":"BE","UK":"GB","Germany":"DE","France":"FR"};
 const flag=c=>CC[c]?[...CC[c]].map(x=>String.fromCodePoint(127397+x.charCodeAt(0))).join(""):"📍";
 const ytId=u=>{const m=String(u).match(/(?:v=|youtu\.be\/|shorts\/)([\w-]{11})/);return m?m[1]:null};
@@ -453,10 +436,9 @@ document.addEventListener("click",e=>{
   const s=e.target.closest("[data-send]");if(s){$("#sShow").value=SH[cur]?SH[cur][0]:"";fillMoments();$("#sMoment").value=s.dataset.send;$("#send").open=true;upd();$("#send").scrollIntoView({behavior:"smooth",block:"start"});setTimeout(()=>$("#sLink").focus(),400);tr("moments/send-open");return}
   const sg=e.target.closest("[data-suggest]");if(sg){$("#gShow").value=SH[cur]?SH[cur][0]:"";$("#suggest").open=true;gUpd();$("#suggest").scrollIntoView({behavior:"smooth",block:"start"});setTimeout(()=>$("#gWhat").focus(),400);tr("moments/suggest-open");return}
   if(e.target.closest("#gSend"))tr("moments/suggest-send");
-  const ln=e.target.closest("[data-learn]");if(ln){$("#chants").open=true;$("#chants").scrollIntoView({behavior:"smooth",block:"start"});tr("moments/learn-chants");return}
+  const ln=e.target.closest("[data-learn]");if(ln){tr("moments/learn-chants");location.href="./#fan-chants";return}
   const t=e.target.closest("[data-ch]");if(t){e.preventDefault();const el=document.getElementById(t.dataset.ch);if(el)el.scrollIntoView({behavior:"smooth",block:"start"});return}
   const ch=e.target.closest("[data-chant]");if(ch){tr("moments/chants/"+ch.dataset.chant);return}
-  if(e.target.closest("#chGo"))tr("moments/chants/song/"+$("#chSong").value);if(e.target.closest("#chTT"))tr("moments/chants/erica/"+$("#chSong").value);
   const c=e.target.closest("[data-clip]");if(c){tr("moments/watch/"+c.dataset.clip);return}
   const k=e.target.closest("[data-find]");if(k){tr("moments/find/"+k.dataset.find);return}
   if(e.target.closest("#sSend"))tr("moments/send-fancam");
@@ -496,17 +478,16 @@ $("#sCopy").onclick=async()=>{const t=sendText();const txt=t.title+"\n"+t.body;t
   $("#gShow").innerHTML=rev.map(S=>`<option value="${esc(S[0])}">${esc(S[1])} ${esc(S[2])} · ${esc(fmt(S[3]))}</option>`).join("");
   $("#sShow").innerHTML=rev.map(S=>`<option value="${esc(S[0])}">${esc(S[1])} ${esc(S[2])} · ${esc(fmt(S[3]))}</option>`).join("");
   const SPl=SP.map(x=>({x,i:SH.findIndex(S=>S[0]===x.show)})).filter(o=>o.i>=0).sort((p,q)=>q.i-p.i).map(o=>({x:o.x,S:SH[o.i]}));
-  if(SPl.length){$("#specAll").hidden=false;$("#chips").innerHTML=SPl.map(({x,S})=>`<button type="button" class="chip" data-show="${esc(S[0])}"><b>${esc(x.emoji||"✨")} ${esc(x.label)}</b><small>${esc(S[1])} ${esc(S[2])} · ${esc(fmt(S[3]))}</small></button>`).join("")}
+  if(SPl.length){$("#specAll").hidden=false;const chip=({x,S})=>`<button type="button" class="chip" data-show="${esc(S[0])}"><b>${esc(x.emoji||"✨")} ${esc(x.label)}</b><small>${esc(S[1])} ${esc(S[2])} · ${esc(fmt(S[3]))}</small></button>`;
+    $("#chips").innerHTML=SPl.slice(0,4).map(chip).join("")+(SPl.length>4?`<details class="chmore"><summary>See all ${SPl.length}</summary><div class="chips">${SPl.slice(4).map(chip).join("")}</div></details>`:"")}
   const f=(m.featured||[])[0];const fm=f&&MO.find(x=>x.id===f.moment),fs=f&&SHOWS.find(x=>x.id===f.show);
   if(f&&f.url&&f.credit&&fm){const b=$("#featured");b.className="card";b.hidden=false;b.innerHTML=`<div class="feat"><p class="kick">Moment of the week${f.week?" · "+esc(f.week):""}</p><h3>${esc(fm.label)}${fs?" · "+esc(nmO(fs)):""}</h3><p>Filmed by ${esc(f.credit)}</p><div class="row"><a class="btn ghost" href="${esc(f.url)}" target="_blank" rel="noopener">Watch on ${esc(host(f.url))} ↗</a></div></div>`}
   const h=(location.hash||"").slice(1);
   if(h.startsWith("moment-")){const k=MOS.findIndex(x=>"moment-"+x.id===h);if(k>=0){mode="moment";mi=k}}
   const hi=SH.findIndex(S=>S[0]===h);let wc=-1;for(let k=SH.length-1;k>=0;k--){if(CL[SH[k][0]]){wc=k;break}}
   cur=hi>=0?hi:(wc>=0?wc:SH.length-1);
-  fetch("setlist.json",{cache:"no-cache"}).then(r=>r.ok?r.json():null).then(j=>{if(!j)return;const songs=(j.acts||[]).flatMap(a=>a.songs||[]).filter(x=>x!=="*");
-    const sel=$("#chSong");sel.innerHTML=songs.map(x=>`<option>${esc(x)}</option>`).join("");const ERICA={"hooligan":"7697394843709951263","normal":"7624721870289505567","mic drop":"7607806954970320159","body to body":"7624664067868724510","idol":"7613003410039770399","boy with luv":"7608359240217922847","save me":"7611360800053153054","airplane pt. 2":"7610786822616026398","euphoria":"7613912223446076702","dna":"7615215194809142558","killin' it":"7616916692915981599","no. 29":"7625032088713973022","fya":"7625408130142227742","aliens":"7625770462085156127","come over":"7633623972856270111"};const go2=()=>{$("#chGo").href="https://www.youtube.com/results?search_query="+encodeURIComponent(`BTS ${sel.value} fanchant guide`);const v=ERICA[sel.value.toLowerCase()],t=$("#chTT");t.hidden=!v;if(v)t.href="https://www.tiktok.com/@missnotright/video/"+v};sel.onchange=go2;go2()}).catch(()=>{});
   $("#sShow").value=SH[cur]?SH[cur][0]:"";fillMoments();draw();tally();upd();
-  if(h==="chants"){$("#chants").open=true;setTimeout(()=>$("#chants").scrollIntoView(),300)}
+  if(h==="chants"){location.replace("./#fan-chants");return}
   if(h==="send"){$("#send").open=true;$("#send").scrollIntoView()}
   if(h==="suggest"){$("#suggest").open=true;$("#suggest").scrollIntoView()}
   $("#gShow").value=SH[cur]?SH[cur][0]:"";gUpd();
