@@ -7,14 +7,14 @@
 <meta name="description" content="The ARIRANG tour scrapbook: the moments ARMY watches for at every show, city by city, with fancams. Fan-made.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://djspinthat.net/moments.html">
-<meta property="og:title" content="Spin Journal: ARIRANG · DJ Spin That">
+<meta property="og:title" content="DJ Spin That Journal: ARIRANG">
 <meta property="og:description" content="The moments ARMY watches for at every show, city by city, with fancams. Fan-made.">
 <meta property="og:image" content="https://djspinthat.net/og-moments.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://djspinthat.net/og-moments.jpg">
-<title>Spin Journal: ARIRANG · DJ Spin That</title>
+<title>DJ Spin That Journal: ARIRANG</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700;800;900&family=Geist+Mono:wght@400;500;600&family=Black+Han+Sans&family=Gaegu:wght@700&family=Gochi+Hand&display=swap">
 <style>
@@ -246,7 +246,7 @@ details.bmore .ch{padding-left:0;padding-right:0}
 <main>
   <div class="cover">
     <p class="kick">Station 4 · Every show, every moment</p>
-    <h1>Spin Journal: ARIRANG</h1>
+    <h1>DJ Spin That Journal: ARIRANG</h1>
     <p class="subt">Tour scrapbook · 2026–ongoing</p>
     <p class="lede">The show is told in three acts:</p>
     <ul class="acts3">
@@ -446,9 +446,9 @@ let sx=null,sy=0;const pg=$("#page");
 pg.addEventListener("touchstart",e=>{sx=e.touches[0].clientX;sy=e.touches[0].clientY},{passive:true});
 pg.addEventListener("touchend",e=>{if(sx==null)return;const dx=e.changedTouches[0].clientX-sx,dy=e.changedTouches[0].clientY-sy;sx=null;const c=mode==="show"?cur:mi;
   if(Math.abs(dx)>70&&Math.abs(dx)>Math.abs(dy)*1.6){dx<0?go(c+1,1):go(c-1,-1)}},{passive:true});
-$("#shr").onclick=async()=>{let url="https://djspinthat.net/moments.html",title="Spin Journal: ARIRANG · DJ Spin That",text="Every ARIRANG show, every moment, with fancams 📸";
-  if(mode==="show"&&SH[cur]){const S=SH[cur],lit=TOP.filter(m=>clips(S[0],m.id).length).length;url+="#"+S[0];title=`${S[1]} ${S[2]} · Spin Journal: ARIRANG`;text=`The big moments from BTS ARIRANG ${S[1]} ${S[2]}, with fancams 📸 (${lit} of ${TOP.length} so far)`}
-  else if(mode==="moment"&&MOS[mi]){const m=MOS[mi],k=SH.filter(S=>clips(S[0],m.id).length).length;url+="#moment-"+m.id;title=`${m.label} in every city · Spin Journal: ARIRANG`;text=`${m.label} at every BTS ARIRANG show, with fancams 📸 (${k} of ${SH.length} shows so far)`}
+$("#shr").onclick=async()=>{let url="https://djspinthat.net/moments.html",title="DJ Spin That Journal: ARIRANG",text="Every ARIRANG show, every moment, with fancams 📸";
+  if(mode==="show"&&SH[cur]){const S=SH[cur],lit=TOP.filter(m=>clips(S[0],m.id).length).length;url+="#"+S[0];title=`${S[1]} ${S[2]} · DJ Spin That Journal: ARIRANG`;text=`The big moments from BTS ARIRANG ${S[1]} ${S[2]}, with fancams 📸 (${lit} of ${TOP.length} so far)`}
+  else if(mode==="moment"&&MOS[mi]){const m=MOS[mi],k=SH.filter(S=>clips(S[0],m.id).length).length;url+="#moment-"+m.id;title=`${m.label} in every city · DJ Spin That Journal: ARIRANG`;text=`${m.label} at every BTS ARIRANG show, with fancams 📸 (${k} of ${SH.length} shows so far)`}
   tr("moments/share/"+url.split("#")[1]);
   if(navigator.share){try{await navigator.share({title,text,url});return}catch(e){if(e&&e.name==="AbortError")return}}
   try{await navigator.clipboard.writeText(url);toast("Link copied. Paste it anywhere 💜")}catch(e){toast(url)}};
