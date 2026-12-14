@@ -1,0 +1,278 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>BTS Christmas tree · DJ Spin That</title>
+<meta name="description" content="Tap an ornament on the DJ Spin That Christmas tree to hear every BTS Christmas song, member by member. Fan-made.">
+<meta property="og:title" content="BTS Christmas tree · DJ Spin That">
+<meta property="og:description" content="Every BTS Christmas song, one ornament per member. Fan-made.">
+<meta property="og:url" content="https://djspinthat.net/christmas.html">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@500&display=swap">
+<script data-goatcounter="https://djspinthat.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+<style>
+*,*::before,*::after{box-sizing:border-box}
+:root{--v2sans:"Geist",system-ui,-apple-system,"Segoe UI",sans-serif;--v2mono:"Geist Mono",ui-monospace,monospace;--f-mono:var(--v2mono);--hfont:"Black Han Sans","Geist",system-ui,sans-serif;--hweight:400;--hcase:none}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;min-height:100vh;background:radial-gradient(120% 70% at 50% 0%,#2a1640 0%,#120a1c 60%) fixed,#120a1c;color:#f4eefc;font:18px/1.5 var(--v2sans);overflow-x:clip}
+.h2-kick{margin:0;font:600 14px var(--v2mono);letter-spacing:.12em;text-transform:uppercase}
+main{position:relative;z-index:2;max-width:1000px;margin:0 auto;padding:calc(54px + env(safe-area-inset-top,0px)) 16px calc(40px + env(safe-area-inset-bottom,0px))}
+.back{display:inline-flex;align-items:center;gap:8px;min-height:50px;padding:0 18px;border-radius:12px;border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.06);color:#fff;font:700 18px var(--v2sans);text-decoration:none}
+.back:hover,.back:focus-visible{border-color:#f3d98b}
+.top{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
+.logo{font-family:var(--hfont);font-size:22px;color:#fff;text-decoration:none}
+.logo b{color:#ff5c7f;font-weight:400}
+.off{display:none;text-align:center;padding:40px 16px}
+html.xm-off .off{display:block}
+.off h1{font-family:var(--hfont);font-weight:400;font-size:32px;margin:0 0 8px}
+footer{text-align:center;color:#cfc3e6;font-size:15px;margin-top:28px}
+footer a{color:#f3d98b}
+#xmasLights{top:0!important}
+#xmasSnow,#xmasLights{display:none}
+html.holiday #xmasSnow{display:block;position:fixed;inset:0;width:100%;height:100%;z-index:1;pointer-events:none}
+html.holiday #xmasLights{display:block;position:fixed;left:0;right:0;width:100%;top:var(--lightsTop,0px);height:40px;z-index:19;pointer-events:none;background:linear-gradient(180deg,rgba(17,10,29,.92) 0%,rgba(17,10,29,.6) 55%,rgba(17,10,29,0) 100%)}
+html.holiday main{margin-top:26px}
+#xmasLights .bulb{animation:twinkle 1.8s ease-in-out infinite}
+@keyframes twinkle{0%,100%{opacity:1;filter:drop-shadow(0 0 6px currentColor)}50%{opacity:.4;filter:none}}
+@media (prefers-reduced-motion:reduce){#xmasLights .bulb{animation:none}}
+.xmas-chip{display:none}
+html.holiday .xmas-chip{display:inline-flex;align-items:center;gap:6px;justify-self:start;font-family:var(--f-mono);font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#1a0b2e;background:linear-gradient(90deg,#ff4d5e,#e8c46a,#3ddc84);padding:5px 12px;border-radius:999px;margin-bottom:6px}
+html.holiday main{position:relative;z-index:2}
+
+
+/* ---- holiday layers: tree card (Dec 7+), DJ Santa + sleigh (Dec 14+), Christmas Eve/Day (Dec 24–25), New Year (Jan 1–7) ---- */
+html.holiday .xmas-chip{font-size:15px;letter-spacing:.08em;padding:6px 14px}
+.xm-card,.ny-card,.xm-djsanta,#xmSleigh,.ny-chip,#nySky{display:none}
+html.xm-tree .xm-card{display:block}
+.xm-card{margin:20px 0 8px;background:linear-gradient(165deg,rgba(255,77,94,.13),rgba(26,17,41,.92) 42%,rgba(61,220,132,.10));border:1px solid color-mix(in srgb,#e8c46a 50%,rgba(255,255,255,.1));border-radius:18px;padding:22px 18px 20px;text-align:center}
+.xm-card .h2-kick{font-size:14px!important;color:#f3d98b!important}
+.xm-card .xm-h{margin:6px 0 4px;font-family:var(--hfont);font-weight:var(--hweight);font-size:clamp(26px,4.4vw,34px);line-height:1.15;color:#fff;text-wrap:balance}
+.xm-sub{margin:0 auto 14px;max-width:560px;font:400 18px/1.45 var(--v2sans);color:#eee6fb}
+.xm-stage{display:grid;grid-template-columns:minmax(0,320px) minmax(0,1fr);gap:22px;align-items:center;text-align:left}
+.xm-treebox{position:relative;width:100%;max-width:320px;aspect-ratio:3/4;margin:0 auto}
+.xm-treebox svg.xm-tr{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.xm-orn{position:absolute;width:52px;height:52px;margin:-26px 0 0 -26px;border-radius:50%;border:2px solid rgba(255,255,255,.8);display:grid;place-items:center;font-size:25px;line-height:1;cursor:pointer;padding:0;background:radial-gradient(circle at 35% 30%,rgba(255,255,255,.55),transparent 38%),var(--oc);box-shadow:0 0 14px var(--oc);transition:transform .15s;z-index:2}
+.xm-orn::before{content:"";position:absolute;top:-9px;left:50%;width:12px;height:8px;margin-left:-6px;border-radius:3px 3px 1px 1px;background:#d9c07a}
+.xm-orn:hover,.xm-orn:focus-visible{transform:scale(1.12)}
+.xm-orn[aria-pressed="true"]{outline:4px solid #fff;outline-offset:3px;transform:scale(1.12)}
+.xm-orn.star{width:64px;height:64px;margin:-32px 0 0 -32px;border:0;border-radius:0;background:none;box-shadow:none;font-size:0}
+.xm-orn.star::before{display:none}
+.xm-orn.star svg{width:64px;height:64px;filter:drop-shadow(0 0 10px #ffd966)}
+.xm-orn.star b{position:absolute;inset:0;display:grid;place-items:center;font:700 13px/1 var(--v2sans);color:#3a2300;padding-top:4px}
+.xm-res{background:rgba(10,6,18,.55);border:1px solid rgba(255,255,255,.12);border-radius:14px;padding:16px;min-height:220px}
+.xm-res h4{margin:0 0 4px;font-family:var(--hfont);font-weight:var(--hweight);font-size:26px;line-height:1.15;color:#fff}
+.xm-res .xm-why{margin:0 0 10px;font:400 17px/1.4 var(--v2sans);color:#ddd2f0}
+.xm-songs{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.xm-song{border-top:1px solid rgba(255,255,255,.1);padding-top:10px}
+.xm-song:first-child{border-top:0;padding-top:0}
+.xm-song .t{display:block;font:700 20px/1.3 var(--v2sans);color:#fff}
+.xm-song .m{display:block;font:400 16px/1.4 var(--v2sans);color:#cfc3e6;margin:2px 0 8px}
+.xm-song .m em{font-style:normal;color:#ffd27a}
+.xm-links{display:flex;flex-wrap:wrap;gap:8px}
+.xm-links a{display:inline-flex;align-items:center;gap:6px;min-height:46px;padding:0 14px;border-radius:10px;border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.05);color:#fff;font:600 16px var(--v2sans);text-decoration:none}
+.xm-links a.yt{border-color:#ff5468;background:rgba(255,42,75,.16)}
+.xm-links a:hover,.xm-links a:focus-visible{border-color:#fff}
+.xm-pl{margin-top:18px;display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+.xm-pl a{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:56px;padding:0 20px;border-radius:12px;border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.06);color:#fff;font:700 18px var(--v2sans);text-decoration:none}
+.xm-pl a.yt{background:#ff2a4b;border-color:#ff2a4b;font-size:20px;min-height:62px;padding:0 26px;box-shadow:0 0 20px rgba(255,42,75,.45)}
+.xm-pl a.yt small{font:500 14px var(--v2sans);opacity:.9}
+.xm-pl .xm-wait{width:100%;margin:0;padding:12px;border:2px dashed rgba(243,217,139,.6);border-radius:12px;font:500 17px/1.4 var(--v2sans);color:#f3d98b}
+.xm-all{margin-top:14px;text-align:left}
+.xm-all>summary{cursor:pointer;list-style:none;display:flex;align-items:center;justify-content:center;gap:8px;min-height:50px;font:700 18px var(--v2sans);color:#f3d98b}
+.xm-all>summary::-webkit-details-marker{display:none}
+.xm-all>summary::after{content:"▾"}
+.xm-all[open]>summary::after{content:"▴"}
+.xm-all .xm-songs{background:rgba(10,6,18,.5);border-radius:14px;padding:16px}
+html.xm-santa .xm-djsanta{display:block}
+.xm-snow{position:absolute;right:-13%;bottom:-3%;width:34%;padding:0;border:0;background:none;cursor:pointer;z-index:3;transition:transform .15s}
+.xm-snow svg{width:100%;height:auto;display:block;filter:drop-shadow(0 0 10px rgba(180,220,255,.45))}
+.xm-snow:hover,.xm-snow:focus-visible{transform:scale(1.06) rotate(-3deg)}
+.xm-snow[aria-pressed="true"]{outline:4px solid #fff;outline-offset:4px;border-radius:14px}
+.xm-snow .tag{position:absolute;left:50%;bottom:-6px;transform:translateX(-50%);white-space:nowrap;background:#ff2a4b;color:#fff;font:700 15px var(--v2sans);border-radius:999px;padding:4px 10px}
+.xm-djsanta{position:absolute;left:-14%;bottom:-2%;width:40%;z-index:3;padding:0;border:0;background:none;cursor:pointer;transition:transform .15s}
+.xm-djsanta:hover,.xm-djsanta:focus-visible{transform:scale(1.06) rotate(3deg)}
+.xm-djsanta[aria-pressed="true"]{outline:4px solid #fff;outline-offset:4px;border-radius:14px}
+.xm-djsanta svg{width:100%;height:auto;display:block}
+.xm-bubble{z-index:1;position:absolute;left:-8%;top:-30%;white-space:nowrap;background:#fff;color:#2a1640;font:700 14px var(--v2sans);border-radius:12px;padding:5px 9px}
+html.xm-santa #xmSleigh{display:block;position:fixed;left:0;top:calc(var(--lightsTop,0px) + 52px);width:220px;height:70px;z-index:1;pointer-events:none;animation:xmFly 48s linear infinite;animation-delay:3s;opacity:0}
+@keyframes xmFly{0%{transform:translateX(-260px);opacity:1}24%{transform:translateX(calc(100vw + 40px)) translateY(-18px);opacity:1}24.1%,100%{opacity:0;transform:translateX(calc(100vw + 40px))}}
+/* front page: a dancing DJ snowman (Dec 7–31) that opens the Christmas tree page */
+.xm-snowgo{display:none}
+html.xm-tree[data-tab="spin"] .xm-snowgo{display:block;position:fixed;right:max(14px,env(safe-area-inset-right,0px));bottom:calc(24px + env(safe-area-inset-bottom,0px));z-index:30;width:92px;text-decoration:none;filter:drop-shadow(0 4px 14px rgba(180,220,255,.45))}
+.xm-snowgo svg{display:block;width:100%;height:auto;transform-origin:50% 100%;animation:xmDance 1.1s ease-in-out infinite}
+.xm-snowgo .xm-arm-l{transform-origin:34px 82px;animation:xmWaveL .55s ease-in-out infinite alternate}
+.xm-snowgo .xm-arm-r{transform-origin:86px 82px;animation:xmWaveR .55s ease-in-out infinite alternate}
+.xm-sg-bub{position:absolute;right:70%;top:-8px;white-space:nowrap;background:#ff2a4b;color:#fff;font:700 17px var(--v2sans);border-radius:999px;padding:6px 12px;box-shadow:0 4px 12px rgba(0,0,0,.4)}
+.xm-snowgo:hover svg,.xm-snowgo:focus-visible svg{animation-duration:.6s}
+.xm-snowgo:focus-visible{outline:4px solid #fff;outline-offset:4px;border-radius:14px}
+@keyframes xmDance{0%,100%{transform:rotate(-7deg) translateY(0)}25%{transform:rotate(0) translateY(-8px)}50%{transform:rotate(7deg) translateY(0)}75%{transform:rotate(0) translateY(-8px)}}
+@keyframes xmWaveL{from{transform:rotate(0)}to{transform:rotate(-28deg)}}
+@keyframes xmWaveR{from{transform:rotate(0)}to{transform:rotate(28deg)}}
+@media (max-width:760px){html.xm-tree[data-tab="spin"] .xm-snowgo{bottom:calc(92px + env(safe-area-inset-bottom,0px));width:76px}.xm-sg-bub{font-size:16px}}
+@media (prefers-reduced-motion:reduce){.xm-snowgo svg,.xm-snowgo .xm-arm-l,.xm-snowgo .xm-arm-r{animation:none}}
+/* holiday: the Dig-the-crate records come wrapped like presents (Dec 7–31, with the tree) */
+html.xm-tree .rec-s.c1{--sl:repeating-linear-gradient(45deg,#c8243a 0 14px,#f4ede4 14px 21px);--rb:#e8c46a}
+html.xm-tree .rec-s.c2{--sl:radial-gradient(circle,#fff 0 3px,transparent 3.6px) 0 0/18px 18px,radial-gradient(circle,#fff 0 2px,transparent 2.6px) 9px 9px/18px 18px,#1f7a4a;--rb:#ff2a4b}
+html.xm-tree .rec-s.c3{--sl:radial-gradient(circle,#f3d98b 0 2.5px,transparent 3px) 0 0/22px 22px,radial-gradient(circle,#fff 0 1.6px,transparent 2px) 11px 11px/22px 22px,#5b2fa8;--rb:#f3d98b}
+html.xm-tree .rec-s.c4{--sl:repeating-linear-gradient(0deg,rgba(31,122,74,.55) 0 7px,transparent 7px 22px),repeating-linear-gradient(90deg,rgba(200,36,58,.55) 0 7px,transparent 7px 22px),#e8c46a;--rb:#ff2a4b}
+html.xm-tree .rec-s .slv{background:linear-gradient(90deg,transparent calc(86% - 8px),var(--rb) calc(86% - 8px) calc(86% + 8px),transparent calc(86% + 8px)),linear-gradient(180deg,transparent calc(14% - 8px),var(--rb) calc(14% - 8px) calc(14% + 8px),transparent calc(14% + 8px)),var(--sl)}
+html.xm-tree .rec-s .slv::before{display:none}
+html.xm-tree .rec-s::after{content:"🎀";position:absolute;z-index:3;left:calc(86% - 20px);top:0;margin-top:calc(22% + 14% - 22px);font-size:36px;line-height:1;pointer-events:none;filter:drop-shadow(0 2px 3px rgba(0,0,0,.4));transition:transform .35s}
+html.xm-tree .rec-s:hover::after,html.xm-tree .rec-s:focus-visible::after{transform:rotate(-12deg) scale(1.1)}
+html.xm-tree .rec-s b,html.xm-tree .rec-s small{align-self:flex-start;background:rgba(22,10,34,.82);padding:3px 7px;border-radius:6px;box-decoration-break:clone;-webkit-box-decoration-break:clone;text-shadow:none}
+html.xm-tree .rec-s small{color:#fff}
+html.xm-tree .rec-s em{background:rgba(22,10,34,.82)}
+@media (max-width:620px){html.xm-tree .rec-s::after{font-size:28px;left:calc(86% - 15px);margin-top:calc(22% + 14% - 16px)}}
+.xm-wrap-to{font:500 15px var(--v2sans);color:#cfc3e6;margin:12px 0 0}
+a.xm-go{display:flex;align-items:center;justify-content:center;gap:8px;min-height:52px;margin:0 14px 14px;border-radius:12px;background:#ff2a4b;color:#fff;font:700 18px var(--v2sans);text-decoration:none}
+html.newyear .ny-chip{display:inline-flex;align-items:center;gap:6px;justify-self:start;font-family:var(--f-mono);font-size:15px;letter-spacing:.08em;text-transform:uppercase;color:#1a0b2e;background:linear-gradient(90deg,#f3d98b,#e6e6f0,#c9a7ff);padding:6px 14px;border-radius:999px;margin-bottom:6px}
+html.newyear #nySky{display:block;position:fixed;inset:0;width:100%;height:100%;z-index:1;pointer-events:none}
+html.newyear main{position:relative;z-index:2}
+html.newyear .ny-card{display:block;margin:20px 0 8px;text-align:center;border-radius:18px;padding:22px 18px;border:1px solid rgba(243,217,139,.55);background:linear-gradient(165deg,rgba(243,217,139,.14),rgba(26,17,41,.92) 50%,rgba(201,167,255,.14))}
+.ny-big{margin:0 0 6px;font-family:var(--hfont);font-weight:var(--hweight);font-size:clamp(28px,5vw,40px);line-height:1.15;color:#f3d98b}
+.xm-count{display:inline-block;margin:0 0 10px;padding:8px 18px;border-radius:999px;background:linear-gradient(90deg,#ff4d5e,#e8c46a,#3ddc84);color:#1a0b2e;font:700 18px var(--v2sans)}
+@media (max-width:700px){.xm-stage{grid-template-columns:1fr}.xm-treebox{max-width:290px}.xm-djsanta{left:-3%;width:34%}.xm-snow{right:-4%;width:31%}.xm-bubble{left:0;top:-24%}.xm-res{min-height:0}.xm-pl a{flex:1 1 100%}}
+@media (prefers-reduced-motion:reduce){html.xm-santa #xmSleigh{display:none}}
+</style>
+</head>
+<body>
+<canvas id="xmasSnow" aria-hidden="true"></canvas><svg id="xmSleigh" viewBox="0 0 220 70" aria-hidden="true"><g fill="none" stroke="#f3d98b" stroke-width="1.5"><path d="M58 40 C80 34 100 34 120 38"/></g><g fill="#e9dcc4"><path d="M6 40c4-8 14-10 22-6l8-10 3 2-6 10c4 2 6 6 5 10l-6 2-3-4-14 1-3 5-5-1 2-6c-3-1-4-2-3-3z"/><path d="M30 24l-2-8m6 7l2-8" stroke="#e9dcc4" stroke-width="2"/></g><circle cx="35" cy="28" r="2.4" fill="#ff4d5e"/><path d="M118 34h62c8 0 14 6 14 14H128c-6 0-10-4-10-10z" fill="#c8243a"/><path d="M116 50h86c6 0 10-3 12-8" stroke="#f3d98b" stroke-width="3" fill="none"/><circle cx="152" cy="24" r="9" fill="#ffe0c8"/><path d="M142 24c2 9 18 9 20 0-4 4-16 4-20 0z" fill="#fff"/><path d="M143 20c2-10 16-12 20-2z" fill="#c8243a"/><circle cx="165" cy="16" r="3" fill="#fff"/><path d="M140 22a12 12 0 0 1 24 0" stroke="#2a1640" stroke-width="2.5" fill="none"/><rect x="137" y="20" width="5" height="8" rx="2" fill="#2a1640"/><rect x="162" y="20" width="5" height="8" rx="2" fill="#2a1640"/><path d="M168 30h14v10h-14z" fill="#3ddc84"/><path d="M175 30v10" stroke="#f3d98b" stroke-width="2"/></svg><svg id="xmasLights" aria-hidden="true" preserveAspectRatio="none"></svg>
+<main>
+  <div class="top"><a class="back" href="index.html#spin">← Back to DJ Spin That</a><a class="logo" href="index.html#spin">DJ <b>SPIN</b> THAT</a></div>
+  <div class="off"><h1>🎄 The tree is packed away</h1><p>It comes back every December. See you then, ARMY 💜</p><p><a class="back" href="index.html#spin">← Back to DJ Spin That</a></p></div>
+      <div class="xm-card" id="christmas" aria-labelledby="xmH">
+        <p class="xm-count" id="xmCount"></p>
+        <p class="h2-kick">🎄 Holiday booth · BTS Christmas songs</p>
+        <h3 class="xm-h" id="xmH">Tap an ornament. Hear a BTS Christmas song.</h3>
+        <p class="xm-sub" id="xmSub">Every member has a spot on the tree. The star on top is all seven.</p>
+        <div class="xm-stage">
+          <div class="xm-treebox" id="xmTree">
+            <svg class="xm-tr" viewBox="0 0 300 400" aria-hidden="true">
+              <rect x="134" y="330" width="32" height="40" rx="4" fill="#6b4226"/>
+              <path d="M150 40 L232 150 L200 150 L262 250 L222 250 L284 342 L16 342 L78 250 L38 250 L100 150 L68 150 Z" fill="#1f7a4a"/>
+              <path d="M150 40 L232 150 L200 150 L262 250 L222 250 L284 342 L150 342 Z" fill="#17663c"/>
+              <g fill="none" stroke="#f3d98b" stroke-width="3" stroke-linecap="round" opacity=".85"><path d="M104 138 Q150 162 214 132"/><path d="M70 238 Q150 270 238 230"/><path d="M48 326 Q150 352 262 320"/></g>
+              <g class="xm-twinkle">
+                <circle cx="120" cy="120" r="3.5" fill="#ff8fc8"/><circle cx="186" cy="118" r="3.5" fill="#fff6c8"/><circle cx="96" cy="212" r="3.5" fill="#9fe8ff"/><circle cx="206" cy="210" r="3.5" fill="#ff8fc8"/><circle cx="150" cy="300" r="3.5" fill="#fff6c8"/><circle cx="76" cy="306" r="3.5" fill="#9fe8ff"/><circle cx="232" cy="300" r="3.5" fill="#fff6c8"/>
+              </g>
+              <g id="xmGifts"></g>
+            </svg>
+            <button type="button" class="xm-djsanta" data-orn="santa" aria-pressed="false" aria-label="DJ Santa: BTS sing Santa Claus Is Comin' to Town"><span class="xm-bubble">Ho ho ho! Tap me</span>
+              <svg viewBox="0 0 120 150"><path d="M20 150c0-40 14-66 40-66s40 26 40 66z" fill="#c8243a"/><rect x="20" y="118" width="80" height="10" fill="#2a1640"/><rect x="54" y="116" width="12" height="14" rx="2" fill="#f3d98b"/><path d="M20 150h80v-8H20z" fill="#fff"/><circle cx="60" cy="58" r="24" fill="#ffe0c8"/><path d="M36 60c2 34 46 34 48 0-6 10-42 10-48 0z" fill="#fff"/><path d="M48 70q12 6 24 0" stroke="#fff" stroke-width="6" fill="none"/><circle cx="52" cy="54" r="2.6" fill="#2a1640"/><circle cx="68" cy="54" r="2.6" fill="#2a1640"/><circle cx="60" cy="62" r="3.4" fill="#ff8f8f"/><path d="M34 46c4-26 40-34 56-8l10-12 4 10-6 4c-14-12-46-10-64 6z" fill="#c8243a"/><path d="M33 48c8-8 46-8 54 0v6c-8-6-46-6-54 0z" fill="#fff"/><circle cx="105" cy="26" r="7" fill="#fff"/><path d="M30 58a30 30 0 0 1 60 0" stroke="#2a1640" stroke-width="5" fill="none"/><rect x="24" y="52" width="10" height="18" rx="4" fill="#b48cff"/><rect x="86" y="52" width="10" height="18" rx="4" fill="#b48cff"/></svg>
+            </button>
+<button type="button" class="xm-snow" data-orn="snow" aria-pressed="false" aria-label="DJ Snowman: Dynamite Holiday Remix"><svg viewBox="0 0 120 170" aria-hidden="true"><circle cx="60" cy="132" r="34" fill="#f4f8ff"/><circle cx="60" cy="82" r="26" fill="#fbfdff"/><circle cx="60" cy="40" r="22" fill="#fff"/><path d="M34 82 L8 66 M86 82 L112 66" stroke="#6b4226" stroke-width="4" stroke-linecap="round"/><path d="M10 68l-6-6M110 68l6-6" stroke="#6b4226" stroke-width="3" stroke-linecap="round"/><path d="M36 30c0-20 48-20 48 0v4H36z" fill="#1a1422"/><rect x="34" y="30" width="52" height="8" rx="4" fill="#2c2433"/><path d="M38 40a22 22 0 0 1 44 0" stroke="#b48cff" stroke-width="5" fill="none"/><rect x="31" y="36" width="9" height="16" rx="4" fill="#b48cff"/><rect x="80" y="36" width="9" height="16" rx="4" fill="#b48cff"/><circle cx="52" cy="40" r="2.8" fill="#1a1422"/><circle cx="68" cy="40" r="2.8" fill="#1a1422"/><path d="M60 45 L76 48 L60 50 z" fill="#ff8a1f"/><path d="M52 53q8 5 16 0" stroke="#1a1422" stroke-width="2.4" fill="none" stroke-linecap="round"/><path d="M38 62q22 10 44 0v8q-22 10-44 0z" fill="#ff2a4b"/><path d="M72 66l6 24h-9l-3-22z" fill="#ff2a4b"/><circle cx="60" cy="80" r="3" fill="#1a1422"/><circle cx="60" cy="92" r="3" fill="#1a1422"/><circle cx="60" cy="122" r="3.4" fill="#1a1422"/><circle cx="60" cy="136" r="3.4" fill="#1a1422"/></svg><span class="tag">▶ Dynamite</span></button>
+          </div>
+          <div class="xm-res" id="xmRes" aria-live="polite"></div>
+        </div>
+        <div class="xm-pl" id="xmPl"></div>
+        <details class="xm-all"><summary id="xmAllSum">All BTS Christmas songs</summary><ul class="xm-songs" id="xmAll"></ul></details>
+      </div>
+  <footer>Fan-made by <a href="index.html#spin">djspinthat.net</a> · not affiliated with BTS, BIGHIT MUSIC or HYBE</footer>
+</main>
+<script>
+{
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+function track(path,title){try{if(window.goatcounter&&window.goatcounter.count)window.goatcounter.count({path:String(path).slice(0,200),title:title||String(path),event:true})}catch(e){}}
+function newYear(){document.documentElement.classList.add("xm-off")}
+/* ---------- Holiday layers on top of snow + lights. Day of December decides what shows:
+   Dec 7+ tree card (BTS Christmas songs + playlist), Dec 14+ DJ Santa + sleigh, Dec 24–25 Christmas, Dec 26–31 tree stays, Santa goes home ---------- */
+/* Paste the playlist links here once they're made. Empty = a "coming soon" note shows instead of the button. */
+const XM_PLAYLISTS={yt:"",sp:"",am:""};
+const XM_SONGS=[
+ {t:"Dynamite (Holiday Remix)",who:"OT7",yr:2020,yt:"BTS Dynamite Holiday Remix official audio",st:1},
+ {t:"Butter (Holiday Remix)",who:"OT7",yr:2021,yt:"BTS Butter Holiday Remix official audio",st:1},
+ {t:"Christmas Day",who:"Jimin & Jung Kook",yr:2013,yt:"BTS Jimin Jung Kook Christmas Day 2013",st:0,note:"Their Korean take on “Mistletoe”"},
+ {t:"Christmas Love",who:"Jimin",yr:2020,yt:"Jimin Christmas Love BANGTANTV",st:1,note:"Made with RM and Slow Rabbit"},
+ {t:"Snow Flower",who:"V",yr:2020,yt:"V Snow Flower feat Peakboy BANGTANTV",st:1,note:"feat. Peakboy"},
+ {t:"Christmas Tree",who:"V",yr:2021,yt:"V Christmas Tree Our Beloved Summer OST official",st:1,note:"Our Beloved Summer OST"},
+ {t:"It's Beginning to Look a Lot Like Christmas",who:"V",yr:2022,yt:"V It's Beginning to Look a Lot Like Christmas BANGTANTV",st:0,note:"Cover"},
+ {t:"White Christmas",who:"V",yr:2024,yt:"Bing Crosby V White Christmas official",st:1,note:"Duet with Bing Crosby"},
+ {t:"The Christmas Song",who:"Jung Kook",yr:2025,yt:"Jung Kook The Christmas Song cover BANGTANTV",st:0,note:"Cover"}];
+const XM_PERF=[{t:"Santa Claus Is Comin' to Town",who:"BTS",yr:2020,yt:"BTS Santa Claus Is Coming To Town Disney Holiday Singalong",perf:1,note:"TV performance · The Disney Holiday Singalong"}];
+const OT7_HOL=["Dynamite (Holiday Remix)","Butter (Holiday Remix)"];
+const XM_ORNS=[
+ {id:"ot7",star:1,name:"OT7",emo:"⭐",x:50,y:9,songs:OT7_HOL,why:"All seven together: the two Holiday Remixes."},
+ {id:"rm",name:"RM",emo:"🐨",x:50,y:30,c:"#ff4d5e",songs:["Christmas Love",...OT7_HOL],why:"RM helped make Jimin's Christmas Love, plus the OT7 Holiday Remixes."},
+ {id:"jin",name:"Jin",emo:"🐹",x:37,y:45,c:"#e8c46a",songs:OT7_HOL,why:"No solo Christmas song yet, so here are the OT7 Holiday Remixes."},
+ {id:"suga",name:"SUGA",emo:"🐈‍⬛",x:63,y:45,c:"#3ddc84",songs:OT7_HOL,why:"No solo Christmas song yet, so here are the OT7 Holiday Remixes. (He was a snowman once, though ⛄)"},
+ {id:"jhope",name:"j-hope",emo:"🐿️",x:27,y:63,c:"#b48cff",songs:OT7_HOL,why:"No solo Christmas song yet, so here are the OT7 Holiday Remixes."},
+ {id:"jimin",name:"Jimin",emo:"🐥",x:50,y:58,c:"#ff8fc8",songs:["Christmas Love","Christmas Day"],why:"His own Christmas song, and his 2013 duet with Jung Kook."},
+ {id:"v",name:"V",emo:"🧸",x:73,y:63,c:"#9fd3ff",songs:["Snow Flower","Christmas Tree","It's Beginning to Look a Lot Like Christmas","White Christmas"],why:"Four of them! V makes a Christmas song almost every year."},
+ {id:"santa",hide:1,name:"DJ Santa",emo:"🎅",songs:["Santa Claus Is Comin' to Town"],why:"BTS sang it around a Christmas tree on The Disney Holiday Singalong (2020). Listen for RM's Santa voice: “Ho ho ho!” (SUGA was recovering from shoulder surgery, so it's six of them.)"},
+ {id:"snow",hide:1,name:"DJ Snowman",emo:"⛄",songs:["Dynamite (Holiday Remix)"],why:"SUGA was a snowman once ⛄ Spin the Dynamite Holiday Remix!"},
+ {id:"jk",name:"Jung Kook",emo:"🐰",x:50,y:76,c:"#e6e6f0",songs:["The Christmas Song","Christmas Day"],why:"His Christmas cover, and his 2013 duet with Jimin."}];
+function xmLinks(s){const q=encodeURIComponent,full=`${s.who==="OT7"?"BTS":s.who} ${s.t}`;
+  let h=`<a class="yt" href="https://www.youtube.com/results?search_query=${q(s.yt)}" target="_blank" rel="noopener">▶ YouTube</a>`;
+  if(s.perf)return `<div class="xm-links">${h}</div>`;if(s.st)h+=`<a href="https://open.spotify.com/search/${q(full)}" target="_blank" rel="noopener">Spotify</a><a href="https://music.apple.com/us/search?term=${q(full)}" target="_blank" rel="noopener">Apple Music</a>`;
+  else h+=`<a href="https://soundcloud.com/search?q=${q(full)}" target="_blank" rel="noopener">SoundCloud</a>`;
+  return `<div class="xm-links">${h}</div>`}
+function xmSongLi(s){return `<li class="xm-song"><span class="t">${esc(s.t)}</span><span class="m">${esc(s.who)} · ${s.yr}${s.note?" · "+esc(s.note):""}${s.st||s.perf?"":` · <em>only on YouTube &amp; SoundCloud</em>`}</span>${xmLinks(s)}</li>`}
+function holidayLayers(day){const H=document.documentElement;if(day<7)return;
+  const xmas=day===24||day===25,santa=day>=14&&day<=25,after=day>=26;
+  H.classList.add("xm-tree");if(santa)H.classList.add("xm-santa");if(xmas)H.classList.add("xm-xmas");
+  const chip=document.getElementById("xmChip"),sleeps=25-day;
+  const cnt=document.getElementById("xmCount");
+  const ctext=day===24?"🎅 It's Christmas Eve!":day===25?"🎄 Merry Christmas, ARMY 💜":after?"🎄 Happy holidays, ARMY":`${santa?"🎅":"🎄"} ${sleeps} sleeps till Christmas`;
+  if(chip)chip.textContent=day===24?"🎅 It's Christmas Eve!":day===25?"🎄 Merry Christmas, ARMY 💜":after?"🎄 Happy holidays, ARMY":`${santa?"🎅":"🎄"} ${sleeps} sleeps till Christmas`;
+  if(cnt)cnt.textContent=ctext;
+  if(xmas){const h=document.getElementById("xmH");if(h)h.textContent=day===25?"Merry Christmas, ARMY! Tap an ornament.":"It's Christmas Eve! Tap an ornament."}
+  /* presents pile up as Christmas gets closer */
+  const n=xmas||after?9:Math.min(7,Math.max(1,Math.ceil((day-6)/2.5))),G=document.getElementById("xmGifts"),gc=["#ff4d5e","#b48cff","#3ddc84","#e8c46a","#9fd3ff","#ff8fc8"];
+  let g="";for(let i=0;i<n;i++){const w=30+(i*7%14),hh=24+(i*5%12),x=[118,166,82,206,140,48,240,100,188][i],y=372-hh-(i>=6?14:0);const c=gc[i%gc.length];
+    g+=`<rect x="${x}" y="${y}" width="${w}" height="${hh}" rx="3" fill="${c}"/><rect x="${x+w/2-3}" y="${y}" width="6" height="${hh}" fill="#fff" opacity=".85"/><path d="M${x+w/2} ${y} q-8 -10 -12 -2 q4 4 12 2 q8 -10 12 -2 q-4 4 -12 2" fill="#fff"/>`}
+  if(G)G.innerHTML=g;
+  const T=document.getElementById("xmTree"),R=document.getElementById("xmRes");if(!T||!R)return;
+  const starSvg=`<svg viewBox="0 0 64 64"><path d="M32 3l8.6 18.6 20.4 2.3-15.1 13.8 4.1 20.1L32 47.6 14 57.8l4.1-20.1L3 23.9l20.4-2.3z" fill="#ffd966" stroke="#fff3c4" stroke-width="2"/></svg>`;
+  T.insertAdjacentHTML("beforeend",XM_ORNS.filter(o=>!o.hide).map(o=>`<button type="button" class="xm-orn${o.star?" star":""}" data-orn="${o.id}" aria-pressed="false" aria-label="${esc(o.name)}: their Christmas songs" style="left:${o.x}%;top:${o.y}%;--oc:${o.c||"#ffd966"}">${o.star?starSvg+"<b>OT7</b>":o.emo}</button>`).join(""));
+  const byT=Object.fromEntries([...XM_SONGS,...XM_PERF].map(s=>[s.t,s]));
+  const intro=()=>{const only=XM_SONGS.filter(s=>!s.st).length;R.innerHTML=`<h4>${XM_SONGS.length} BTS Christmas songs</h4><p class="xm-why">From 2013 to 2025, all in one place. ${only} of them are only on YouTube and SoundCloud, so the <b>YouTube playlist</b> is the one with every song.</p><p class="xm-why">Tap a member's ornament to hear theirs. 👆</p>`};
+  intro();
+  T.addEventListener("click",e=>{const b=e.target.closest(".xm-orn,.xm-snow,.xm-djsanta");if(!b)return;const was=b.getAttribute("aria-pressed")==="true";
+    T.querySelectorAll(".xm-orn,.xm-snow,.xm-djsanta").forEach(x=>x.setAttribute("aria-pressed","false"));if(was){intro();return}
+    b.setAttribute("aria-pressed","true");const o=XM_ORNS.find(x=>x.id===b.dataset.orn);
+    R.innerHTML=`<h4>${o.star?"⭐":o.emo} ${esc(o.name)}</h4><p class="xm-why">${esc(o.why)}</p><ul class="xm-songs">${o.songs.map(t=>xmSongLi(byT[t])).join("")}</ul>`;
+    if(innerWidth<=700)R.scrollIntoView({behavior:"smooth",block:"nearest"});try{track("holiday/ornament/"+o.id)}catch(_){}});
+  const P=document.getElementById("xmPl"),L=XM_PLAYLISTS;
+  P.innerHTML=(L.yt?`<a class="yt" href="${esc(L.yt)}" target="_blank" rel="noopener">▶ YouTube playlist <small>· all ${XM_SONGS.length} songs</small></a>`:"")+(L.sp?`<a href="${esc(L.sp)}" target="_blank" rel="noopener">Spotify playlist</a>`:"")+(L.am?`<a href="${esc(L.am)}" target="_blank" rel="noopener">Apple Music playlist</a>`:"")
+    +(!L.yt&&!L.sp&&!L.am?`<p class="xm-wait">🎁 Playlist buttons for YouTube, Spotify and Apple Music go here once the playlists are made.</p>`:"");
+  document.getElementById("xmAllSum").textContent=`All ${XM_SONGS.length} songs, with where to play each one`;
+  document.getElementById("xmAll").innerHTML=XM_SONGS.map(xmSongLi).join("");
+  if(/^#(christmas|playlist|christmas-playlist)$/.test(location.hash))setTimeout(()=>{const c=document.getElementById("christmas");if(c)c.scrollIntoView({behavior:"smooth",block:"start"})},500);
+}
+
+(function(){const HOLIDAY_AUTO=true;const sp=new URLSearchParams(location.search),q=sp.get("holiday");
+  /* ?holDate=2026-12-24 pretends it's that day, to preview each layer */
+  let hd=(location.href.match(/holDate=(\d{4}-\d{2}-\d{2})/)||[])[1];if(!hd)try{hd=(sessionStorage.getItem("holDate")||"").match(/^\d{4}-\d{2}-\d{2}$/)?sessionStorage.getItem("holDate"):undefined}catch(_){}const fake=hd?new Date(hd+"T12:00:00"):null;
+  const now=fake||new Date(),m=now.getMonth(),dd=now.getDate();const inSeason=HOLIDAY_AUTO&&(m===11||(m===10&&dd>=30));
+  if(HOLIDAY_AUTO&&q!=="0"&&m===0&&dd<=7){newYear(now);return}
+  if(!(q==="1"||inSeason)||q==="0")return;
+  document.documentElement.classList.add("holiday");
+  try{holidayLayers(m===11?dd:0)}catch(e){console.warn(e)}
+  const L=document.getElementById("xmasLights"),cols=["#ff4d5e","#3ddc84","#e8c46a","#b48cff","#ff8fc8"];
+  /* hang the garland from the bottom edge of whichever header is showing (phone top bar or the tab bar) */
+  function hang(){const hs=[document.getElementById("v2head"),document.getElementById("tabbar")].filter(e=>e&&e.offsetHeight&&getComputedStyle(e).position!=="static"&&e.getBoundingClientRect().top<40);
+    const bottom=hs.length?Math.max(...hs.map(e=>e.getBoundingClientRect().bottom)):0;document.documentElement.style.setProperty("--lightsTop",Math.max(0,Math.round(bottom)-2)+"px")}
+  function lights(){hang();const w=innerWidth,n=Math.max(8,Math.round(w/44));L.setAttribute("viewBox",`0 0 ${w} 46`);
+    let d=`M0 8`;for(let i=0;i<n;i++){const x0=i*w/n,x1=(i+1)*w/n;d+=` Q ${(x0+x1)/2} 30 ${x1} 8`}
+    let h=`<path d="${d}" stroke="#2c5d3c" stroke-width="2.5" fill="none"/>`;
+    for(let i=0;i<n;i++){const x=(i+.5)*w/n,y=20,c=cols[i%5];h+=`<g class="bulb" style="color:${c};animation-delay:${(i%7)*.26}s"><rect x="${x-3}" y="${y-5}" width="6" height="5" rx="1" fill="#3b3b44"/><ellipse cx="${x}" cy="${y+6}" rx="5.5" ry="7.5" fill="${c}"/></g>`}
+    L.innerHTML=h}
+  lights();addEventListener("resize",lights);addEventListener("scroll",hang,{passive:true});setTimeout(hang,600);
+  const cv=document.getElementById("xmasSnow"),ctx=cv.getContext("2d");const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
+  let W,H,flakes=[];function size(){const r=Math.min(devicePixelRatio||1,2);W=innerWidth;H=innerHeight;cv.width=W*r;cv.height=H*r;ctx.setTransform(r,0,0,r,0,0);
+    const n=Math.round(Math.min(110,W*H/9000));flakes=Array.from({length:n},()=>({x:Math.random()*W,y:Math.random()*H,r:.8+Math.random()*2.6,s:18+Math.random()*48,w:Math.random()*6.28,a:.25+Math.random()*.55}))}
+  size();addEventListener("resize",size);
+  let last=performance.now();function draw(t){const dt=Math.min(.05,(t-last)/1000);last=t;ctx.clearRect(0,0,W,H);
+    for(const f of flakes){if(!reduce){f.y+=f.s*dt;f.x+=Math.sin(t/1300+f.w)*.25;if(f.y>H+6){f.y=-6;f.x=Math.random()*W}}ctx.globalAlpha=f.a;ctx.fillStyle="#fff";ctx.beginPath();ctx.arc(f.x,f.y,f.r,0,7);ctx.fill()}
+    ctx.globalAlpha=1;if(!reduce&&!document.hidden)requestAnimationFrame(draw)}
+  requestAnimationFrame(draw);document.addEventListener("visibilitychange",()=>{if(!document.hidden&&!reduce){last=performance.now();requestAnimationFrame(draw)}});
+})();
+
+
+/* the tree only stands Dec 7–31 */
+if(!document.documentElement.classList.contains("xm-tree"))document.documentElement.classList.add("xm-off");
+}
+</script>
+</body>
+</html>
