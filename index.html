@@ -24,6 +24,31 @@
 <script data-goatcounter="https://djspinthat.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 <style>*,*::before,*::after{box-sizing:border-box}:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}img{max-width:100%}[hidden]{display:none!important}/* iPhone: no double-tap zoom on taps (pinch zoom still works) */
 button,a,summary,label,select,input,textarea,[role=button],.dk-pad,.h2-pad{touch-action:manipulation}
+
+/* Lyrics: doolset featured link + thank-you card (Dec 2026) */
+.lyr-feat{display:flex;align-items:center;gap:14px;padding:14px 16px;min-height:64px;border-radius:16px;text-decoration:none;color:#fff;background:linear-gradient(90deg,rgba(255,77,109,.22),rgba(199,125,255,.22));border:2px solid var(--gold);margin-bottom:6px}
+.lyr-feat>span:first-child{font-size:28px;line-height:1}
+.lyr-feat>span:nth-child(2){display:grid;gap:2px;flex:1}
+.lyr-feat b{font-size:19px;font-weight:700}
+.lyr-feat small{font-size:15px;color:#e6dcf5}
+.lyr-feat i{font-style:normal;font-size:22px;font-weight:700}
+.lyr-feat.soft{background:rgba(255,255,255,.05);border-color:rgba(255,255,255,.3)}
+.lyr-feat:focus-visible,.ty-btns a:focus-visible{outline:3px solid #fff;outline-offset:3px}
+section.thanks{grid-column:1/-1}
+.ty-sleeve{display:grid;grid-template-columns:auto 1fr;gap:20px;align-items:start}
+.ty-rec{width:96px;height:96px;border-radius:50%;background:repeating-radial-gradient(circle,#111 0 3px,#222 3px 5px);display:grid;place-items:center;box-shadow:0 0 0 3px var(--gold)}
+.ty-rec span{width:42px;height:42px;border-radius:50%;background:var(--gold);display:grid;place-items:center;font-size:22px}
+.ty-k{margin:0 0 6px;font:500 14px var(--v2mono,monospace);letter-spacing:.1em;text-transform:uppercase;color:color-mix(in srgb,var(--gold) 70%,#b3a6cc)}
+#thanks h2{margin:0;font-family:var(--hfont);font-size:clamp(24px,4.5vw,32px);line-height:1.15;color:#fff}
+#thanks h2 span{color:var(--gold)}
+.ty-p{font-size:18px;line-height:1.55;margin:12px 0 0;color:#f1eaf9}
+.ty-btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.ty-btns a{display:inline-flex;align-items:center;min-height:50px;padding:10px 18px;border-radius:14px;font-size:17px;font-weight:700;text-decoration:none}
+.ty-go{background:linear-gradient(90deg,#ff4d6d,#ff5cb4);color:#fff}
+.ty-gh{border:2px solid rgba(255,255,255,.35);color:#fff}
+.ty-small{font-size:16px;line-height:1.5;color:#d9cfe6;margin:14px 0 0}
+.ty-small a{color:#fff;text-underline-offset:3px}
+@media (max-width:560px){.ty-sleeve{grid-template-columns:1fr}.ty-rec{width:72px;height:72px}.ty-btns a{flex:1 1 100%;justify-content:center}}
 </style>
 <title>DJ Spin That · BTS ARIRANG Tour Surprise Songs, Every Night</title>
 <meta name="claude:viewport-fit-sides" content="cover">
@@ -1995,6 +2020,22 @@ html[data-bday] .v2xf{background:linear-gradient(90deg,#ff2a4b,var(--bd) 50%,#a8
       </div>
       </details>
     </section>
+    <section class="station thanks" id="thanks" aria-labelledby="thanksH">
+      <div class="ty-sleeve">
+        <div class="ty-rec" aria-hidden="true"><span>📖</span></div>
+        <div class="ty-body">
+          <p class="ty-k">Liner notes · Thank you</p>
+          <h2 id="thanksH">The lyrics we read: <span>doolset lyrics</span></h2>
+          <p class="ty-p">When DJ Spin That points you to a song's English lyrics, it usually goes to <b>doolset lyrics</b>, a fan translator who has carefully translated almost every BTS song, with notes on the wordplay, history and Korean you'd miss otherwise. Thank you, doolset 💜</p>
+          <div class="ty-btns">
+            <a class="ty-go" href="https://doolsetbangtan.wordpress.com/" target="_blank" rel="noopener" data-lang="fan-doolset-home">Visit doolset lyrics ↗</a>
+            <a class="ty-gh" href="https://doolsetbangtan.wordpress.com/arirang/" target="_blank" rel="noopener" data-lang="fan-doolset-arirang">ARIRANG album lyrics ↗</a>
+          </div>
+          <p class="ty-small">Please read the translations on doolset's own pages, and don't copy or screenshot them. If you make something with them (a lyric video, art, a post), link straight to the song's doolset page.</p>
+          <p class="ty-small">Also loved by ARMY: <a href="https://doyoubangtan.wordpress.com/" target="_blank" rel="noopener">do you, bangtan</a> · <a href="https://btstranslation7.wordpress.com/" target="_blank" rel="noopener">BTS Translation 7</a> · <a href="https://www.btslyrictranslations.com/" target="_blank" rel="noopener">BTS Lyric Translations</a> · <a href="https://www.bangtansubs.com/" target="_blank" rel="noopener">Bangtansubs</a></p>
+        </div>
+      </div>
+    </section>
     <section class="station units" id="units">
       <h2><small>Station 8 · Subunits</small>Subunit songs played on the tour</h2>
       <p class="help">Rap line is RM, SUGA and j-hope. Vocal line is Jin, Jimin, V and Jung Kook. Duos & trios are the smaller pairings, like Jimin &amp; V on Friends. Here's every subunit song BTS has pulled out so far, and the ones still waiting.</p>
@@ -2386,6 +2427,7 @@ html[data-bday] .v2xf{background:linear-gradient(90deg,#ff2a4b,var(--bd) 50%,#a8
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
 <script src="share-card.js?v=4"></script>
+<script src="doolset.js?v=1"></script>
 <script>
 /* ---------- Tour data: loaded live from the shared database ("shows" collection) ---------- */
 let SONGS={}, SHOWS=[], UPCOMING=[], ALL=[];
@@ -3419,14 +3461,16 @@ function lyricButtons(t){
   else{L.push(["ko","Korean",`BTS ${t} lyrics`,"original"],["en","English",`BTS ${t} English translation`,"translation"],["ja","Japanese",`BTS ${t} Japanese ver. lyrics`,"Japanese ver. or translation"])}
   const q=encodeURIComponent(t.replace(/\s*\(.*?\)\s*/g," ").trim());
   const FAN=[
-    ["doolset","Doolset Bangtan","translation + notes",`https://doolsetbangtan.wordpress.com/?s=${q}`],
     ["doyoubangtan","do you, bangtan","translation",`https://doyoubangtan.wordpress.com/?s=${q}`],
     ["btstranslation7","BTS Translation 7","translation",`https://btstranslation7.wordpress.com/?s=${q}`],
     ["btslyrictranslations","BTS Lyric Translations","line-by-line + vocab","https://www.btslyrictranslations.com/"],
     ["bangtansubs","Bangtansubs","translation team","https://www.bangtansubs.com/"],
     ["armyproject529","ARMY Project 529","Hangul + romanization guides","https://www.armyproject529.com/bts-lyrics"]];
-  return `<div class="eyebrow" style="color:var(--muted)">Fan translators ARMY trust</div>
-    <div class="lyr-btns">${FAN.map(([k,n,d,u],i)=>`<a class="lyr fan${i===0?" doolset":""}" data-lang="fan-${k}" href="${u}" target="_blank" rel="noopener">${n} <b>${d}</b> ↗</a>`).join("")}</div>
+  const dU=window.DOOLSET&&DOOLSET.url(t);
+  const feat=dU?`<a class="lyr-feat" data-lang="fan-doolset" href="${dU}" target="_blank" rel="noopener"><span aria-hidden="true">📖</span><span><b>Read the English lyrics</b><small>on doolset lyrics · translation + translator's notes</small></span><i aria-hidden="true">↗</i></a>`
+    :`<a class="lyr-feat soft" data-lang="fan-doolset" href="${window.DOOLSET?DOOLSET.find(t):"https://doolsetbangtan.wordpress.com/"}" target="_blank" rel="noopener"><span aria-hidden="true">📖</span><span><b>Look for it on doolset lyrics</b><small>no direct page for this song yet</small></span><i aria-hidden="true">↗</i></a>`;
+  return `${feat}<div class="eyebrow" style="color:var(--muted)">More fan translators ARMY trust</div>
+    <div class="lyr-btns">${FAN.map(([k,n,d,u],i)=>`<a class="lyr fan" data-lang="fan-${k}" href="${u}" target="_blank" rel="noopener">${n} <b>${d}</b> ↗</a>`).join("")}</div>
     <div class="eyebrow" style="color:var(--muted);margin-top:6px">On Genius</div>
     <div class="lyr-btns">${L.map(([code,name,q2,kind])=>`<a class="lyr" data-lang="${code}" href="${genius(q2)}" target="_blank" rel="noopener">${name} <b>${kind}</b> ↗</a>`).join("")}</div>`;
 }
@@ -3437,7 +3481,7 @@ function renderVault(t){
   box.innerHTML=`<div class="reveal" style="display:grid;gap:16px">
     <div><p class="v-sub">${esc([m[0],m[1],m[2],lang+" original"].filter(Boolean).join(" · "))}</p><p class="v-title">${esc(t)}</p></div>
     <div style="display:grid;gap:8px"><div class="eyebrow" style="color:var(--muted)">Read the lyrics</div>${lyricButtons(t)}
-      <p class="v-note">Doolset Bangtan, do you, bangtan and BTS Translation 7 open a search for this song. BTS Lyric Translations, Bangtansubs and ARMY Project 529 open their main pages. Spotify and Apple Music also show licensed lyrics in their apps.</p>${svcButtons(t)}</div>
+      <p class="v-note">The big button opens doolset's page for this song. Please read it there and don't copy or screenshot the lyrics (that's doolset's one ask). do you, bangtan and BTS Translation 7 open a search for this song. BTS Lyric Translations, Bangtansubs and ARMY Project 529 open their main pages. Spotify and Apple Music also show licensed lyrics in their apps.</p>${svcButtons(t)}</div>
     <div style="display:grid;gap:10px"><div class="eyebrow" style="color:var(--muted)">Where it was played and why</div>
       <div class="v-plays">${plays.map(p=>{
         const note=p.notes&&p.notes[t];

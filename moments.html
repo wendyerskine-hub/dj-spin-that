@@ -244,6 +244,17 @@ details.bmore .ch{padding-left:0;padding-right:0}
 .sugrow .lnk{color:#8a5b00}.page .newtag{margin-left:8px;vertical-align:middle}
 #page :focus-visible{outline:3px solid var(--vio);outline-offset:3px}
 @media (prefers-reduced-motion:reduce){.page{animation:none!important}}
+
+/* doolset lyric links (Dec 2026) */
+.songs a.sn{display:inline-grid;background:#fff3a8;padding:6px 14px 8px;font:400 24px var(--note);color:inherit;text-decoration:none;box-shadow:0 2px 4px rgba(0,0,0,.15);transform:rotate(-1.5deg);min-height:48px}
+.songs a.sn:nth-of-type(2){transform:rotate(1.5deg);background:#ffd7e6}
+.songs a.sn em{font:700 15px var(--sans);font-style:normal;color:#7a2a8a;text-decoration:underline;text-underline-offset:3px}
+.songs a.sn:focus-visible,.lyrl:focus-visible{outline:3px solid var(--vio);outline-offset:3px}
+.lyrnote{flex-basis:100%;margin:6px 0 0;font:400 20px var(--note);color:var(--pen2)}
+.lyrnote a{color:inherit}
+.lyrrow{margin:12px 0 0;display:grid;gap:2px}
+.lyrl{display:inline-flex;align-items:center;min-height:48px;padding:8px 16px;border-radius:12px;background:#fff3a8;color:#3b1f4a;font:700 17px var(--sans);text-decoration:none;box-shadow:0 2px 4px rgba(0,0,0,.15);justify-self:start}
+.lyrrow small{font:400 19px var(--note);color:var(--pen2)}
 </style>
 </head>
 <body>
@@ -337,6 +348,7 @@ details.bmore .ch{padding-left:0;padding-right:0}
 </main>
 <footer>Fan-made · not affiliated with BTS, HYBE or BIGHIT MUSIC. Clips belong to the fans who filmed them: we only link to their posts.</footer>
 
+<script src="doolset.js?v=1"></script>
 <script>
 (()=>{
 const $=s=>document.querySelector(s);
@@ -349,6 +361,9 @@ const tr=p=>{try{if(window.goatcounter&&window.goatcounter.count)window.goatcoun
 const ACT=[["Act 1","한","Act 1 · BTS","Han · deep emotion","#e8404f","c1"],["Act 2","흥","Act 2 · KOREA","Heung · joy","#e2468f","c2"],["Encore","사랑","Act 3 · ARIRANG","Love · where the two meet","#8b5fe0","c3"],["Anytime","✦","All night","Can happen anytime","#b54fcf","c4"]];
 const REG=[["Asia","r1","#e8404f",["South Korea","Japan","Taiwan","Thailand","Malaysia","Singapore","Indonesia","Hong Kong","Philippines"]],["North America","r2","#e2468f",["USA","Canada","Mexico"]],["Latin America","r3","#c0459e",["Peru","Chile","Argentina","Brazil","Colombia"]],["Europe","r4","#8b5fe0",["Spain","Belgium","UK","Germany","France"]],["Australia","r5","#b54fcf",["Australia"]]];
 const EMO={"opening-film":"🎬","hooligan-outfits":"🕶️","act2-outfits":"👗","act3-outfits":"🧥","run-bts-choreo":"🏃","swim-wave":"🌊","jimin-hip-rolls":"💃","hobi-mic-drop-intro":"🎤","rm-born-in-seoul":"🏙️","ot7-camera-fya":"📸","jk-rm-fya-dance":"🕺","fire-monitor-spin":"🔥","jk-sings-arirang":"🎶","idol-walk":"👑","yoongi-jk-come-over":"🚪","butter-trio":"🧈","dynamite-dance-break":"🧨","who-says-dj-spin-that":"💿","into-the-sun-adlibs":"☀️","fireworks-finale":"🎆","yoongi-mianhae-eomma":"💌","jk-modeo-ttweo":"🙌","army-bomb-ocean":"💜","fan-chants":"📣"};
+const MLYR={"jk-sings-arirang":"Body to Body","into-the-sun-adlibs":"Into the Sun","yoongi-jk-come-over":"Come Over","hobi-mic-drop-intro":"MIC Drop","rm-born-in-seoul":"MIC Drop","jimin-hip-rolls":"2.0","jk-rm-fya-dance":"FYA","ot7-camera-fya":"FYA","fire-monitor-spin":"Fire","idol-walk":"IDOL","run-bts-choreo":"Run BTS","hooligan-outfits":"Hooligan"};
+const DL=window.DOOLSET||{url:()=>null};
+const lyrA=(t,lbl)=>{const u=DL.url(t);return u?`<a class="lyrl" href="${esc(u)}" target="_blank" rel="noopener" data-lyr="${esc(t)}">${lbl} ↗</a>`:""};
 const CC={"South Korea":"KR","Japan":"JP","Taiwan":"TW","Thailand":"TH","Malaysia":"MY","Singapore":"SG","Indonesia":"ID","Hong Kong":"HK","Philippines":"PH","Australia":"AU","USA":"US","Canada":"CA","Mexico":"MX","Peru":"PE","Chile":"CL","Argentina":"AR","Brazil":"BR","Colombia":"CO","Spain":"ES","Belgium":"BE","UK":"GB","Germany":"DE","France":"FR"};
 const flag=c=>CC[c]?[...CC[c]].map(x=>String.fromCodePoint(127397+x.charCodeAt(0))).join(""):"📍";
 const ytId=u=>{const m=String(u).match(/(?:v=|youtu\.be\/|shorts\/)([\w-]{11})/);return m?m[1]:null};
@@ -380,7 +395,7 @@ function showHtml(){const S=SH[cur],lit=TOP.filter(m=>clips(S[0],m.id).length).l
   const rl=REST.filter(m=>clips(S[0],m.id).length).length;
   return `<nav class="tabs" aria-label="Chapters">${ACT.map(a=>TOP.some(m=>m.act===a[0])?`<a href="#c-${a[5]}" data-ch="c-${a[5]}" style="background:${a[4]}"><span aria-hidden="true">${a[1]}</span>${a[2].split(" · ")[0]}</a>`:"").join("")}</nav>
   <header class="ph"><h2>${esc(S[1])} · <span style="white-space:nowrap">${esc(S[2])}</span></h2><span class="stamp">${fmtY(S[3])}</span><p class="venue">${esc(S[4])}</p>
-  ${S[5].length?`<div class="songs"><small>Surprise songs</small>${S[5].map(x=>`<span>${esc(x)}</span>`).join("")}</div>`:""}
+  ${S[5].length?`<div class="songs"><small>Surprise songs</small>${S[5].map(x=>{const u=DL.url(x);return u?`<a class="sn" href="${esc(u)}" target="_blank" rel="noopener" data-lyr="${esc(x)}">${esc(x)}<em>📖 lyrics ↗</em></a>`:`<span>${esc(x)}</span>`}).join("")}${S[5].some(x=>DL.url(x))?`<p class="lyrnote">Tap a song to read what they're singing, on <a href="https://doolsetbangtan.wordpress.com/" target="_blank" rel="noopener">doolset lyrics</a> 💜</p>`:""}</div>`:""}
   <div class="bmeter"><span aria-hidden="true">${TOP.map(m=>`<i class="${clips(S[0],m.id).length?"on":""}"></i>`).join("")}</span>${lit} of ${TOP.length} taped in</div></header>
   ${sp.map(x=>onlyBox(S,x)).join("")}
   <div class="sugrow"><span>Something special happen at this show?</span><button type="button" class="lnk" data-suggest="1">✨ Suggest a special moment</button></div>
@@ -395,6 +410,7 @@ function momentHtml(){const m=MOS[mi],a=actOf(m);const have=SH.filter(S=>clips(S
     ${miss.length?`<details class="miss"><summary>Still to find in ${miss.length} show${miss.length>1?"s":""}</summary><div class="bchips">${miss.map(S=>`<button type="button" class="bchip" data-show="${esc(S[0])}">${esc(S[1])} ${esc(S[2])}</button>`).join("")}</div></details>`:""}</section>`}).join("");
   return `<nav class="tabs" aria-label="Regions">${REG.filter(r=>SH.some(S=>regOf(S[6])===r)).map(r=>`<a href="#g-${r[1]}" data-ch="g-${r[1]}" style="background:${r[2]}">${r[0]}</a>`).join("")}</nav>
   <header class="ph" style="--ac:${a[4]}"><p class="bigem" aria-hidden="true">${EMO[m.id]||"✨"}</p><p class="kicker"><span aria-hidden="true">${a[1]}</span> ${a[2]}</p><h2>${esc(m.label)}</h2><p class="venue">${esc([m.song,m.note].filter(Boolean).join(" · "))}</p>
+  ${MLYR[m.id]?`<p class="lyrrow">${lyrA(MLYR[m.id],"📖 What they're singing: "+esc(MLYR[m.id])+" lyrics")}<small>English translation by doolset lyrics</small></p>`:""}
   <div class="bmeter">${have.length} of ${SH.length} shows taped in</div><div class="btns"><button type="button" class="bb go" data-send="${esc(m.id)}">+ Send yours</button></div></header>${secs}`}
 function labels(){
   const L=mode==="show"?SH.length:MOS.length,i=mode==="show"?cur:mi,p=i-1,n=i+1;
@@ -440,6 +456,7 @@ document.addEventListener("click",e=>{
   const ln=e.target.closest("[data-learn]");if(ln){tr("moments/learn-chants");location.href="./#fan-chants";return}
   const t=e.target.closest("[data-ch]");if(t){e.preventDefault();const el=document.getElementById(t.dataset.ch);if(el)el.scrollIntoView({behavior:"smooth",block:"start"});return}
   const ch=e.target.closest("[data-chant]");if(ch){tr("moments/chants/"+ch.dataset.chant);return}
+  const ly=e.target.closest("[data-lyr]");if(ly){tr("moments/lyrics/"+ly.dataset.lyr);return}
   const c=e.target.closest("[data-clip]");if(c){tr("moments/watch/"+c.dataset.clip);return}
   const k=e.target.closest("[data-find]");if(k){tr("moments/find/"+k.dataset.find);return}
   if(e.target.closest("#sSend"))tr("moments/send-fancam");
