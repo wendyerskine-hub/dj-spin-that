@@ -642,13 +642,13 @@ html.xm-tree[data-tab="spin"] .xm-snowgo{display:block;position:fixed;right:max(
 @media (max-width:760px){html.xm-tree[data-tab="spin"] .xm-snowgo{bottom:calc(92px + env(safe-area-inset-bottom,0px));width:76px}.xm-sg-bub{font-size:16px}}
 @media (prefers-reduced-motion:reduce){.xm-snowgo svg,.xm-snowgo .xm-arm-l,.xm-snowgo .xm-arm-r{animation:none}}
 /* holiday: the Dig-the-crate records come wrapped like presents (Dec 7–31, with the tree) */
-html.xm-tree .rec-s.c1{--sl:repeating-linear-gradient(45deg,#c8243a 0 14px,#f4ede4 14px 21px);--rb:#e8c46a}
-html.xm-tree .rec-s.c2{--sl:radial-gradient(circle,#fff 0 3px,transparent 3.6px) 0 0/18px 18px,radial-gradient(circle,#fff 0 2px,transparent 2.6px) 9px 9px/18px 18px,#1f7a4a;--rb:#ff2a4b}
-html.xm-tree .rec-s.c3{--sl:radial-gradient(circle,#f3d98b 0 2.5px,transparent 3px) 0 0/22px 22px,radial-gradient(circle,#fff 0 1.6px,transparent 2px) 11px 11px/22px 22px,#5b2fa8;--rb:#f3d98b}
-html.xm-tree .rec-s.c4{--sl:repeating-linear-gradient(0deg,rgba(31,122,74,.55) 0 7px,transparent 7px 22px),repeating-linear-gradient(90deg,rgba(200,36,58,.55) 0 7px,transparent 7px 22px),#e8c46a;--rb:#ff2a4b}
+html.xm-tree .rec-s.c1{--sl:repeating-linear-gradient(45deg,#6e2a34 0 14px,#a89a88 14px 21px);--rb:#9c8656}
+html.xm-tree .rec-s.c2{--sl:radial-gradient(circle,rgba(255,255,255,.4) 0 3px,transparent 3.6px) 0 0/18px 18px,radial-gradient(circle,rgba(255,255,255,.3) 0 2px,transparent 2.6px) 9px 9px/18px 18px,#23503b;--rb:#8e3a46}
+html.xm-tree .rec-s.c3{--sl:radial-gradient(circle,rgba(200,175,110,.6) 0 2.5px,transparent 3px) 0 0/22px 22px,radial-gradient(circle,rgba(255,255,255,.3) 0 1.6px,transparent 2px) 11px 11px/22px 22px,#3d2c63;--rb:#9c8656}
+html.xm-tree .rec-s.c4{--sl:repeating-linear-gradient(0deg,rgba(30,70,52,.5) 0 7px,transparent 7px 22px),repeating-linear-gradient(90deg,rgba(110,40,50,.5) 0 7px,transparent 7px 22px),#7d6a42;--rb:#8e3a46}
 html.xm-tree .rec-s .slv{background:linear-gradient(90deg,transparent calc(86% - 8px),var(--rb) calc(86% - 8px) calc(86% + 8px),transparent calc(86% + 8px)),linear-gradient(180deg,transparent calc(14% - 8px),var(--rb) calc(14% - 8px) calc(14% + 8px),transparent calc(14% + 8px)),var(--sl)}
 html.xm-tree .rec-s .slv::before{display:none}
-html.xm-tree .rec-s::after{content:"🎀";position:absolute;z-index:3;left:calc(86% - 20px);top:0;margin-top:calc(22% + 14% - 22px);font-size:36px;line-height:1;pointer-events:none;filter:drop-shadow(0 2px 3px rgba(0,0,0,.4));transition:transform .35s}
+html.xm-tree .rec-s::after{content:"🎀";position:absolute;z-index:3;left:calc(86% - 20px);top:0;margin-top:calc(22% + 14% - 22px);font-size:36px;line-height:1;pointer-events:none;filter:saturate(.55) brightness(.85) drop-shadow(0 2px 3px rgba(0,0,0,.4));transition:transform .35s}
 html.xm-tree .rec-s:hover::after,html.xm-tree .rec-s:focus-visible::after{transform:rotate(-12deg) scale(1.1)}
 html.xm-tree .rec-s b,html.xm-tree .rec-s small{align-self:flex-start;background:rgba(22,10,34,.82);padding:3px 7px;border-radius:6px;box-decoration-break:clone;-webkit-box-decoration-break:clone;text-shadow:none}
 html.xm-tree .rec-s small{color:#fff}
