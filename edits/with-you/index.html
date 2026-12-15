@@ -174,7 +174,7 @@ function setVer(k){
   const t=(yt&&ytReady)?yt.getCurrentTime():V.currentTime;
   V.poster=VERS[k].poster; V.src=VERS[k].src;
   V.addEventListener('loadedmetadata',()=>{ if(t>0.1) V.currentTime=Math.min(t,END); if(want) V.play().catch(()=>{}); },{once:true});
-  say(k==='suga'?'SUGA only: every clip is him 💜':k==='dec'?'SUGA Dec: all new clips, just him 💜':'');
+  say(k==='suga'?'SUGA only: every clip is him 💜':k==='dec'?'SUGA Dec: a DJ Spin That edit, all new clips, just him 💜':'');
   try{ history.replaceState(null,'',k==='suga'?'#suga':k==='dec'?'#suga-dec':location.pathname); }catch(e){}
 }
 vAll.addEventListener('click',()=>setVer('all')); vSuga.addEventListener('click',()=>setVer('suga')); vDec.addEventListener('click',()=>setVer('dec'));
