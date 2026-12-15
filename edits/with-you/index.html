@@ -92,6 +92,7 @@ button:focus-visible{outline:3px solid var(--violet);outline-offset:2px}
         <span>Watch:</span>
         <button id="vAll" aria-pressed="true">All 7</button>
         <button id="vSuga" aria-pressed="false">SUGA only</button>
+        <button id="vDec" aria-pressed="false">SUGA Dec</button>
       </div>
       <div class="controls">
         <button class="btn" id="play">▶ Play with the song</button>
@@ -116,6 +117,7 @@ button:focus-visible{outline:3px solid var(--violet);outline-offset:2px}
         <h2>Footage, with thanks</h2>
         <p>BTS official “ARIRANG in North America” Sketch, and fancams by @nuloloofficial, @kkainuii, @thvikaa_, SOPE_V_ZONE, @ellaminkook, @taeoppaari, @faricallofindz, carrotkoo97, Sasacha Burithat, @bangtan.replay, @miljbts, @iamxuxa13, DASH_OF_PURPLE7 and every ARMY who filmed these moments.</p>
         <p><b>SUGA only</b> version: fancams by @iampuija, @meownrabbit, @thvlakookie, @ge.gangan, @yoongis.piano, @ghin.ot7, @borahae_paris and more amazing filmers, plus SUGA's ARIH ads.</p>
+        <p><b>SUGA Dec</b> version: fancams by @sugabase_, @faehoseok, JJooSG93, Vanilla.jl, @dalnim_jm, @prelude_suga, @my_little_sweet_yoongi, @chelsea__tae, @7cosmos_bts, sinuzz95, @thvlakookie, @lely_0390, @queenbean097, @lily_army.ly and more amazing filmers.</p>
         <p>Fan-made, not affiliated with BTS, HYBE or M.Sasuke. Fancams belong to their amazing original filmers 🫶</p>
       </div>
     </div>
@@ -165,18 +167,18 @@ function play(){
 }
 function pause(){ want=false; if(yt) yt.pauseVideo(); V.pause(); setUI(false); }
 function toggle(){ want?pause():play(); }
-const VERS={all:{src:'with-you-edit.mp4?v=1',poster:'poster.jpg?v=1'},suga:{src:'with-you-suga.mp4?v=2',poster:'poster.jpg?v=1'}};
-const vAll=document.getElementById('vAll'), vSuga=document.getElementById('vSuga');
+const VERS={all:{src:'with-you-edit.mp4?v=1',poster:'poster.jpg?v=1'},suga:{src:'with-you-suga.mp4?v=2',poster:'poster.jpg?v=1'},dec:{src:'with-you-suga-dec.mp4?v=1',poster:'poster-suga-dec.jpg?v=1'}};
+const vAll=document.getElementById('vAll'), vSuga=document.getElementById('vSuga'), vDec=document.getElementById('vDec');
 function setVer(k){
-  vAll.setAttribute('aria-pressed',k==='all'); vSuga.setAttribute('aria-pressed',k==='suga');
+  vAll.setAttribute('aria-pressed',k==='all'); vSuga.setAttribute('aria-pressed',k==='suga'); vDec.setAttribute('aria-pressed',k==='dec');
   const t=(yt&&ytReady)?yt.getCurrentTime():V.currentTime;
-  V.src=VERS[k].src;
-  V.addEventListener('loadedmetadata',()=>{ V.currentTime=Math.min(t,END); if(want) V.play().catch(()=>{}); },{once:true});
-  say(k==='suga'?'SUGA only: every clip is him 💜':'');
-  try{ history.replaceState(null,'',k==='suga'?'#suga':location.pathname); }catch(e){}
+  V.poster=VERS[k].poster; V.src=VERS[k].src;
+  V.addEventListener('loadedmetadata',()=>{ if(t>0.1) V.currentTime=Math.min(t,END); if(want) V.play().catch(()=>{}); },{once:true});
+  say(k==='suga'?'SUGA only: every clip is him 💜':k==='dec'?'SUGA Dec: all new clips, just him 💜':'');
+  try{ history.replaceState(null,'',k==='suga'?'#suga':k==='dec'?'#suga-dec':location.pathname); }catch(e){}
 }
-vAll.addEventListener('click',()=>setVer('all')); vSuga.addEventListener('click',()=>setVer('suga'));
-if(location.hash==='#suga') setVer('suga');
+vAll.addEventListener('click',()=>setVer('all')); vSuga.addEventListener('click',()=>setVer('suga')); vDec.addEventListener('click',()=>setVer('dec'));
+if(location.hash==='#suga') setVer('suga'); else if(location.hash==='#suga-dec') setVer('dec');
 playB.addEventListener('click',toggle); big.addEventListener('click',play); V.addEventListener('click',toggle);
 restartB.addEventListener('click',()=>{ if(!ytReady) return; yt.seekTo(0,true); V.currentTime=0; play(); });
 document.addEventListener('keydown',e=>{ if(e.code==='Space' && e.target===document.body){ e.preventDefault(); toggle(); } });
