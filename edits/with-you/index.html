@@ -117,7 +117,7 @@ button:focus-visible{outline:3px solid var(--violet);outline-offset:2px}
         <h2>Footage, with thanks</h2>
         <p>BTS official “ARIRANG in North America” Sketch, and fancams by @nuloloofficial, @kkainuii, @thvikaa_, SOPE_V_ZONE, @ellaminkook, @taeoppaari, @faricallofindz, carrotkoo97, Sasacha Burithat, @bangtan.replay, @miljbts, @iamxuxa13, DASH_OF_PURPLE7 and every ARMY who filmed these moments.</p>
         <p><b>SUGA only</b> version: fancams by @iampuija, @meownrabbit, @thvlakookie, @ge.gangan, @yoongis.piano, @ghin.ot7, @borahae_paris and more amazing filmers, plus SUGA's ARIH ads.</p>
-        <p><b>SUGA Dec</b> version: fancams by @sugabase_, @faehoseok, JJooSG93, Vanilla.jl, @dalnim_jm, @prelude_suga, @my_little_sweet_yoongi, @chelsea__tae, @7cosmos_bts, sinuzz95, @thvlakookie, @lely_0390, @queenbean097, @lily_army.ly and more amazing filmers.</p>
+        <p><b>SUGA Dec</b> version: fancams by @sugabase_, @faehoseok, JJooSG93, Vanilla.jl, @dalnim_jm, jk.le2, cinsuuuu, @my_little_sweet_yoongi, @chelsea__tae, @7cosmos_bts, sinuzz95, @thvlakookie, @lely_0390, @queenbean097, @lily_army.ly and more amazing filmers.</p>
         <p>Fan-made, not affiliated with BTS, HYBE or M.Sasuke. Fancams belong to their amazing original filmers 🫶</p>
       </div>
     </div>
@@ -167,7 +167,7 @@ function play(){
 }
 function pause(){ want=false; if(yt) yt.pauseVideo(); V.pause(); setUI(false); }
 function toggle(){ want?pause():play(); }
-const VERS={all:{src:'with-you-edit.mp4?v=1',poster:'poster.jpg?v=1'},suga:{src:'with-you-suga.mp4?v=2',poster:'poster.jpg?v=1'},dec:{src:'with-you-suga-dec.mp4?v=1',poster:'poster-suga-dec.jpg?v=1'}};
+const VERS={all:{src:'with-you-edit.mp4?v=1',poster:'poster.jpg?v=1'},suga:{src:'with-you-suga.mp4?v=2',poster:'poster.jpg?v=1'},dec:{src:'with-you-suga-dec.mp4?v=2',poster:'poster-suga-dec.jpg?v=1'}};
 const vAll=document.getElementById('vAll'), vSuga=document.getElementById('vSuga'), vDec=document.getElementById('vDec');
 function setVer(k){
   vAll.setAttribute('aria-pressed',k==='all'); vSuga.setAttribute('aria-pressed',k==='suga'); vDec.setAttribute('aria-pressed',k==='dec');
