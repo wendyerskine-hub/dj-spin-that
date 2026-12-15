@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-13",
+ "updated": "2026-12-14",
  "about": "Moments to watch for at every ARIRANG show, in concert order (live moments and all-night ones last). Moments with top: true show on every show; the rest sit under More moments. Moments with special: true (fireworks) only show in a show's Only at this show card, when that show has a clip for them. Add a clip to clips: show = the show id from shows.json, moment = a moment id below, url = link to the fan's own post, credit = their handle, first = true if it happened for the first time at that show. check = true marks a new find the owner hasn't looked at yet.",
  "moments": [
   {
@@ -2013,6 +2013,22 @@
    "credit": "YouTube fancam · SWIM (rain show)",
    "found": "2026-12-13",
    "check": true
+  },
+  {
+   "show": "2026-0590-kuala-lumpur-n1",
+   "moment": "who-says-dj-spin-that",
+   "url": "https://www.youtube.com/shorts/r3os49a0qiI",
+   "credit": "YouTube fancam · Surprise song: Look Here",
+   "found": "2026-12-14",
+   "check": true
+  },
+  {
+   "show": "2026-0600-kuala-lumpur-n2",
+   "moment": "who-says-dj-spin-that",
+   "url": "https://www.youtube.com/watch?v=QZcVLg3BTNs",
+   "credit": "YouTube fancam · Surprise song: I NEED U",
+   "found": "2026-12-14",
+   "check": true
   }
  ],
  "featured": [],
@@ -2157,8 +2173,8 @@
   "2026-0340-chicago-n1": "2026-12-11",
   "2026-0335-chicago-n1": "2026-12-11",
   "2026-0332-toronto-n2": "2026-12-11",
-  "2026-0590-kuala-lumpur-n1": "2026-12-13",
-  "2026-0600-kuala-lumpur-n2": "2026-12-13",
+  "2026-0590-kuala-lumpur-n1": "2026-12-14",
+  "2026-0600-kuala-lumpur-n2": "2026-12-14",
   "2026-0330-toronto-n1": "2026-12-13"
  },
  "about_rejected": "rejected: clips the owner reviewed and removed. Never add these again (same show + moment + url).",
@@ -2230,8 +2246,8 @@
   }
  ],
  "finderLastRun": {
-  "date": "2026-12-13",
-  "mode": "full",
-  "added": 1
+  "date": "2026-12-14",
+  "mode": "new-only",
+  "added": 2
  }
 }
