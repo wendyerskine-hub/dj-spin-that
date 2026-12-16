@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-14",
+ "updated": "2026-12-15",
  "about": "Moments to watch for at every ARIRANG show, in concert order (live moments and all-night ones last). Moments with top: true show on every show; the rest sit under More moments. Moments with special: true (fireworks) only show in a show's Only at this show card, when that show has a clip for them. Add a clip to clips: show = the show id from shows.json, moment = a moment id below, url = link to the fan's own post, credit = their handle, first = true if it happened for the first time at that show. check = true marks a new find the owner hasn't looked at yet.",
  "moments": [
   {
@@ -2109,6 +2109,14 @@
    "credit": "@sweetplustwo on Instagram · Dynamite (Yoongi's cute choreo slip)",
    "found": "2026-12-14",
    "check": false
+  },
+  {
+   "show": "2026-0320-arlington-n2",
+   "moment": "dynamite-dance-break",
+   "url": "https://www.youtube.com/watch?v=4a-rMN_IGQc",
+   "credit": "YouTube fancam · Dynamite",
+   "found": "2026-12-15",
+   "check": true
   }
  ],
  "featured": [],
@@ -2253,9 +2261,10 @@
   "2026-0340-chicago-n1": "2026-12-11",
   "2026-0335-chicago-n1": "2026-12-11",
   "2026-0332-toronto-n2": "2026-12-11",
-  "2026-0590-kuala-lumpur-n1": "2026-12-14",
-  "2026-0600-kuala-lumpur-n2": "2026-12-14",
-  "2026-0330-toronto-n1": "2026-12-13"
+  "2026-0590-kuala-lumpur-n1": "2026-12-15",
+  "2026-0600-kuala-lumpur-n2": "2026-12-15",
+  "2026-0330-toronto-n1": "2026-12-13",
+  "2026-0320-arlington-n2": "2026-12-15"
  },
  "about_rejected": "rejected: clips the owner reviewed and removed. Never add these again (same show + moment + url).",
  "rejected": [
@@ -2326,8 +2335,8 @@
   }
  ],
  "finderLastRun": {
-  "date": "2026-12-14",
-  "mode": "new-only",
-  "added": 2
+  "date": "2026-12-15",
+  "mode": "full",
+  "added": 1
  }
 }
