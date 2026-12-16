@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-14",
+ "updated": "2026-12-15",
  "note": "Spotify counts from kworb.net (artist 'Spotify Top Songs' pages). 'asOf' = the kworb 'Last updated' date. 'daily' = kworb's daily streams, used only to estimate the count between updates. Update by hand or with a scheduled task; never edit index.html for this. Songs with a300:true are the last ARIRANG songs still under 300M; update their streams/daily/asOf like the others. 'reached':true shows a goal-reached card instead of a tape.",
  "songs": [
   {
@@ -60,9 +60,9 @@
    "who": "j-hope",
    "emoji": "🐿️",
    "color": "#ff8ec4",
-   "streams": 381590408,
-   "daily": 406729,
-   "asOf": "2026-12-10",
+   "streams": 383083523,
+   "daily": 373278,
+   "asOf": "2026-12-14",
    "goal": 400000000,
    "push": "Next stop 400M",
    "src": "https://kworb.net/spotify/artist/0b1sIQumIAsNbqAoIClSpy_songs.html"
@@ -112,8 +112,8 @@
     "chartOut": "2026-12-15",
     "sofar": "so far: No. 8 on Billboard Digital Song Sales after just 20 hours of tracking",
     "tips": "In the US? Buy it on iTunes or Amazon (each purchase counts far more than a stream) and stream it on Spotify, Apple Music and YouTube. Only US plays and sales count toward the Hot 100.",
-    "src": "https://global.topstarnews.net/en/articleView.html?idxno=16297640",
-    "result": null,
+    "src": "https://global.topstarnews.net/en/articleView.html?idxno=16301844",
+    "result": "Didn't make the Hot 100 this time",
     "about": "Shows Love is Blind on the deck with a countdown to the end of Billboard's US tracking week (Fri Dec 4 – Thu Dec 10). When the Hot 100 comes out, set 'result' (e.g. 'Debuted at No. 57 on the Hot 100 🎉' or 'Missed the Hot 100 this time'). Remove this object to take the song off the deck again."
    }
   }
