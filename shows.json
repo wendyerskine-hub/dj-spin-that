@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-13",
+ "updated": "2026-12-17",
  "shows": [
   {
    "city": "Goyang",
@@ -1953,9 +1953,30 @@
    "date": "2026-12-17",
    "disputed": false,
    "night": "Night 1",
+   "notes": {
+    "I'm Fine": "Its second play on the ARIRANG tour, after Bogotá Night 1.",
+    "Let Me Know": "Its first appearance as a surprise song on the ARIRANG tour."
+   },
    "order": 610,
-   "songs": [],
-   "status": "upcoming",
+   "songs": [
+    {
+     "album": "Dark & Wild",
+     "title": "Let Me Know",
+     "unit": "OT7",
+     "year": 2014
+    },
+    {
+     "album": "Love Yourself: Answer",
+     "title": "I'm Fine",
+     "unit": "OT7",
+     "year": 2018
+    }
+   ],
+   "sources": [
+    "Fan tracker report on social media",
+    "https://www.youtube.com/shorts/-wdMHSB-R_M"
+   ],
+   "status": "played",
    "tentative": false,
    "venue": "National Stadium",
    "id": "2026-0610-singapore-n1"
