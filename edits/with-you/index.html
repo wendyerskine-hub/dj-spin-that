@@ -168,7 +168,7 @@ function play(){
 }
 function pause(){ want=false; if(yt) yt.pauseVideo(); V.pause(); setUI(false); }
 function toggle(){ want?pause():play(); }
-const VERS={all:{src:'with-you-edit.mp4?v=1',poster:'poster.jpg?v=1'},suga:{src:'with-you-suga.mp4?v=2',poster:'poster.jpg?v=1'},dec:{src:'with-you-suga-dec.mp4?v=3',poster:'poster-suga-dec.jpg?v=1'}};
+const VERS={all:{src:'with-you-edit.mp4?v=1',poster:'poster.jpg?v=1'},suga:{src:'with-you-suga.mp4?v=2',poster:'poster.jpg?v=1'},dec:{src:'with-you-suga-dec.mp4?v=4',poster:'poster-suga-dec.jpg?v=1'}};
 const vAll=document.getElementById('vAll'), vSuga=document.getElementById('vSuga'), vDec=document.getElementById('vDec');
 function setVer(k){
   vAll.setAttribute('aria-pressed',k==='all'); vSuga.setAttribute('aria-pressed',k==='suga'); vDec.setAttribute('aria-pressed',k==='dec');
