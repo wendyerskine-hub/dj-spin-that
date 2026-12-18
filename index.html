@@ -1714,6 +1714,45 @@ html.mu-units #disco{padding-bottom:4px}
 .a3box .a3-row .svc.dp,#mgList .mg .svc.dp{display:none}
 @media (min-width:900px){.a3box{grid-template-columns:1fr 1fr;column-gap:14px}.a3box>h3,.a3box>.a3-big,.a3box>p{grid-column:1/-1}}
 #stream .st-go{margin-top:4px}
+
+/* ===== ARMY Zone as a '90s fanzine (Dec 2026): masthead + "In this issue" picks one story at a time ===== */
+.az-mag{grid-column:1/-1;position:relative;display:grid;gap:18px;padding:22px clamp(14px,3vw,30px) 24px;border-radius:16px;overflow:hidden;
+ background:radial-gradient(rgba(255,99,169,.16) 1.2px,transparent 1.6px) 0 0/9px 9px,linear-gradient(155deg,#2b0d2c 0%,#1a0c27 55%,#120a1e 100%);border:2px solid #4a2a5c;box-shadow:0 10px 30px rgba(0,0,0,.45)}
+.az-mag[hidden]{display:none}
+.az-mast{position:relative;display:grid;gap:6px;padding-bottom:14px;border-bottom:3px double rgba(255,255,255,.35)}
+.az-kick{font:500 15px var(--v2mono,monospace);letter-spacing:.06em;color:#ffb3d6}
+.az-title{font:400 clamp(48px,10vw,104px)/.88 'Black Han Sans',sans-serif;color:#fff;letter-spacing:.01em;text-shadow:4px 4px 0 #FF2A4B,8px 8px 0 #A855F7}
+.az-issue{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;font:600 17px var(--v2sans,system-ui);color:#f4eaff}
+.az-price{font:400 18px 'Black Han Sans',sans-serif;background:#FFE36E;color:#1a0b14;padding:2px 10px;border-radius:4px;transform:rotate(-3deg)}
+.az-bar{width:64px;height:26px;background:repeating-linear-gradient(90deg,#fff 0 2px,transparent 2px 4px,#fff 4px 5px,transparent 5px 8px,#fff 8px 11px,transparent 11px 12px);border:3px solid #fff;border-width:0 3px;opacity:.85}
+.az-sticker{position:absolute;right:0;top:6px;max-width:170px;padding:12px 14px;border-radius:50%;aspect-ratio:1;display:grid;place-items:center;text-align:center;font:700 14px/1.15 var(--v2sans,system-ui);color:#1a0b14;background:#FF63A9;transform:rotate(12deg);box-shadow:0 4px 0 #a8226a}
+.az-sticker b{display:block;font:400 18px 'Black Han Sans',sans-serif}
+.az-toc{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.az-in{grid-column:1/-1;margin:0;font:400 26px 'Black Han Sans',sans-serif;color:#fff}
+.az-story{position:relative;display:grid;gap:4px;justify-items:start;text-align:left;padding:18px 16px 16px;border:0;border-radius:4px;cursor:pointer;color:#1a0b14;background:#f7f0e3;box-shadow:0 6px 0 rgba(0,0,0,.35);transform:rotate(-1.6deg);transition:transform .15s,box-shadow .15s}
+.az-story:nth-child(odd){transform:rotate(1.4deg)}
+.az-story::before{content:"";position:absolute;top:-9px;left:50%;width:64px;height:20px;margin-left:-32px;background:rgba(255,99,169,.55);transform:rotate(-4deg)}
+.az-story i{font:600 15px var(--v2mono,monospace);font-style:normal;color:#c2133a}
+.az-story b{font:400 22px/1.1 'Black Han Sans',sans-serif}
+.az-story small{font:500 16px/1.3 var(--v2sans,system-ui);color:#4a3a52}
+.az-story:hover{transform:rotate(0) translateY(-3px)}
+.az-story[aria-pressed="true"]{transform:rotate(0) scale(1.03);box-shadow:0 0 0 3px #FF2A4B,0 8px 0 rgba(0,0,0,.35)}
+.az-story[aria-pressed="true"] b{background:linear-gradient(transparent 55%,#FFE36E 55% 92%,transparent 92%)}
+.az-story[aria-pressed="true"] i{border:2px solid #c2133a;border-radius:50%;padding:0 6px}
+.az-story:focus-visible{outline:3px solid #fff;outline-offset:4px}
+@media (max-width:760px){.az-mag{gap:14px;padding:18px 14px 20px}.az-title{font-size:44px;text-shadow:3px 3px 0 #FF2A4B,6px 6px 0 #A855F7}.az-issue{padding-right:104px}.az-toc{grid-template-columns:1fr 1fr;gap:14px}.az-sticker{top:auto;bottom:10px;right:-2px;max-width:100px;padding:6px;font-size:11px}.az-sticker b{font-size:14px}.az-story{padding:16px 12px 14px}.az-story b{font-size:20px}.az-story small{font-size:15px}.az-in{font-size:22px}}
+@media (prefers-reduced-motion:reduce){.az-story{transition:none}}
+/* one story at a time */
+html[data-tab="army"]:not([data-azview="flip"]):not([data-azview="free"]) #freebies,
+html[data-tab="army"]:not([data-azview="dj"]) #armyLinks,
+html[data-tab="army"]:not([data-azview="crowd"]) #chantsSt,
+html[data-tab="army"]:not([data-azview="flip"]) #pcMaker{display:none!important}
+html[data-tab="army"][data-azview="flip"] #freebies>:not(#pcMaker){display:none!important}
+#freebies,#armyLinks,#chantsSt,#pcMaker{position:relative}
+#freebies.station.fit,#chantsSt.station.fit{max-height:none;overflow:visible;overscroll-behavior:auto}
+#freebies>h2,#armyLinks>h2,#chantsSt>h2,#pcMaker .bhead{padding-right:130px}
+@media (max-width:760px){#freebies>h2,#armyLinks>h2,#chantsSt>h2,#pcMaker .bhead{padding-right:0}}
+.kofi-card{padding:14px 16px!important}.kofi-card .help{font-size:16px}
 </style>
 </head>
 <body>
@@ -2123,9 +2162,19 @@ html.mu-units #disco{padding-bottom:4px}
     <div id="vaultResult" aria-live="polite"></div>
   </section>
 
+  <nav class="az-mag" id="azNav" aria-label="ARMY Zone sections" hidden>
+    <div class="az-mast"><span class="az-kick">For ARMY, by ARMY · free fanzine</span><b class="az-title">ARMY ZONE</b><span class="az-issue"><span id="azIssue">The ARIRANG tour issue</span><span class="az-price">FREE</span><span class="az-bar" aria-hidden="true"></span></span><span class="az-sticker" aria-hidden="true">#1 most requested: <b>photocards!</b></span></div>
+    <div class="az-toc"><p class="az-in">In this issue</p>
+      <button type="button" class="az-story" data-az="flip" aria-pressed="true"><i>p.02</i><b>DJ Flip It</b><small>Make your show photocard</small></button>
+      <button type="button" class="az-story" data-az="free" aria-pressed="false"><i>p.06</i><b>Freebies &amp; trading</b><small>Make, print and swap</small></button>
+      <button type="button" class="az-story" data-az="dj" aria-pressed="false"><i>p.10</i><b>Be the DJ</b><small>Remix the ARIRANG setlist</small></button>
+      <button type="button" class="az-story" data-az="crowd" aria-pressed="false"><i>p.12</i><b>Be the crowd</b><small>Learn the fan chants</small></button>
+    </div>
+  </nav>
+
   <section class="station freebies" id="freebies">
-    <h2><small>Station 12 · Freebies, for ARMY by ARMY</small>Photocards, freebies and trading</h2>
-    <p class="help">Make a photocard for your night, learn to design and print your own, and find freebie ideas and trading groups. Everything here is free and fan-made.</p>
+    <h2><small>Station 12 · Freebies, for ARMY by ARMY</small>Freebies and trading</h2>
+    <p class="help">Design and print your own, find freebie ideas and trade safely. Everything here is free and fan-made.</p>
 
     <div class="bgroup" id="pcMaker"><div class="bhead"><h3>DJ Flip It photocards 🔄</h3><span>Your night, as a photocard. Free.</span></div>
       <p class="help pc-intro">Make a photocard for the show you went to in <b>4 easy steps</b> (stickers are optional). Keep it as a <b>still card</b> to save or print, or make it a <b>flip card</b>: a GIF or video where the card flips over to your own photo or clip.</p>
@@ -2216,15 +2265,16 @@ html.mu-units #disco{padding-bottom:4px}
               </div>
         </div>
       </div>
-      <p class="v-note">Use photos you took yourself or have permission to use, and keep cards free: never sell cards made with official photos. Want different photos on each card, or to order them printed? See the Canva steps below.</p>
+      <p class="v-note">Use photos you took yourself or have permission to use, and keep cards free: never sell cards made with official photos. Want different photos on each card, or to order them printed? See the Canva steps in Freebies and trading.</p>
     </div>
 
-    <div class="bgroup"><div class="bhead"><h3>From ARMY creators</h3><span>Freebies and photocard designs other ARMY made</span></div>
+    <div class="bgroup" id="azCreators" hidden><div class="bhead"><h3>From ARMY creators</h3><span>Freebies and photocard designs other ARMY made</span></div>
       <div class="pc-empty">Coming soon. We'll feature ARMY freebie makers here, with links to their own posts. Know a creator who should be here? <a href="#fix" data-goto="music">Tell us in Music ↓</a></div>
     </div>
 
     <div class="bgroup"><div class="bhead"><h3>Make your own with Canva</h3><span>Design one card, then print 9 on a page or order them</span></div>
-      <p class="pc-fast"><b>Fastest way:</b> skip Canva. Use the photocard maker above with “Your own photo”, then tap <b>Print sheets (9 per page)</b>. You get a page of 9 fronts and a page of 9 backs with cut marks, ready to print. Use Canva when you want your own layout or different photos on each card.</p>
+      <p class="pc-fast"><b>Fastest way:</b> skip Canva. Use DJ Flip It (p.02 in this issue) with “Your own photo”, then tap <b>Print sheets (9 per page)</b>. You get a page of 9 fronts and a page of 9 backs with cut marks, ready to print. Use Canva when you want your own layout or different photos on each card.</p>
+      <details class="mu-fold az-steps"><summary>Show the Canva steps</summary>
 
       <h4 class="pc-sub">1 · Design one card</h4>
       <ol class="steps">
@@ -2270,10 +2320,10 @@ html.mu-units #disco{padding-bottom:4px}
         <a class="btn ghost" data-pc="tut-yt" href="https://www.youtube.com/results?search_query=how+to+make+kpop+photocards+canva+print" target="_blank" rel="noopener">Watch Canva tutorials on YouTube ↗</a>
         <a class="btn ghost" data-pc="tut-tt" href="https://www.tiktok.com/search?q=how%20to%20make%20photocards%20canva" target="_blank" rel="noopener">Photocard tips on TikTok ↗</a>
       </div>
+      </details>
     </div>
 
     <div class="bgroup"><div class="bhead"><h3>Trading groups</h3><span>Swap freebies and photocards with other ARMY</span></div>
-      <div class="pc-empty">Coming soon: trusted ARMY trading groups.</div>
       <ul class="tips">
         <li><b>Trade by mail?</b> Use tracked shipping, and send to a P.O. box or pickup point if you can.</li>
         <li><b>Never post your home address,</b> phone number or full name in a public group.</li>
@@ -2283,11 +2333,6 @@ html.mu-units #disco{padding-bottom:4px}
       </ul>
     </div>
 
-    <div class="bgroup kofi-card"><div class="bhead"><h3>Keep the freebies free</h3><span>Totally optional 💜</span></div>
-      <p class="help">The photocards, GIFs, loops and setlists here are free for every ARMY, with no ads. If DJ Spin That made your tour a little more fun, you can help cover hosting and design costs with a Ko-fi tip.</p>
-      <div class="dn-btns"><a class="btn kofi-btn" data-kofi="freebies" href="https://ko-fi.com/djspinthat0613" target="_blank" rel="noopener">☕ Love the tracker? Send a spin to keep it free &amp; updating 💜</a></div>
-      <p class="v-note">Tips go to running this fan site. They don't go to BTS, HYBE or BIGHIT MUSIC.</p>
-    </div>
 
     <div class="bgroup"><div class="bhead"><h3>Find freebies</h3><span>BTS and BT21 freebie ideas on TikTok and YouTube</span></div><div class="bcards">
         <a class="acard" href="https://www.tiktok.com/search?q=BTS%20freebies%20concert" target="_blank" rel="noopener" data-acct="freebies/tt-bts"><span class="aname">BTS freebies</span><span class="ahandle">TikTok</span><span class="adesc">Ideas ARMY hand out at concerts: photocards, stickers, bracelets and more.</span><span class="ago">Search TikTok ↗</span></a>
@@ -2295,6 +2340,12 @@ html.mu-units #disco{padding-bottom:4px}
         <a class="acard" href="https://www.youtube.com/results?search_query=BTS+freebies+DIY+tutorial" target="_blank" rel="noopener" data-acct="freebies/yt-diy"><span class="aname">DIY freebie tutorials</span><span class="ahandle">YouTube</span><span class="adesc">Step-by-step videos for making stickers, photocards, keychains and bracelets.</span><span class="ago">Search YouTube ↗</span></a>
         <a class="acard" href="https://www.youtube.com/results?search_query=BTS+concert+freebies+haul" target="_blank" rel="noopener" data-acct="freebies/yt-haul"><span class="aname">Freebie hauls</span><span class="ahandle">YouTube</span><span class="adesc">See what ARMY traded and collected at shows, for inspiration.</span><span class="ago">Search YouTube ↗</span></a>
     </div></div>
+
+    <div class="bgroup kofi-card"><div class="bhead"><h3>Keep the freebies free</h3><span>Totally optional 💜</span></div>
+      <p class="help">The photocards, GIFs, loops and setlists here are free for every ARMY, with no ads. If DJ Spin That made your tour a little more fun, you can help cover hosting and design costs with a Ko-fi tip.</p>
+      <div class="dn-btns"><a class="btn kofi-btn" data-kofi="freebies" href="https://ko-fi.com/djspinthat0613" target="_blank" rel="noopener">☕ Love the tracker? Send a spin to keep it free &amp; updating 💜</a></div>
+      <p class="v-note">Tips go to running this fan site. They don't go to BTS, HYBE or BIGHIT MUSIC.</p>
+    </div>
   </section>
 
   <section class="station golinks" id="armyLinks" aria-labelledby="armyLinksH">
@@ -3644,7 +3695,7 @@ function syncFixFromCity(){ if(!fixCity.dataset.touched){fixCity.value=citySel.v
 fixCity.addEventListener("change",()=>fixCity.dataset.touched="1");
 
 /* ---------- Tabs, find your show, share links ---------- */
-const TAB_SECTIONS={spin:["home2"],tour:["city","sched","bdays","tourLinks","watch"],music:["muNav","stream","disco","credits","thanks","units","vault","fix"],army:["freebies","armyLinks","chantsSt"],tv:["burrow"]};
+const TAB_SECTIONS={spin:["home2"],tour:["city","sched","bdays","tourLinks","watch"],music:["muNav","stream","disco","credits","thanks","units","vault","fix"],army:["azNav","freebies","armyLinks","chantsSt"],tv:["burrow"]};
 // old tab links keep working: #show, #bias, #list, #burrow, #freebies go to their new home
 const TAB_ALIAS={stream:["music","stream"],streaming:["music","stream"],goals:["music","stream"],show:["tour"],list:["music"],bias:["spin","h2bias"],city:["tour","city"],disco:["music","disco"],checklist:["music","disco"],"remix-the-set":["spin","h2remix"],"be-the-dj":["army","armyLinks"],"fan-chants":["army","chantsSt"],chants:["army","chantsSt"],"be-the-crowd":["army","chantsSt"],burrow:["tv","burrow"],more:["music","vault"],fix:["music","fix"],freebies:["army","freebies"],"flip-it":["army","pcMove"],flipit:["army","pcMove"],"dj-flip-it":["army","pcMove"],gifs:["army","freebies"],watch:["tour","watch"],schedule:["tour","sched"],sched:["tour","sched"],birthdays:["tour","bdays"],bdays:["tour","bdays"],vault:["music","vault"],credits:["music","credits"],units:["music","units"],moments:["tour","tourLinks"],remix:["army","armyLinks"]};
 const TAB_NAMES=Object.keys(TAB_SECTIONS);
@@ -4095,7 +4146,7 @@ let tries=0;(function ready(){if(typeof playedTitles!=="undefined"&&playedTitles
 })();
 
 /* ---------- Fit the first station of each tab to the screen ---------- */
-(()=>{const FIT=["city","chantsSt","freebies"]; /* Music: the checklist scrolls with the page (Dec 2026) */ /* DJ Spin TV (burrow) is the only station on its tab, so it scrolls with the page instead of inside a box */
+(()=>{const FIT=["city"]; /* ARMY Zone: one story at a time, so its stations scroll with the page (Dec 2026) */ /* Music: the checklist scrolls with the page (Dec 2026) */ /* DJ Spin TV (burrow) is the only station on its tab, so it scrolls with the page instead of inside a box */
  FIT.forEach(id=>{const el=document.getElementById(id);if(el)el.classList.add("fit")});
  const size=()=>{const vh=window.visualViewport?window.visualViewport.height:innerHeight;let top=0,bot=0;
   for(const id of ["v2head","tabbar"]){const e=document.getElementById(id);if(!e)continue;const cs=getComputedStyle(e);if(cs.display==="none")continue;const r=e.getBoundingClientRect();
@@ -4496,6 +4547,32 @@ fetch("streams.json?v="+Date.now().toString(36).slice(0,-4),{cache:"no-cache"}).
    try{track("share-page/music-"+h)}catch(_){}doShare("DJ Spin That · "+(k==="units"?"Subunits":b.closest(".station").querySelector("h2,summary").innerText.split("\n").pop().trim()),text,"https://djspinthat.net/#"+h)})});
  const ul=document.getElementById("unitLeft"),un=document.getElementById("unitLeftN");
  if(ul&&un)new MutationObserver(()=>{const k=ul.querySelectorAll("span:not(.none)").length;un.textContent=k?"("+k+")":""}).observe(ul,{childList:true});
+})();
+</script>
+<script>
+/* ===== ARMY Zone fanzine (Dec 2026): pick a story, one station at a time, share a story ===== */
+(()=>{const nav=document.getElementById("azNav");if(!nav)return;const R=document.documentElement;
+ const HASH={flip:"photocards",free:"freebies",dj:"be-the-dj",crowd:"fan-chants"};
+ const ID2VIEW={pcMaker:"flip",pcMove:"flip",freebies:"free",armyLinks:"dj",chantsSt:"crowd"};
+ Object.assign(TAB_ALIAS,{photocards:["army","pcMaker"],trading:["army","freebies"]});
+ try{const d=new Date();document.getElementById("azIssue").textContent=d.toLocaleString("en-US",{month:"long"})+" "+d.getFullYear()+" · The ARIRANG tour issue"}catch(e){}
+ const hashTo=h=>{if(R.dataset.tab==="army")try{history.replaceState(null,"",location.pathname+location.search+"#"+h)}catch(e){}};
+ function view(v,opts){if(!HASH[v])v="flip";R.dataset.azview=v;
+  nav.querySelectorAll("[data-az]").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.az===v)));
+  if(opts&&opts.hash)hashTo(HASH[v])}
+ view("flip");
+ nav.addEventListener("click",e=>{const b=e.target.closest("[data-az]");if(!b)return;view(b.dataset.az,{hash:true});
+  const y=nav.getBoundingClientRect().bottom;if(y<0)nav.scrollIntoView({block:"start"});try{track("army/view/"+b.dataset.az)}catch(_){}});
+ const pick=id=>{if(id&&ID2VIEW[id])view(ID2VIEW[id])};
+ const _setTab=window.setTab;window.setTab=function(t){const al=TAB_ALIAS[t];if(al&&al[0]==="army")pick(al[1]);return _setTab.apply(this,arguments)};
+ const _goSection=window.goSection;if(_goSection)window.goSection=function(t,id){if(t==="army")pick(id);return _goSection.apply(this,arguments)};
+ {const h=(location.hash||"").slice(1),al=TAB_ALIAS[h];if(al&&al[0]==="army"){pick(al[1]);setTimeout(()=>pick(al[1]),50)}}
+ const SH={flip:["DJ Flip It","Make a free photocard for your BTS ARIRANG show 💜"],free:["Freebies and trading","Free photocard and freebie how-tos for ARMY, plus safe trading tips 🎁"],
+  dj:["Be the DJ","Remix the BTS ARIRANG setlist and share your version 🎧"],crowd:["Be the crowd","Learn the BTS fan chants before your show 📣"]};
+ [["flip","pcMaker"],["free","freebies"],["dj","armyLinks"],["crowd","chantsSt"]].forEach(([v,id])=>{const st=document.getElementById(id);if(!st)return;
+  const b=document.createElement("button");b.type="button";b.className="mu-share";b.innerHTML='<span aria-hidden="true">📤</span> Share';b.setAttribute("aria-label","Share this story");
+  const h=st.querySelector(":scope > h2")||st.querySelector(":scope > .bhead");if(h)h.after(b);else st.prepend(b);
+  b.addEventListener("click",()=>{try{track("share-page/army-"+HASH[v])}catch(_){}doShare("DJ Spin That · "+SH[v][0],SH[v][1],"https://djspinthat.net/#"+HASH[v])})});
 })();
 </script>
 </body>
