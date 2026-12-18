@@ -1,5 +1,6 @@
 # DJ Spin That · to-dos
 
+- [x] **Fan edits:** bigger video players on the edit pages (with you?, Love Is Blind, Babydoll): almost full width on phones, video right under the title, bigger on computers; bigger covers on the Fan edits shelf. Live 2026-12-17.
 - [x] **Music tab:** removed the giant black triangle floating over the Subunits station (the 300M streaming card was borrowing the album-art play triangle). Live 2026-12-13.
 - [x] **New tour dates:** Japan 2027 added: Hokkaido (Daiwa House PREMIST Dome) Mar 27–28 and Tokyo (MUFG Stadium) Apr 8, 10–11, 24–25, 27–28, plus a Hokkaido sticker in the Booth and a Hokkaido stop in Little DJ studio. Live 2026-12-13.
 - [x] **Fan edits:** SUGA-only "with you?" switch (+ shelf card) and Babydoll update with Paris Day 1 clips. Live 2026-12-11.
