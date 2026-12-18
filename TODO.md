@@ -1,5 +1,6 @@
 # DJ Spin That · to-dos
 
+- [ ] **Fan edits:** recut the ARIRANG "Dynamite" edit to the Tropical Remix.
 - [ ] **Fan edits (on hold):** new edit to Jung Kook's "Euphoria". Still to decide: whose footage (SUGA, JK or mix), which clips, and versions (full song for the Fan edits page + silent 1-min and short cuts for Reels/TikTok). Send an audio copy of the song to time cuts to the beat.
 - [ ] **Fan edits:** "with you? · SUGA Dec" new mix (leather jacket, leather vest and Love Is Blind clips) is in private preview; put it live when ready.
 - [x] **Fan edits:** bigger video players on the edit pages (with you?, Love Is Blind, Babydoll): almost full width on phones, video right under the title, bigger on computers; bigger covers on the Fan edits shelf. Live 2026-12-17.
