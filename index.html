@@ -1656,6 +1656,64 @@ html[data-bday] #home2>.h2-next,html[data-bday] .h2-next{border:2px solid var(--
 html[data-bday] .v2xf{background:linear-gradient(90deg,#ff2a4b,var(--bd) 50%,#a855f7)}
 @media (max-width:620px){#home2>.h2-next{margin-top:-24px}}
 @media (max-width:420px){#home2>.h2-next .go,.h2-next .go{flex:1 0 100%;justify-content:center}}
+
+/* ===== Music tab clean-up (Dec 2026): page scrolls on desktop, jump bar, folds for extras ===== */
+#disco.station,#disco.station.fit{max-height:none;overflow:visible;overscroll-behavior:auto}
+.mu-nav{grid-column:1/-1;display:grid;grid-template-columns:repeat(4,minmax(0,140px));justify-content:center;gap:clamp(12px,2.5vw,28px);padding:22px 4px 4px}
+.mu-nav[hidden]{display:none}
+.mu-cd{display:grid;justify-items:center;align-content:start;gap:10px;padding:6px 4px 8px;border:0;border-radius:14px;background:none;color:#fff;cursor:pointer;min-width:0}
+.mu-case{position:relative;display:block;width:min(100%,80px);aspect-ratio:1;perspective:420px;border-radius:6px;background:linear-gradient(135deg,#2a1f36,#120a1b);box-shadow:inset 0 0 0 1px rgba(255,255,255,.14),0 6px 14px rgba(0,0,0,.45)}
+.mu-disc{position:absolute;inset:6%;border-radius:50%;background:radial-gradient(circle,#140c22 0 11%,rgba(255,255,255,.85) 12% 15%,#9d97b3 16%,transparent 17%),conic-gradient(#d9d6e3,#fff,#b9a6ff,#fff,#ffc2e2,#fff,#a8e3ff,#fff,#d9d6e3);border:2px solid #8f88a8;box-shadow:0 2px 8px rgba(0,0,0,.5);}
+.mu-cover{position:absolute;inset:0;display:grid;place-items:center;font-size:28px;border-radius:6px;background:linear-gradient(135deg,var(--pc),color-mix(in srgb,var(--pc) 40%,#140c22));box-shadow:inset 0 0 0 1px rgba(255,255,255,.18);overflow:hidden;transform-origin:left center;transition:transform .45s ease;backface-visibility:hidden}
+.mu-cover svg{width:48%;height:48%;color:#fff;filter:drop-shadow(0 1px 2px rgba(0,0,0,.35));position:relative;z-index:1}
+.mu-cover::before{content:"";position:absolute;left:0;top:0;bottom:0;width:11%;background:rgba(0,0,0,.28);border-right:1px solid rgba(255,255,255,.2)}
+.mu-cover::after{content:"";position:absolute;inset:0;background:linear-gradient(120deg,rgba(255,255,255,.28) 0 22%,transparent 23%)}
+.mu-cd b{font:600 18px/1.2 var(--v2sans,system-ui);text-align:center}
+.mu-cd:hover .mu-cover{transform:rotateY(-18deg)}
+.mu-cd[aria-pressed="true"] .mu-cover{transform:rotateY(-72deg)}
+.mu-cd[aria-pressed="true"] .mu-disc{animation:muSpin 2.4s linear infinite}
+.mu-cd[aria-pressed="true"] .mu-case{box-shadow:0 0 0 3px #fff,0 0 22px color-mix(in srgb,var(--pc) 75%,transparent)}
+.mu-cd[aria-pressed="true"] b{color:#ffd7f2;text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:6px;text-decoration-color:var(--pc)}
+.mu-cd:focus-visible{outline:3px solid #fff;outline-offset:3px}
+@keyframes muSpin{from{rotate:0deg}to{rotate:360deg}}
+@media (max-width:760px){.mu-nav{gap:12px;padding:22px 0 4px}.mu-cd b{font-size:16px}.mu-case{width:min(100%,78px)}}
+@media (prefers-reduced-motion:reduce){.mu-cd[aria-pressed="true"] .mu-disc{animation:none}.mu-cover{transition:none}}
+/* one station at a time */
+html[data-tab="music"]:not([data-muview="disco"]) #disco,
+html[data-tab="music"]:not([data-muview="stream"]) #stream,
+html[data-tab="music"]:not([data-muview="vault"]) #vault,
+html[data-tab="music"]:not([data-muview="credits"]) #credits,
+html[data-tab="music"]:not([data-muview="credits"]) #thanks,
+html[data-tab="music"]:not([data-muview="disco"]) #units,
+html[data-tab="music"]:not(.mu-units) #units{display:none!important}
+html.mu-units #disco .disco-search,html.mu-units #disco .disco-tools,html.mu-units #disco .disco-list,html.mu-units #disco>.v-note,html.mu-units #disco .disco-count{display:none!important}
+html.mu-units #units>h2{display:none}
+html.mu-units #disco{padding-bottom:4px}
+#credits #crDetails>summary{pointer-events:none}#credits #crDetails>summary>b{display:none}
+#disco,#stream,#vault,#credits{position:relative}
+.mu-share{position:absolute;top:16px;right:16px;z-index:3;display:inline-flex;align-items:center;gap:6px;min-height:48px;padding:8px 18px;border-radius:999px;border:1px solid rgba(255,255,255,.28);background:rgba(20,12,34,.85);color:#fff;font:600 17px var(--v2sans,system-ui);cursor:pointer}
+.mu-share:hover{background:rgba(242,106,208,.25)}
+.mu-share:focus-visible{outline:3px solid #fff;outline-offset:2px}
+#disco>h2,#stream>h2,#vault>h2,#credits .fix-sum>span{padding-right:130px}
+@media (max-width:760px){.mu-share{position:static;justify-self:start;margin:-2px 0 4px}#disco>h2,#stream>h2,#vault>h2,#credits .fix-sum>span{padding-right:0}#credits>.mu-share{margin-bottom:10px}}
+#disco,#stream,#vault,#credits,#thanks,#units,#fix{scroll-margin-top:calc(var(--muTop,0px) + 86px)}
+.mu-fold{border:1px solid rgba(255,255,255,.18);border-radius:14px;background:rgba(255,255,255,.03)}
+.mu-fold>summary{cursor:pointer;list-style:none;display:flex;align-items:center;gap:10px;min-height:54px;padding:12px 16px;font:600 18px var(--v2sans,system-ui);color:#fff}
+.mu-fold>summary::-webkit-details-marker{display:none}
+.mu-fold>summary::after{content:"Open ▾";margin-left:auto;font:500 16px var(--v2mono,monospace);color:#e3d3ff}
+.mu-fold[open]>summary::after{content:"Close ▴"}
+.mu-fold>summary:focus-visible{outline:3px solid #fff;outline-offset:2px;border-radius:14px}
+.mu-fold>:not(summary){margin-left:16px;margin-right:16px}
+.mu-fold>:not(summary)+:not(summary){margin-top:12px}
+.mu-fold[open]{padding-bottom:16px}
+.mu-fold summary b{font:600 16px var(--v2mono,monospace);color:#f79ce1}
+.unit-left.mu-fold{display:block}
+.ty-sleeve .mu-fold{margin-top:14px}
+.ty-sleeve .mu-fold .ty-small{margin-top:0}
+/* stream goals: one YouTube button (on the loaded tape), compact 300M list */
+.a3box .a3-row .svc.dp,#mgList .mg .svc.dp{display:none}
+@media (min-width:900px){.a3box{grid-template-columns:1fr 1fr;column-gap:14px}.a3box>h3,.a3box>.a3-big,.a3box>p{grid-column:1/-1}}
+#stream .st-go{margin-top:4px}
 </style>
 </head>
 <body>
@@ -1917,10 +1975,16 @@ html[data-bday] .v2xf{background:linear-gradient(90deg,#ff2a4b,var(--bd) 50%,#a8
       </div>
     </section>
 
+    <nav class="mu-nav" id="muNav" aria-label="Music tab sections" hidden>
+      <button type="button" class="mu-cd" data-mu="disco" aria-pressed="true" style="--pc:#FF2A4B"><span class="mu-case" aria-hidden="true"><i class="mu-disc"></i><span class="mu-cover"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V2.8h6V4"/><path d="M8 9.5l1.3 1.3L11.5 8.5M8 15l1.3 1.3 2.2-2.3"/><path d="M13.5 10h2.5M13.5 15.5h2.5"/></svg></span></span><b>Checklist</b></button>
+      <button type="button" class="mu-cd" data-mu="stream" aria-pressed="false" style="--pc:#FF63A9"><span class="mu-case" aria-hidden="true"><i class="mu-disc"></i><span class="mu-cover"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 15v-3a8 8 0 0 1 16 0v3"/><rect x="3" y="14" width="4" height="6" rx="1.5"/><rect x="17" y="14" width="4" height="6" rx="1.5"/><path d="M10 13v4M12 11v6M14 13v4"/></svg></span></span><b>Stream goals</b></button>
+      <button type="button" class="mu-cd" data-mu="vault" aria-pressed="false" style="--pc:#A855F7"><span class="mu-case" aria-hidden="true"><i class="mu-disc"></i><span class="mu-cover"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.2"/><path d="M12 7v1.6M12 15.4V17M7 12h1.6M15.4 12H17"/><path d="M5.5 8v2M5.5 14v2"/></svg></span></span><b>Song vault</b></button>
+      <button type="button" class="mu-cd" data-mu="credits" aria-pressed="false" style="--pc:#7B5CFF"><span class="mu-case" aria-hidden="true"><i class="mu-disc"></i><span class="mu-cover"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3.5h10l4 4V20.5H5z"/><path d="M15 3.5v4h4"/><path d="M8 11h5M8 14h3"/><circle cx="13.2" cy="17.6" r="1.5"/><path d="M14.7 17.6V12.5l2.3.8"/></svg></span></span><b>Liner notes</b></button>
+    </nav>
+
     <section class="station disco" id="disco">
       <h2><small>Station 6 · The checklist</small>BTS discography: played and still in the vault</h2>
       <p class="help">Every BTS song since 2013. Tap a song to see where it was played.</p>
-      <a class="sc-btn dc-jump" href="#stream" data-track="disco/jump-stream">📼 Stream goals ↓</a>
       <div class="disco-top">
         <div class="disco-count"><b id="discoPlayed">0</b> of <span id="discoTotal">0</span> played <span class="bar" aria-hidden="true"><i id="discoBar"></i></span></div>
         <div class="seg" role="group" aria-label="Show songs">
@@ -1928,6 +1992,7 @@ html[data-bday] .v2xf{background:linear-gradient(90deg,#ff2a4b,var(--bd) 50%,#a8
           <button type="button" data-f="played" aria-pressed="false">Played</button>
           <button type="button" data-f="left" aria-pressed="false">Still in the vault</button>
           <button type="button" data-f="holiday" aria-pressed="false" class="hol-only">🎄 Holiday</button>
+          <button type="button" data-f="units" aria-pressed="false">🎤 Subunits</button>
         </div>
       </div>
       <div class="disco-search"><label for="discoQ" class="vh">Has it been played? Search a song</label><input id="discoQ" type="search" autocomplete="off" spellcheck="false" placeholder="🔍 Search a song"><div id="discoHits" aria-live="polite"></div></div>
@@ -1938,17 +2003,17 @@ html[data-bday] .v2xf{background:linear-gradient(90deg,#ff2a4b,var(--bd) 50%,#a8
 
     <section class="station stream" id="stream" aria-labelledby="streamH">
       <h2 id="streamH"><small>On rotation · ARMY stream goals</small>Keep it spinning</h2>
-      <p class="help">Pick a tape to load it into the deck, then hit play 💜 The reels fill up as ARMY gets closer to the goal.</p>
+      <p class="help">Tap a tape to load it, then hit play 💜</p>
       <div class="st-yay" id="stYay" hidden></div>
       <div class="tp-deck" id="tpDeck" role="group" aria-label="Stream goal tapes"><p class="sc-wait">Loading the tapes…</p></div>
       <div class="tp-now" id="tpNow" aria-live="polite"></div>
-      <div class="a3box" id="a300" hidden></div>
-      <details class="st-fold" id="stMore"><summary><span>📼 More goals on rotation</span><b>Open ▾</b></summary><div class="mg-list" id="mgList"></div></details>
       <div class="st-go">
         <a class="sc-btn pri" href="https://b-cd.app" target="_blank" rel="noopener" data-track="stream/bcd">BCD challenges →</a>
         <a class="sc-btn" href="https://www.stationhead.com/minabtshyung" target="_blank" rel="noopener" data-track="stream/stationhead">Stationhead party</a>
         <button type="button" class="sc-btn st-share" id="stShare">📤 Share the stream goals</button>
       </div>
+      <div class="a3box" id="a300" hidden></div>
+      <details class="st-fold" id="stMore"><summary><span>📼 More goals on rotation</span><b>Open ▾</b></summary><div class="mg-list" id="mgList"></div></details>
       <details class="st-fold"><summary><span>🎧 Stream like a DJ: tips</span><b>Open ▾</b></summary>
         <ol class="st-tips">
           <li><b>Mix your set.</b> Put the goal songs in a playlist with other songs between them. Looping one song over and over may not count.</li>
@@ -2026,29 +2091,31 @@ html[data-bday] .v2xf{background:linear-gradient(90deg,#ff2a4b,var(--bd) 50%,#a8
         <div class="ty-body">
           <p class="ty-k">Liner notes · Thank you</p>
           <h2 id="thanksH">The lyrics we read: <span>doolset lyrics</span></h2>
-          <p class="ty-p">When DJ Spin That points you to a song's English lyrics, it usually goes to <b>doolset lyrics</b>, a fan translator who has carefully translated almost every BTS song, with notes on the wordplay, history and Korean you'd miss otherwise. Thank you, doolset 💜</p>
+          <p class="ty-p">Our English lyrics links go to <b>doolset lyrics</b>, a fan translator with notes on the wordplay and Korean you'd miss. Thank you, doolset 💜</p>
           <div class="ty-btns">
             <a class="ty-go" href="https://doolsetbangtan.wordpress.com/" target="_blank" rel="noopener" data-lang="fan-doolset-home">Visit doolset lyrics ↗</a>
             <a class="ty-gh" href="https://doolsetbangtan.wordpress.com/arirang/" target="_blank" rel="noopener" data-lang="fan-doolset-arirang">ARIRANG album lyrics ↗</a>
           </div>
+          <details class="mu-fold"><summary>How to use the translations · more translators</summary>
           <p class="ty-small">Please read the translations on doolset's own pages, and don't copy or screenshot them. If you make something with them (a lyric video, art, a post), link straight to the song's doolset page.</p>
           <p class="ty-small">Also loved by ARMY: <a href="https://doyoubangtan.wordpress.com/" target="_blank" rel="noopener">do you, bangtan</a> · <a href="https://btstranslation7.wordpress.com/" target="_blank" rel="noopener">BTS Translation 7</a> · <a href="https://www.btslyrictranslations.com/" target="_blank" rel="noopener">BTS Lyric Translations</a> · <a href="https://www.bangtansubs.com/" target="_blank" rel="noopener">Bangtansubs</a></p>
+          </details>
         </div>
       </div>
     </section>
     <section class="station units" id="units">
       <h2><small>Station 8 · Subunits</small>Subunit songs played on the tour</h2>
-      <p class="help">Rap line is RM, SUGA and j-hope. Vocal line is Jin, Jimin, V and Jung Kook. Duos & trios are the smaller pairings, like Jimin &amp; V on Friends. Here's every subunit song BTS has pulled out so far, and the ones still waiting.</p>
+      <p class="help">Rap line: RM, SUGA, j-hope. Vocal line: Jin, Jimin, V, Jung Kook. Duos &amp; trios: smaller pairings, like Jimin &amp; V on Friends.</p>
       <div class="unit-tabs" id="unitTabs" role="group" aria-label="Show subunit"></div>
       <div class="unit-grid" id="unitPlayed"></div>
-      <div class="unit-left"><div class="eyebrow" style="color:var(--muted)">Not played yet</div><div class="unit-chips" id="unitLeft"></div></div>
+      <details class="unit-left mu-fold"><summary>Not played yet <b id="unitLeftN"></b></summary><div class="unit-chips" id="unitLeft"></div></details>
     </section>
   </div>
 
 
   <section class="station vault" id="vault">
     <h2><small>Station 9 · The song vault</small>Look up a surprise song</h2>
-    <p class="help">Pick any song from the tour to see where it was played, why that city might have gotten it, and where to read the lyrics in Korean, English and Japanese.</p>
+    <p class="help">Pick a song to see where it was played, why that city got it, and where to read the lyrics.</p>
     <div class="row">
       <div class="field"><label for="vaultSel">Surprise song</label><select id="vaultSel"></select></div>
       <button class="btn ghost" id="vaultRandom" type="button">Random song</button>
@@ -3469,10 +3536,11 @@ function lyricButtons(t){
   const dU=window.DOOLSET&&DOOLSET.url(t);
   const feat=dU?`<a class="lyr-feat" data-lang="fan-doolset" href="${dU}" target="_blank" rel="noopener"><span aria-hidden="true">📖</span><span><b>Read the English lyrics</b><small>on doolset lyrics · translation + translator's notes</small></span><i aria-hidden="true">↗</i></a>`
     :`<a class="lyr-feat soft" data-lang="fan-doolset" href="${window.DOOLSET?DOOLSET.find(t):"https://doolsetbangtan.wordpress.com/"}" target="_blank" rel="noopener"><span aria-hidden="true">📖</span><span><b>Look for it on doolset lyrics</b><small>no direct page for this song yet</small></span><i aria-hidden="true">↗</i></a>`;
-  return `${feat}<div class="eyebrow" style="color:var(--muted)">More fan translators ARMY trust</div>
+  return `${feat}<details class="mu-fold"><summary>More places to read the lyrics</summary><div class="eyebrow" style="color:var(--muted)">More fan translators ARMY trust</div>
     <div class="lyr-btns">${FAN.map(([k,n,d,u],i)=>`<a class="lyr fan" data-lang="fan-${k}" href="${u}" target="_blank" rel="noopener">${n} <b>${d}</b> ↗</a>`).join("")}</div>
     <div class="eyebrow" style="color:var(--muted);margin-top:6px">On Genius</div>
-    <div class="lyr-btns">${L.map(([code,name,q2,kind])=>`<a class="lyr" data-lang="${code}" href="${genius(q2)}" target="_blank" rel="noopener">${name} <b>${kind}</b> ↗</a>`).join("")}</div>`;
+    <div class="lyr-btns">${L.map(([code,name,q2,kind])=>`<a class="lyr" data-lang="${code}" href="${genius(q2)}" target="_blank" rel="noopener">${name} <b>${kind}</b> ↗</a>`).join("")}</div>
+    <p class="v-note">Please read lyrics on each site's own page, and don't copy or screenshot them (doolset's one ask). Spotify and Apple Music also show licensed lyrics in their apps.</p></details>`;
 }
 function renderVault(t){
   const box=$("#vaultResult");if(!t){box.innerHTML="";return}
@@ -3481,7 +3549,7 @@ function renderVault(t){
   box.innerHTML=`<div class="reveal" style="display:grid;gap:16px">
     <div><p class="v-sub">${esc([m[0],m[1],m[2],lang+" original"].filter(Boolean).join(" · "))}</p><p class="v-title">${esc(t)}</p></div>
     <div style="display:grid;gap:8px"><div class="eyebrow" style="color:var(--muted)">Read the lyrics</div>${lyricButtons(t)}
-      <p class="v-note">The big button opens doolset's page for this song. Please read it there and don't copy or screenshot the lyrics (that's doolset's one ask). do you, bangtan and BTS Translation 7 open a search for this song. BTS Lyric Translations, Bangtansubs and ARMY Project 529 open their main pages. Spotify and Apple Music also show licensed lyrics in their apps.</p>${svcButtons(t)}</div>
+      ${svcButtons(t)}</div>
     <div style="display:grid;gap:10px"><div class="eyebrow" style="color:var(--muted)">Where it was played and why</div>
       <div class="v-plays">${plays.map(p=>{
         const note=p.notes&&p.notes[t];
@@ -3576,7 +3644,7 @@ function syncFixFromCity(){ if(!fixCity.dataset.touched){fixCity.value=citySel.v
 fixCity.addEventListener("change",()=>fixCity.dataset.touched="1");
 
 /* ---------- Tabs, find your show, share links ---------- */
-const TAB_SECTIONS={spin:["home2"],tour:["city","sched","bdays","tourLinks","watch"],music:["stream","disco","credits","thanks","units","vault","fix"],army:["freebies","armyLinks","chantsSt"],tv:["burrow"]};
+const TAB_SECTIONS={spin:["home2"],tour:["city","sched","bdays","tourLinks","watch"],music:["muNav","stream","disco","credits","thanks","units","vault","fix"],army:["freebies","armyLinks","chantsSt"],tv:["burrow"]};
 // old tab links keep working: #show, #bias, #list, #burrow, #freebies go to their new home
 const TAB_ALIAS={stream:["music","stream"],streaming:["music","stream"],goals:["music","stream"],show:["tour"],list:["music"],bias:["spin","h2bias"],city:["tour","city"],disco:["music","disco"],checklist:["music","disco"],"remix-the-set":["spin","h2remix"],"be-the-dj":["army","armyLinks"],"fan-chants":["army","chantsSt"],chants:["army","chantsSt"],"be-the-crowd":["army","chantsSt"],burrow:["tv","burrow"],more:["music","vault"],fix:["music","fix"],freebies:["army","freebies"],"flip-it":["army","pcMove"],flipit:["army","pcMove"],"dj-flip-it":["army","pcMove"],gifs:["army","freebies"],watch:["tour","watch"],schedule:["tour","sched"],sched:["tour","sched"],birthdays:["tour","bdays"],bdays:["tour","bdays"],vault:["music","vault"],credits:["music","credits"],units:["music","units"],moments:["tour","tourLinks"],remix:["army","armyLinks"]};
 const TAB_NAMES=Object.keys(TAB_SECTIONS);
@@ -4027,7 +4095,7 @@ let tries=0;(function ready(){if(typeof playedTitles!=="undefined"&&playedTitles
 })();
 
 /* ---------- Fit the first station of each tab to the screen ---------- */
-(()=>{const FIT=["city","disco","chantsSt","freebies"]; /* DJ Spin TV (burrow) is the only station on its tab, so it scrolls with the page instead of inside a box */
+(()=>{const FIT=["city","chantsSt","freebies"]; /* Music: the checklist scrolls with the page (Dec 2026) */ /* DJ Spin TV (burrow) is the only station on its tab, so it scrolls with the page instead of inside a box */
  FIT.forEach(id=>{const el=document.getElementById(id);if(el)el.classList.add("fit")});
  const size=()=>{const vh=window.visualViewport?window.visualViewport.height:innerHeight;let top=0,bot=0;
   for(const id of ["v2head","tabbar"]){const e=document.getElementById(id);if(!e)continue;const cs=getComputedStyle(e);if(cs.display==="none")continue;const r=e.getBoundingClientRect();
@@ -4385,6 +4453,49 @@ fetch("streams.json?v="+Date.now().toString(36).slice(0,-4),{cache:"no-cache"}).
   if(d.updated)document.getElementById("stNote").insertAdjacentText("afterbegin",`Updated ${day(d.updated)}. `);
   setInterval(()=>{if(!document.hidden)tick()},reduce?60000:1000);
 }).catch(()=>{deck.innerHTML='<p class="sc-wait">The stream counts didn\'t load. Pull down to refresh.</p>'});
+})();
+</script>
+<script>
+/* ===== Music tab clean-up (Dec 2026): 4 mini tabs, one station at a time, share a station ===== */
+(()=>{const nav=document.getElementById("muNav");if(!nav)return;const R=document.documentElement;
+ const VIEWS={disco:"checklist",stream:"stream",vault:"vault",credits:"liner-notes"};
+ const ID2VIEW={disco:"disco",stream:"stream",vault:"vault",credits:"credits",thanks:"credits",units:"disco"};
+ Object.assign(TAB_ALIAS,{"liner-notes":["music","credits"],lyrics:["music","credits"],subunits:["music","units"],"song-vault":["music","vault"],"stream-goals":["music","stream"]});
+ const top=()=>{let t=0;const vh=innerHeight;for(const id of ["v2head","tabbar"]){const e=document.getElementById(id);if(!e)continue;const cs=getComputedStyle(e);if(cs.display==="none")continue;const r=e.getBoundingClientRect();
+   if(cs.position==="fixed"&&r.top>vh/2)continue;if(cs.position==="fixed"||cs.position==="sticky")t=Math.max(t,(parseFloat(cs.top)||0)+r.height)}
+  const z=parseFloat(getComputedStyle(R).zoom)||1; /* the page uses CSS zoom on big screens */
+  R.style.setProperty("--muTop",Math.floor(t/z)+"px");return t};
+ top();addEventListener("resize",top);setTimeout(top,700);
+ /* Subunits: a filter on the checklist that swaps the album list for the subunit list */
+ const seg=document.querySelector("#disco .seg");
+ const units=on=>{R.classList.toggle("mu-units",on);if(on&&seg)seg.querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",String(x.dataset.f==="units")))};
+ if(seg)seg.addEventListener("click",e=>{const b=e.target.closest("button[data-f]");if(!b)return;
+  if(b.dataset.f==="units"){e.stopPropagation();units(true);hashTo("subunits");try{track("music/filter/units")}catch(_){}}else{units(false);if(R.dataset.muview==="disco")hashTo("checklist")}},true);
+ const hashTo=h=>{if(R.dataset.tab==="music")try{history.replaceState(null,"",location.pathname+location.search+"#"+h)}catch(e){}};
+ function view(v,opts){if(!VIEWS[v])v="disco";R.dataset.muview=v;
+  nav.querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.mu===v)));
+  if(v==="credits"){const d=document.getElementById("crDetails");if(d)d.open=true}
+  if(v!=="disco")units(false);
+  if(opts&&opts.hash)hashTo(VIEWS[v])}
+ view("disco");
+ nav.addEventListener("click",e=>{const b=e.target.closest("button[data-mu]");if(!b)return;view(b.dataset.mu,{hash:true});
+  const y=nav.getBoundingClientRect().top;if(y<0||y>innerHeight*.5)nav.scrollIntoView({block:"start"});try{track("music/view/"+b.dataset.mu)}catch(_){}});
+ /* deep links (#stream, #vault, #liner-notes, #subunits, deck buttons) pick the right mini tab first */
+ const pick=id=>{if(!id)return;if(ID2VIEW[id]){view(ID2VIEW[id]);if(id==="units")units(true)}};
+ const _setTab=window.setTab;window.setTab=function(t,opts){const al=TAB_ALIAS[t];if(al&&al[0]==="music")pick(al[1]);return _setTab.apply(this,arguments)};
+ const _goSection=window.goSection;if(_goSection)window.goSection=function(t,id){if(t==="music")pick(id);return _goSection.apply(this,arguments)};
+ {const h=(location.hash||"").slice(1),al=TAB_ALIAS[h];if(al&&al[0]==="music"){pick(al[1]);setTimeout(()=>{pick(al[1]);hashTo(h)},50)}}
+ /* share a station */
+ const SH={disco:["Which BTS songs have been played on the ARIRANG tour? 💿","checklist"],units:["Every BTS subunit song played on the ARIRANG tour, and the ones still waiting 🎤","subunits"],
+  vault:["Look up any ARIRANG tour surprise song: where it was played and why 🔍","vault"],credits:["Who wrote and produced each BTS solo and subunit song 📖","liner-notes"]};
+ ["disco","stream","vault","credits"].forEach(id=>{const st=document.getElementById(id);if(!st)return;
+  const b=document.createElement("button");b.type="button";b.className="mu-share";b.innerHTML='<span aria-hidden="true">📤</span> Share';b.setAttribute("aria-label","Share this station");
+  const h2=st.querySelector(":scope > h2");if(h2)h2.after(b);else st.prepend(b);
+  b.addEventListener("click",()=>{if(id==="stream"){const x=document.getElementById("stShare");if(x)x.click();return}
+   const k=id==="disco"&&R.classList.contains("mu-units")?"units":id;const [text,h]=SH[k];
+   try{track("share-page/music-"+h)}catch(_){}doShare("DJ Spin That · "+(k==="units"?"Subunits":b.closest(".station").querySelector("h2,summary").innerText.split("\n").pop().trim()),text,"https://djspinthat.net/#"+h)})});
+ const ul=document.getElementById("unitLeft"),un=document.getElementById("unitLeftN");
+ if(ul&&un)new MutationObserver(()=>{const k=ul.querySelectorAll("span:not(.none)").length;un.textContent=k?"("+k+")":""}).observe(ul,{childList:true});
 })();
 </script>
 </body>
