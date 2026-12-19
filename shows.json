@@ -1988,11 +1988,24 @@
    "disputed": false,
    "night": "Night 2",
    "order": 620,
-   "songs": [],
-   "status": "upcoming",
+   "songs": [
+    {
+     "album": "O!RUL8,2?",
+     "title": "Coffee",
+     "unit": "OT7",
+     "year": 2013
+    }
+   ],
+   "status": "played",
    "tentative": false,
    "venue": "National Stadium",
-   "id": "2026-0620-singapore-n2"
+   "id": "2026-0620-singapore-n2",
+   "notes": {
+    "Coffee": "Its first appearance as a surprise song on the ARIRANG tour."
+   },
+   "sources": [
+    "Livestream, Dec 19 2026 (DJ Spin That)"
+   ]
   },
   {
    "city": "Singapore",
